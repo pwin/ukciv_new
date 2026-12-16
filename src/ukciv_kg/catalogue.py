@@ -6,6 +6,8 @@
 * version: `dcat:Dataset`, `dcat:version`, `dcat:previousVersion`, its distributions, the build that made its
   graph, and `dct:hasPart` its cubes, each with `dct:isVersionOf` its series-level cube, its observation
   count and its temporal coverage (which the consolidation rules use)
+* the catalogue itself: `dcat:Catalog`, with the licence for ukciv's own additions and `dcat:dataset` each
+  series
 * distribution: one downloaded file, with its URL, size, media type and `spdx:checksum`, and the fetch that
   got it.
 """
@@ -25,7 +27,13 @@ ORGANISATIONS = {
     "nrs": ("National Records of Scotland", "https://www.nrscotland.gov.uk/"),
     "nisra": ("Northern Ireland Statistics and Research Agency", "https://www.nisra.gov.uk/"),
 }
-LICENCES = {OGL3: "Open Government Licence v3.0"}
+CC_BY4 = "https://creativecommons.org/licenses/by/4.0/"
+LICENCES = {OGL3: "Open Government Licence v3.0", CC_BY4: "Creative Commons Attribution 4.0 International"}
+CATALOG = ukd("catalogue")
+RIGHTS = ("ukciv's own additions (its identifiers, this catalogue, the cube structures, the choice of latest "
+          "figures and the derived figures) are licensed under CC BY 4.0. The figures themselves stay under "
+          "their publishers' licences: each series and version gives its licence and the attribution statement "
+          "to use.")
 AGENT = ukd("agent/ukciv-kg")
 IANA = "https://www.iana.org/assignments/media-types/"
 
@@ -63,6 +71,13 @@ def write(g: rdf.Graph, built: list[BuiltSeries], build_iri: str, started: datet
         g.add(iri, "rdf:type", "dct:LicenseDocument")
         g.add(iri, "skos:prefLabel", rdf.lit(name, lang="en"))
 
+    g.add(CATALOG, "rdf:type", "dcat:Catalog")
+    g.add(CATALOG, "dct:title", rdf.lit("ukciv knowledge graph", lang="en"))
+    g.add(CATALOG, "dct:license", CC_BY4)
+    g.add(CATALOG, "dct:rights", f"{CATALOG}/rights")
+    g.add(f"{CATALOG}/rights", "rdf:type", "dct:RightsStatement")
+    g.add(f"{CATALOG}/rights", "skos:prefLabel", rdf.lit(RIGHTS, lang="en"))
+
     g.add(build_iri, "rdf:type", "prov:Activity")
     g.add(build_iri, "prov:startedAtTime", _datetime(started.isoformat(timespec="seconds")))
     g.add(build_iri, "prov:endedAtTime", _datetime(ended.isoformat(timespec="seconds")))
@@ -75,6 +90,7 @@ def write(g: rdf.Graph, built: list[BuiltSeries], build_iri: str, started: datet
 def _series(g: rdf.Graph, bs: BuiltSeries, build_iri: str) -> None:
     s = bs.series
     g.add(s.iri, "rdf:type", "dcat:DatasetSeries")
+    g.add(CATALOG, "dcat:dataset", s.iri)
     g.add(s.iri, "dct:title", rdf.lit(s.title, lang="en"))
     g.add(s.iri, "dct:description", rdf.lit(s.description, lang="en"))
     g.add(s.iri, "dct:publisher", org(s.publisher))

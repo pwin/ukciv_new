@@ -4,6 +4,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @base <https://www.semantechs.co.uk/ns/data/ukciv/> .
 
+# Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), like the ukciv ontology; see
+# README.md, "Licences".
+#
 # The releases the ukciv site was built from on 7 December 2026, for the series in the graph so far. Every
 # file behind these versions has the same sha256 as the site's own copy (its sources.json), except the
 # LAD-to-country lookup and the TTWA names, which the site doesn't fetch. Phase 2 adds the other series.

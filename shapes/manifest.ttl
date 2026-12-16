@@ -5,6 +5,9 @@
 @prefix uksh: <https://www.semantechs.co.uk/ns/shapes/ukciv/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), like the ukciv ontology; see
+# README.md, "Licences".
+#
 # The rules for a pinned consolidation (revised_proposal.md, section 7.6), checked against the manifest
 # together with the catalogue:
 #

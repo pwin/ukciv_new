@@ -7,6 +7,9 @@
 @prefix uksh: <https://www.semantechs.co.uk/ns/shapes/ukciv/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), like the ukciv ontology; see
+# README.md, "Licences".
+#
 # Shapes for the reference layer (revised_proposal.md, section 6.2): every area has a name, its identifiers
 # and its place in the hierarchy (district, ITL1 region, nation, UK).
 

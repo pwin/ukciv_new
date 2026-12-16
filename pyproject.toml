@@ -3,6 +3,8 @@ name = "ukciv-kg"
 version = "0.1.0"
 description = "The data behind the ukciv map as a versioned knowledge graph (gist, Cube Schema, DCAT 3, PROV-O) on SemOps System"
 readme = "README.md"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
 authors = [
     { name = "pwin", email = "1072204+pwin@users.noreply.github.com" }
 ]

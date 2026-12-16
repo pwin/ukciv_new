@@ -96,5 +96,18 @@ tests must pass. A missing figure must be present in the graph as
 
 ## Licences
 
-The project's code: to be decided (decision 10). The vendored ukciv code is MIT. The data comes from public sources under
-their own licences, listed in `vendor/ukciv/web/data/sources.json`.
+Each part follows the licence of what it is built on (decision 10).
+
+| Part | Licence | Why |
+|---|---|---|
+| The code: `src/`, `tests/` and the scripts | MIT OR Apache-2.0, at your option ([LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE)) | The same as SemOps System, which it runs on |
+| The ontology, taxonomy, shapes and manifests: `ontology/`, `shapes/`, `manifests/` | CC BY 4.0 ([LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)) | The same as gist, which the ontology extends. The ontology and taxonomy also say so with `gist:license`, as gist does |
+| The site's code and data in `vendor/ukciv/` | MIT, copyright Andrej Karpathy ([vendor/ukciv/LICENSE](vendor/ukciv/LICENSE)) | Kept as published in the site's source zip. The test fixtures in `tests/fixtures/site/` are extracts of its data |
+| The figures in the graph | Each publisher's licence, with its attribution statement | Recorded on every series and version in the catalogue (`dct:license`, `ukv:attributionStatement`). Every source so far is under the Open Government Licence v3.0 |
+| ukciv's own additions to the data: identifiers, the catalogue, cube structures, the latest graph's choices and derived figures | CC BY 4.0 | Compatible with OGL v3. The catalogue's `dcat:Catalog` carries this licence |
+
+Republishing the data needs both attributions: ukciv's, and the statement of each series it includes. Sources
+that the proposal adds later under other terms (NSTA's non-commercial use only, the CAA's no selling on) stay
+out of anything published under the "open" licence profile (decision 6). The site's own derived and hand-made
+data (the TTWA split, port placements, the unit crosswalk) has no stated data licence yet (decision 3), so the
+graph does not republish it.

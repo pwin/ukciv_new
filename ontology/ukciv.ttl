@@ -19,6 +19,7 @@
 	a owl:Ontology ;
 	owl:imports <https://w3id.org/semanticarts/ontology/gistCore14.1.0> ;
 	owl:versionIRI <https://www.semantechs.co.uk/ontology/ukciv0.1.0> ;
+	gist:license "https://creativecommons.org/licenses/by/4.0/"^^xsd:anyURI ;
 	skos:definition "Areas, identifiers, dimensions and measures for UK public statistics by place, as an extension of gist."^^xsd:string ;
 	skos:prefLabel "ukciv"^^xsd:string ;
 	.

@@ -9,6 +9,9 @@
 @prefix uksh: <https://www.semantechs.co.uk/ns/shapes/ukciv/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), like the ukciv ontology; see
+# README.md, "Licences".
+#
 # Shapes for the catalogue graph (revised_proposal.md, sections 6.6 and 7). Every figure must trace back to
 # a downloaded file with its URL, size and sha256, under a licence with an attribution statement.
 

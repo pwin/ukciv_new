@@ -135,6 +135,18 @@ def test_series_first_and_last_releases(store):
                    "ons_boundaries": ("2024-12",) * 2, "ttwa": ("2011",) * 2}
 
 
+def test_the_catalogue_states_its_licence_and_every_series_its_own(store):
+    """Decision 10: ukciv's own additions are CC BY 4.0; each series keeps its publisher's licence."""
+    rows = graph.select(store, """
+        SELECT ?series ?licence ?own FROM ukg:catalogue WHERE {
+          ?catalogue a dcat:Catalog ; dct:license ?own ; dcat:dataset ?series .
+          ?series dct:license ?licence ; ukv:attributionStatement [] .
+        }""")
+    assert {r["own"] for r in rows} == {"https://creativecommons.org/licenses/by/4.0/"}
+    assert len(rows) == 5
+    assert {r["licence"] for r in rows} == {"http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}
+
+
 def test_every_cube_in_the_catalogue_counts_its_observations(store):
     rows = graph.select(store, """
         SELECT ?cube ?n ?g WHERE {

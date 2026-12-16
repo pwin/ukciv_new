@@ -18,7 +18,7 @@ project and writing the Phase 0 tests.
 | 7 | Whether to also write schema.org version terms for Zazuko's tools | Not now. Add `schema:hasPart`, `schema:version` and `schema:expires` only if a Zazuko tool is going to read the graph. | Open. Phase 1 ran Zazuko's profiles on SemOps: every version passes `basic-cube-constraint`; `standalone-cube-constraint` asks for the schema.org metadata this decision is about, plus `cube:observedBy` on every observation and `schema:name` on every property shape. |
 | 8 | Publishing: endpoint, dumps or both | Dumps first (TriG for each version, N-Quads for the latest and each consolidation). Add a `holos-server` endpoint in Phase 3. | Open |
 | 9 | Money units | Whole pounds with a GBP unit, as the site holds them. The ONS publishes £ million, so the conversion is exact. The acceptance queries already assume whole pounds. | Applied in Phase 1 as recommended. Open for confirmation. |
-| 10 | The project's own licence | MIT OR Apache-2.0, as SemOps System uses. This covers the code, ontology and shapes, not the data. | Open |
+| 10 | The project's own licence | MIT OR Apache-2.0, as SemOps System uses. This covers the code, ontology and shapes, not the data. | Decided 16 December 2026: each part follows what it is built on. The code is MIT OR Apache-2.0, like SemOps System. The ontology, taxonomy, shapes and manifests are CC BY 4.0, like gist. The figures keep their publishers' licences (OGL v3 so far), and ukciv's own additions to the data are CC BY 4.0. README.md, "Licences", has the table. |
 
 ## Findings from Phase 0 that bear on these
 
