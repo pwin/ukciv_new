@@ -61,6 +61,16 @@ def _build(args: argparse.Namespace) -> int:
     return 0
 
 
+def _export(args: argparse.Namespace) -> int:
+    from . import export
+    out = Path(args.out) if args.out else export.OUT_DIR
+    parts = export.export(out_dir=out)
+    size = sum(p.size for p in parts)
+    print(f"exported {len(parts)} partitions ({size / 1e6:.1f} MB gzipped, {sum(p.quads for p in parts):,} quads) "
+          f"and {export.INDEX} to {out}")
+    return 0
+
+
 def _status(args: argparse.Namespace) -> int:
     pin = vendor.load_pin()
     print(f"data namespace:  {config.NS['ukd']}")
@@ -91,6 +101,10 @@ def main(argv: list[str] | None = None) -> int:
     f.set_defaults(run=_fetch)
 
     sub.add_parser("build", help="build the store from every pinned version, validating as it goes").set_defaults(run=_build)
+
+    e = sub.add_parser("export", help="partition the store into static files for loading on demand in a browser")
+    e.add_argument("--out", metavar="DIR", help="where to write them (default: views/public/data)")
+    e.set_defaults(run=_export)
 
     sub.add_parser("status", help="show the project's state").set_defaults(run=_status)
 

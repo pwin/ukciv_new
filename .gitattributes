@@ -1,3 +1,6 @@
 # The vendored site code is checked byte for byte against vendor/ukciv.files.json (sha256), so git must
 # never change its line endings, whatever core.autocrlf says.
 vendor/ukciv/** -text
+
+# Partitions are gzipped N-Quads whose sha256 is in the index: never let git touch their bytes.
+*.nq.gz binary

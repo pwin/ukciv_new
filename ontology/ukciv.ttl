@@ -6,6 +6,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
 @prefix ukv: <https://www.semantechs.co.uk/ns/ontology/ukciv/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -124,6 +125,14 @@ ukv:Consolidation
 	skos:scopeNote "Each version's named graph has the version's IRI, so the imports name the graphs to merge and need no lookup."^^xsd:string ;
 	.
 
+ukv:Partition
+	a owl:Class ;
+	rdfs:subClassOf dcat:Distribution ;
+	skos:definition "A file holding part of one named graph, for loading on demand: a small graph whole, everything in a graph except its observations, or one cube's observations for one period."^^xsd:string ;
+	skos:prefLabel "Partition"^^xsd:string ;
+	skos:scopeNote "Partitions let a browser load only what a view needs into its own triplestore. Their index is itself RDF, so a client chooses files with SPARQL."^^xsd:string ;
+	.
+
 # Dimensions
 
 ukv:area
@@ -216,6 +225,46 @@ ukv:observationCount
 	skos:prefLabel "observation count"^^xsd:string ;
 	.
 
+# Partitions
+
+ukv:partitionGraph
+	a owl:ObjectProperty ;
+	rdfs:domain ukv:Partition ;
+	skos:definition "Relates a partition to the named graph whose quads it holds."^^xsd:string ;
+	skos:prefLabel "partition graph"^^xsd:string ;
+	.
+
+ukv:partitionCube
+	a owl:ObjectProperty ;
+	rdfs:domain ukv:Partition ;
+	rdfs:range cube:Cube ;
+	skos:definition "Relates a partition to the cube whose observations it holds: the version's cube in a version graph, the series-level cube in the latest graph."^^xsd:string ;
+	skos:prefLabel "partition cube"^^xsd:string ;
+	.
+
+ukv:partitionPeriod
+	a owl:ObjectProperty ;
+	rdfs:domain ukv:Partition ;
+	skos:definition "Relates a partition to the reference period of every observation it holds."^^xsd:string ;
+	skos:prefLabel "partition period"^^xsd:string ;
+	.
+
+ukv:quadCount
+	a owl:DatatypeProperty ;
+	rdfs:domain ukv:Partition ;
+	rdfs:range xsd:nonNegativeInteger ;
+	skos:definition "The number of quads in a partition."^^xsd:string ;
+	skos:prefLabel "quad count"^^xsd:string ;
+	.
+
+ukv:contentChecksum
+	a owl:ObjectProperty ;
+	rdfs:domain ukv:Partition ;
+	rdfs:range spdx:Checksum ;
+	skos:definition "Relates a partition to the checksum of its content uncompressed, which a client can check even when a server has already decompressed the file in transit."^^xsd:string ;
+	skos:prefLabel "content checksum"^^xsd:string ;
+	.
+
 # Terms from other vocabularies that ukciv uses, declared so that its checks can see them as classes. The
 # definitions paraphrase their own specifications: cube.link (https://cube.link/), DCAT 3 and the RDF Data Cube
 # vocabulary (http://purl.org/linked-data/cube). Placing cube.link's classes under gist:Content is ukciv's
@@ -240,6 +289,20 @@ dcat:Dataset
 	rdfs:subClassOf gist:Content ;
 	skos:definition "A collection of data, published or curated by a single agent, and available for access or download in one or more representations (DCAT 3)."^^xsd:string ;
 	skos:prefLabel "Dataset"^^xsd:string ;
+	.
+
+dcat:Distribution
+	a owl:Class ;
+	rdfs:subClassOf gist:Content ;
+	skos:definition "A specific representation of a dataset, such as a downloadable file (DCAT 3)."^^xsd:string ;
+	skos:prefLabel "Distribution"^^xsd:string ;
+	.
+
+spdx:Checksum
+	a owl:Class ;
+	rdfs:subClassOf gist:Content ;
+	skos:definition "A value that allows the contents of a file to be authenticated, with the algorithm that produced it (SPDX)."^^xsd:string ;
+	skos:prefLabel "Checksum"^^xsd:string ;
 	.
 
 qb:DimensionProperty

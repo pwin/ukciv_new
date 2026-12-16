@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ukciv knowledge graph · Semantechs</title>
+    <meta name="description" content="Releases, missing values and the provenance of every figure in the ukciv knowledge graph, loaded on demand into a triplestore in your browser." />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="logo-area">
+        <a class="brand" href="https://semantechs.co.uk" target="_blank" rel="noopener" title="Semantechs home page (opens in a new tab)">
+          <img src="./src/assets/semantechsLogo.jpeg" alt="Semantechs" class="app-logo" />
+          <h1>Semantechs</h1>
+        </a>
+        <span class="header-title">ukciv knowledge graph · releases, gaps and receipts</span>
+      </div>
+      <span class="header-content">
+        <span class="header-engine" title="Queries run in HOLOS, the triplestore in SemOps System, compiled to WebAssembly (semops-wasm)">SPARQL by HOLOS (WebAssembly)</span>
+        <button class="help-button" id="help" title="About this page" aria-label="About this page">?</button>
+      </span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="timeline" aria-selected="true">Releases</button>
+      <button role="tab" data-tab="matrix" aria-selected="false">Missing values</button>
+      <button role="tab" data-tab="benefits" aria-selected="false">What RDF adds</button>
+    </nav>
+
+    <main class="app-main">
+      <section class="view" id="view-timeline" role="tabpanel"></section>
+      <section class="view" id="view-matrix" role="tabpanel" hidden></section>
+      <section class="view" id="view-benefits" role="tabpanel" hidden></section>
+      <aside class="side" id="side" aria-live="polite">
+        <p class="muted">Click a release, or a cell in <em>Missing values</em>, to see where its figures came from.</p>
+      </aside>
+    </main>
+
+    <footer class="status">
+      <span id="loading">Starting the triplestore…</span>
+      <span id="attribution" class="muted"></span>
+    </footer>
+
+    <dialog id="about">
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      <h2>About this page</h2>
+      <p>The <a href="https://github.com/pwin/ukciv_new" target="_blank" rel="noopener">ukciv knowledge graph</a> holds the
+        figures behind the <a href="https://christiandwood.com/experiments/ukciv/" target="_blank" rel="noopener">ukciv map</a>
+        as RDF: every release of every source, each version in its own named graph, with the catalogue saying where every
+        file came from. It is built on gist, Zazuko's Cube Schema, DCAT 3 and PROV-O.</p>
+      <h3>How the data gets here</h3>
+      <p>The graph is exported as about 300 gzipped N-Quads files: each small graph whole, and each cube one file per
+        period. An index, itself RDF, describes every file. This page loads the index into HOLOS, the triplestore in
+        SemOps System, running in your browser. Each view asks the index with SPARQL which files it needs, and only those
+        are fetched, checked against their sha256 and loaded. The status bar counts them.</p>
+      <p>The files can live anywhere that serves them with CORS. Add <code>?data=</code> and the URL of an
+        <code>index.trig</code> to load them from elsewhere, such as GitHub's raw files.</p>
+      <h3>The views</h3>
+      <ul>
+        <li><strong>Releases.</strong> Every release of every series, drawn over the years it covers, coloured by how the
+          series behaves: restating, adding or a reference edition.</li>
+        <li><strong>Missing values.</strong> Every figure of a cube, area by period. Published figures are shaded by value
+          within each column. Missing ones are coloured by the reason the graph records, never shown as zero.</li>
+        <li><strong>What RDF adds.</strong> Seven things the model makes possible, each shown by running it here.</li>
+      </ul>
+      <h3>Licences</h3>
+      <p>The figures are published by the Office for National Statistics, National Records of Scotland and NISRA under
+        the Open Government Licence v3.0. ukciv's own additions are licensed under CC BY 4.0, and this page's code under
+        MIT or Apache-2.0. The status bar gives the attribution for the data loaded.</p>
+    </dialog>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
