@@ -1,0 +1,108 @@
+@prefix cube: <https://cube.link/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix ukv: <https://www.semantechs.co.uk/ns/ontology/ukciv/> .
+@prefix ukx: <https://www.semantechs.co.uk/ns/taxonomy/ukciv/> .
+@prefix uksh: <https://www.semantechs.co.uk/ns/shapes/ukciv/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Shapes for the catalogue graph (revised_proposal.md, sections 6.6 and 7). Every figure must trace back to
+# a downloaded file with its URL, size and sha256, under a licence with an attribution statement.
+
+uksh:SeriesShape
+	a sh:NodeShape ;
+	sh:targetClass dcat:DatasetSeries ;
+	sh:property
+		[ sh:path dct:title ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path dct:publisher ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path dct:license ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path ukv:attributionStatement ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path ukv:seriesBehaviour ; sh:minCount 1 ; sh:maxCount 1 ;
+		  sh:in ( ukx:behaviour-restating ukx:behaviour-adding ukx:behaviour-overlapping ukx:behaviour-vintage ) ] ,
+		[ sh:path dct:accrualPeriodicity ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path dcat:first ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path dcat:last ; sh:minCount 1 ; sh:maxCount 1 ] ;
+	.
+
+uksh:ReleaseShape
+	a sh:NodeShape ;
+	sh:targetSubjectsOf dcat:inSeries ;
+	sh:property
+		[ sh:path dct:title ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path dcat:inSeries ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dcat:DatasetSeries ] ,
+		[ sh:path dcat:prev ; sh:maxCount 1 ] ,
+		[ sh:path dcat:hasVersion ; sh:minCount 1 ] ,
+		[ sh:path dcat:hasCurrentVersion ; sh:minCount 1 ; sh:maxCount 1 ] ;
+	sh:sparql [
+		a sh:SPARQLConstraint ;
+		sh:message "The current version {?v} is not one of the release's versions." ;
+		sh:prefixes uksh:prefixes ;
+		sh:select """
+			SELECT $this ?v WHERE {
+				$this dcat:hasCurrentVersion ?v .
+				FILTER NOT EXISTS { $this dcat:hasVersion ?v }
+			}""" ;
+	] ;
+	.
+
+uksh:VersionShape
+	a sh:NodeShape ;
+	sh:targetObjectsOf dcat:hasVersion ;
+	sh:property
+		[ sh:path dct:title ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path dcat:version ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+		[ sh:path dct:license ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path ukv:attributionStatement ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path dcat:distribution ; sh:minCount 1 ; sh:class dcat:Distribution ] ,
+		[ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:class prov:Activity ] ,
+		[ sh:path dct:hasPart ; sh:class cube:Cube ] ;
+	.
+
+uksh:DistributionShape
+	a sh:NodeShape ;
+	sh:targetClass dcat:Distribution ;
+	sh:property
+		[ sh:path dct:title ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path dcat:downloadURL ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path dcat:mediaType ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path dcat:byteSize ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ,
+		[ sh:path spdx:checksum ; sh:minCount 1 ; sh:maxCount 1 ; sh:node uksh:Sha256Shape ] ,
+		[ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:node uksh:FetchShape ] ;
+	.
+
+uksh:Sha256Shape
+	a sh:NodeShape ;
+	sh:property
+		[ sh:path spdx:algorithm ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue spdx:checksumAlgorithm_sha256 ] ,
+		[ sh:path spdx:checksumValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:hexBinary ;
+		  sh:pattern "^[0-9a-f]{64}$" ] ;
+	.
+
+uksh:FetchShape
+	a sh:NodeShape ;
+	sh:class prov:Activity ;
+	sh:property [ sh:path prov:endedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+	.
+
+uksh:CatalogueCubeShape
+	a sh:NodeShape ;
+	sh:targetObjectsOf dct:hasPart ;
+	sh:class cube:Cube ;
+	sh:property
+		[ sh:path dct:isVersionOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path ukv:observationCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ,
+		[ sh:path ( dct:temporal dcat:startDate ) ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+		[ sh:path ( dct:temporal dcat:endDate ) ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+	.
+
+uksh:prefixes
+	sh:declare
+		[ sh:prefix "dcat" ; sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ] ,
+		[ sh:prefix "dct" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+		[ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+		[ sh:prefix "ukv" ; sh:namespace "https://www.semantechs.co.uk/ns/ontology/ukciv/"^^xsd:anyURI ] ,
+		[ sh:prefix "ukx" ; sh:namespace "https://www.semantechs.co.uk/ns/taxonomy/ukciv/"^^xsd:anyURI ] ;
+	.

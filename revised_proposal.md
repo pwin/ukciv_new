@@ -227,7 +227,11 @@ zone to TTWA. Any district-level figure can then be rolled up to TTWAs with one 
 ### 6.3 Observations
 
 - **Cubes.** Each version of a release holds one or more cubes, one for each set of dimensions. For example,
-  GDP has one cube by area and year, and another for GVA by area, year and industry.
+  GDP has one cube by area and year, and another for GVA by area, year and industry. A cube's IRI is
+  `<version>/cube/<kind>`, and `dct:isVersionOf` links it to the series-level cube `<series>/cube/<kind>`,
+  which is what the latest graph and the consolidation rules compare across releases. (The example in §6.7
+  makes the version itself the cube, which works only while a version has one cube; Phase 1 uses separate
+  cube IRIs.)
 - **Key dimensions.** These are the area or feature, the period, and any dimensions the source adds
   (industry, sex, technology and so on).
   - The period is a placetime URI: `http://reference.data.gov.uk/id/year/2024`, `…/id/month/2026-09`, or an
@@ -459,6 +463,9 @@ Because each version's graph IRI is its version IRI, resolving a consolidation n
 - either materialise it into the consolidation's named graph with SPARQL `ADD`
 - or pass the list to HOLOS as the default graph at query time (`Store.query(..., default_graph=[...])`).
 
+Phase 1 resolves consolidations at query time: copying one would duplicate over a million quads, and an
+`ADD` that large exceeds one HOLOS commit.
+
 SHACL on the manifest checks that:
 
 - every import is a version listed in the catalogue
@@ -485,8 +492,11 @@ A natural first consolidation is "as built for the site on 7 December 2026".
 **Invariants** carried over from the site's checks, as SHACL-SPARQL:
 - missing values are `cube:Undefined`, never 0
 - TTWA figures sum exactly to their districts' totals
-- districts sum to their region within the ONS rounding of £0.5m per district (the site's districts sum
-  to £1m less than its regions), and the regions plus Extra-Regio sum exactly to UK GDP
+- districts sum to their region within the ONS rounding of £0.5m per district, and the regions plus
+  Extra-Regio sum to UK GDP within rounding. With the ONS's published 2024 figures, the regions plus
+  Extra-Regio (£25,140m) are £1m over UK GDP, and the ONS's own "UK less Extra-Regio" (£2,858,866m) equals
+  the districts' sum, not the regions' (£2,858,867m). The site derives Extra-Regio as UK less the regions
+  (£25,139m), which makes its own figures add up exactly.
 - every measure has a caveat wherever the site's lens has one
 - Northern Ireland councils have no pay, rent or unemployment values, as the site records.
 
@@ -614,6 +624,8 @@ The latest graph should be in the low millions of triples. Restating monthly ser
 §14 lists the retention options.
 
 ## 12. Phases
+
+Phase 0 was done on 16 December 2026, and so was Phase 1 ([docs/phases/phase-1.md](docs/phases/phase-1.md)).
 
 | Phase | Work | Done when |
 |---|---|---|

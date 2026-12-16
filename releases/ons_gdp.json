@@ -1,0 +1,101 @@
+{
+  "series": "ons_gdp",
+  "files": {
+    "1998to2023/v1/regional_gdp_itl_1998to2023.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductallnutslevelregions/1998to2023/regionalgrossdomesticproductgdpbyallinternationalterritoriallevelitlregions.xlsx",
+      "sha256": "3c0c1e629f335d0bc8c0b996b0a7e039cdf311e16e18d067b18a252c8a643495",
+      "bytes": 621124,
+      "retrieved": "2026-12-16T07:05:53+00:00"
+    },
+    "1998to2023/v1/regional_gdp_la_1998to2023.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductlocalauthorities/1998to2023/regionalgrossdomesticproductgdplocalauthorities.xlsx",
+      "sha256": "1054f23e094329e58e2eeb874346377e721f82b66b64ca51ab1790cb42277aa4",
+      "bytes": 834162,
+      "retrieved": "2026-12-16T07:05:53+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlcnortheast_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlcnortheast/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlcnortheast.xlsx",
+      "sha256": "baf46312d567f1912125479582aa39366b41b9e92eb5bf93b2f30b1b81ef8233",
+      "bytes": 460748,
+      "retrieved": "2026-12-16T07:05:55+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tldnorthwest_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tldnorthwest/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestldnorthwest.xlsx",
+      "sha256": "4f754730b71ad6300cb77ea77b8ca185f3742e08f473ab0b9c4b83954638a2f8",
+      "bytes": 1282510,
+      "retrieved": "2026-12-16T07:06:27+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tleyorkshireandthehumber_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tleyorkshireandthehumber/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestleyorkshireandthehumber.xlsx",
+      "sha256": "fea6ca699b8a6584ccfbcf5d40038d6d666bd379b54566578e30df77aba04914",
+      "bytes": 577804,
+      "retrieved": "2026-12-16T07:06:28+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlfeastmidlands_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlfeastmidlands/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlfeastmidlands.xlsx",
+      "sha256": "9104618a79bd82aa6f663fcb87bab53d4559d4c5b2905b029f8734664f0b0836",
+      "bytes": 1268417,
+      "retrieved": "2026-12-16T07:06:29+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlgwestmidlands_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlgwestmidlands/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlgwestmidlands.xlsx",
+      "sha256": "b42cef19401e024181fb3b0e7d80d4c85b05ca487fe666694f4a1ee533e167c4",
+      "bytes": 1101106,
+      "retrieved": "2026-12-16T07:06:30+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlheast_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlheastofengland/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlheast.xlsx",
+      "sha256": "fcd35611ba00074e465e62768937c7d842af7d46696bf46a5a55580f012bf770",
+      "bytes": 1631067,
+      "retrieved": "2026-12-16T07:06:34+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlilondon_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlilondon/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlilondon.xlsx",
+      "sha256": "cfa374703e95724394d1b313fc7b1113c13cef13b943b2d8f5b6f13bda499d3e",
+      "bytes": 1232010,
+      "retrieved": "2026-12-16T07:06:37+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tljsoutheast_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tljsoutheast/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestljsoutheast.xlsx",
+      "sha256": "7d81fcb68b7a0ad323ee2b82131993ff69f36db75313020a8ee61c9b86962c96",
+      "bytes": 2312405,
+      "retrieved": "2026-12-16T07:06:41+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlksouthwest_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlksouthwest/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlksouthwest.xlsx",
+      "sha256": "ec49caeec6a1aa03b5a1adf6ad819711edcdd1b611296ac87ff42e5503fe1754",
+      "bytes": 1045465,
+      "retrieved": "2026-12-16T07:06:42+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tllwales_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tllwales/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestllwales.xlsx",
+      "sha256": "c2a918b4c91a1f84fa75a2f80dd993ddd94ef38eeeb107942133b7f9c5de5d5c",
+      "bytes": 831386,
+      "retrieved": "2026-12-16T07:06:42+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlmscotland_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlmscotland/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlmscotland.xlsx",
+      "sha256": "e34ea562c2978fc5fdf2d182c0a2613e56d8e236d9f34a9748e2ed4007025c8a",
+      "bytes": 1195912,
+      "retrieved": "2026-12-16T07:07:15+00:00"
+    },
+    "1998to2024/v1/gva_by_industry_la_tlnnorthernireland_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiesbyitl1region/tlnnorthernireland/regionalgrossvalueaddedbalancedbyindustrylocalauthoritiestlnnorthernireland.xlsx",
+      "sha256": "09a61682f25f5682fe13ea1760658b9edbce1739ed24d8d399b1fa750c5151f1",
+      "bytes": 425952,
+      "retrieved": "2026-12-16T07:07:15+00:00"
+    },
+    "1998to2024/v1/regional_gdp_itl_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductallnutslevelregions/1998to2024/regionalgrossdomesticproductgdpbyallinternationalterritoriallevelitlregions.xlsx",
+      "sha256": "1bbe0ab22701bdf9a360d5ffee1a3f842931f8ea53e40f74ff45e0e34da60333",
+      "bytes": 722103,
+      "retrieved": "2026-12-16T07:05:54+00:00"
+    },
+    "1998to2024/v1/regional_gdp_la_1998to2024.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/regionalgrossdomesticproductlocalauthorities/1998to2024/regionalgrossdomesticproductgdplocalauthorities.xlsx",
+      "sha256": "8342c4586c71e614c897a326b994bee4dad012f9db258a2fc5f0bfdb4c0a3a48",
+      "bytes": 984010,
+      "retrieved": "2026-12-16T07:05:55+00:00"
+    }
+  }
+}

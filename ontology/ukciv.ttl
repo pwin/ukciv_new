@@ -1,0 +1,263 @@
+@prefix cube: <https://cube.link/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ukv: <https://www.semantechs.co.uk/ns/ontology/ukciv/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The ukciv extension: the areas, identifiers, dimensions and measures of the ukciv knowledge graph, as an
+# extension of gist 14.1.0. Observations are cube.link cubes (https://cube.link/); the properties here are
+# their dimensions and measures, typed as Data Cube component properties so that StatDCAT-AP records can
+# point at them. Code lists are in the taxonomy file (ukciv-taxonomy.ttl), in the taxonomy namespace.
+# Laid out as gist and SemOps placetime lay out their files.
+
+<https://www.semantechs.co.uk/ontology/ukciv>
+	a owl:Ontology ;
+	owl:imports <https://w3id.org/semanticarts/ontology/gistCore14.1.0> ;
+	owl:versionIRI <https://www.semantechs.co.uk/ontology/ukciv0.1.0> ;
+	skos:definition "Areas, identifiers, dimensions and measures for UK public statistics by place, as an extension of gist."^^xsd:string ;
+	skos:prefLabel "ukciv"^^xsd:string ;
+	.
+
+# Areas
+
+ukv:Country
+	a owl:Class ;
+	rdfs:subClassOf gist:GovernedGeoRegion ;
+	skos:definition "A sovereign state's whole territory, as its statistics report it."^^xsd:string ;
+	skos:example "The United Kingdom (GSS code K02000001)."^^xsd:string ;
+	skos:prefLabel "Country"^^xsd:string ;
+	.
+
+ukv:Nation
+	a owl:Class ;
+	rdfs:subClassOf gist:GovernedGeoRegion ;
+	skos:definition "One of the four nations of the United Kingdom: England, Wales, Scotland and Northern Ireland."^^xsd:string ;
+	skos:prefLabel "Nation"^^xsd:string ;
+	skos:scopeNote "Wales, Scotland and Northern Ireland are also ITL1 regions."^^xsd:string ;
+	.
+
+ukv:Itl1Region
+	a owl:Class ;
+	rdfs:subClassOf gist:GeoRegion ;
+	skos:definition "A first-level region of the UK's International Territorial Levels: one of the nine English regions, Wales, Scotland or Northern Ireland."^^xsd:string ;
+	skos:prefLabel "ITL1 Region"^^xsd:string ;
+	skos:scopeNote "Each is the union of whole local authority districts. Extra-Regio is not one of them."^^xsd:string ;
+	.
+
+ukv:ExtraRegio
+	a owl:Class ;
+	rdfs:subClassOf gist:GeoRegion ;
+	skos:definition "The part of the UK's economic territory that cannot be assigned to any region."^^xsd:string ;
+	skos:prefLabel "Extra-Regio"^^xsd:string ;
+	skos:scopeNote "Mostly the offshore oil and gas fields of the continental shelf, plus embassies and forces abroad. UK GDP includes it, so the ITL1 regions sum to UK GDP less Extra-Regio."^^xsd:string ;
+	.
+
+ukv:LocalAuthorityDistrict
+	a owl:Class ;
+	rdfs:subClassOf gist:GovernedGeoRegion ;
+	skos:definition "The area of a lower-tier or unitary local authority: a district, unitary authority, metropolitan district or London borough in England, a principal area in Wales, a council area in Scotland, or a local government district in Northern Ireland."^^xsd:string ;
+	skos:prefLabel "Local Authority District"^^xsd:string ;
+	.
+
+ukv:TravelToWorkArea
+	a owl:Class ;
+	rdfs:subClassOf gist:GeoRegion ;
+	skos:definition "An area in which most people both live and work, defined by the ONS from census commuting flows."^^xsd:string ;
+	skos:prefLabel "Travel to Work Area"^^xsd:string ;
+	skos:scopeNote "Travel to work areas are made of small areas, not districts, so they cross district and sometimes national borders."^^xsd:string ;
+	.
+
+# Identifiers
+
+ukv:GssCode
+	a owl:Class ;
+	rdfs:subClassOf gist:ID ;
+	skos:definition "A nine-character Government Statistical Service code for a statistical or administrative area."^^xsd:string ;
+	skos:example "E06000001 (Hartlepool); K02000001 (the United Kingdom)."^^xsd:string ;
+	skos:prefLabel "GSS Code"^^xsd:string ;
+	.
+
+ukv:ItlCode
+	a owl:Class ;
+	rdfs:subClassOf gist:ID ;
+	skos:definition "A code of the UK's International Territorial Levels classification."^^xsd:string ;
+	skos:example "TLC (North East); TLZ (Extra-Regio)."^^xsd:string ;
+	skos:prefLabel "ITL Code"^^xsd:string ;
+	.
+
+# Code lists (members are in the taxonomy namespace)
+
+ukv:SeriesBehaviour
+	a owl:Class ;
+	rdfs:subClassOf gist:Category ;
+	skos:definition "How the releases of a series relate to one another, which decides what the latest value of each observation is."^^xsd:string ;
+	skos:prefLabel "Series Behaviour"^^xsd:string ;
+	.
+
+ukv:ObservationStatus
+	a owl:Class ;
+	rdfs:subClassOf gist:Category ;
+	skos:definition "Why an observation's value is missing or should be read with care, as its publisher flags it."^^xsd:string ;
+	skos:prefLabel "Observation Status"^^xsd:string ;
+	.
+
+ukv:Industry
+	a owl:Class ;
+	rdfs:subClassOf gist:Category ;
+	skos:definition "A grouping of economic activity, as a publisher breaks its figures down by industry."^^xsd:string ;
+	skos:prefLabel "Industry"^^xsd:string ;
+	.
+
+# Consolidations
+
+ukv:Consolidation
+	a owl:Class ;
+	rdfs:subClassOf gist:Collection ;
+	skos:definition "A pinned selection of release versions and reference editions, written as an ontology whose imports are their version IRIs."^^xsd:string ;
+	skos:prefLabel "Consolidation"^^xsd:string ;
+	skos:scopeNote "Each version's named graph has the version's IRI, so the imports name the graphs to merge and need no lookup."^^xsd:string ;
+	.
+
+# Dimensions
+
+ukv:area
+	a owl:ObjectProperty , qb:DimensionProperty ;
+	rdfs:range gist:GeoRegion ;
+	rdfs:domain cube:Observation ;
+	skos:definition "Relates an observation to the area it describes."^^xsd:string ;
+	skos:prefLabel "area"^^xsd:string ;
+	.
+
+ukv:period
+	a owl:ObjectProperty , qb:DimensionProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "Relates an observation to its reference period, a reference.data.gov.uk interval or instant as SemOps placetime serves them."^^xsd:string ;
+	skos:prefLabel "period"^^xsd:string ;
+	skos:scopeNote "The publisher's reference period, which is not always the year in a release's name."^^xsd:string ;
+	.
+
+ukv:industry
+	a owl:ObjectProperty , qb:DimensionProperty ;
+	rdfs:range ukv:Industry ;
+	rdfs:domain cube:Observation ;
+	skos:definition "Relates an observation to the industry it covers."^^xsd:string ;
+	skos:prefLabel "industry"^^xsd:string ;
+	.
+
+ukv:status
+	a owl:ObjectProperty , qb:AttributeProperty ;
+	rdfs:range ukv:ObservationStatus ;
+	rdfs:domain cube:Observation ;
+	skos:definition "Relates an observation to its publisher's flag on its value."^^xsd:string ;
+	skos:prefLabel "status"^^xsd:string ;
+	skos:scopeNote "Present only when the publisher flags the value. Every missing value (cube:Undefined) has one."^^xsd:string ;
+	.
+
+# Measures. Values are whole numbers, or cube:Undefined when the publisher gives none.
+
+ukv:population
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "The number of usual residents of an area at a point in time."^^xsd:string ;
+	skos:prefLabel "population"^^xsd:string ;
+	.
+
+ukv:gdp
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "Gross domestic product at current market prices from the balanced regional accounts, in whole pounds, counted where the work is done."^^xsd:string ;
+	skos:prefLabel "GDP"^^xsd:string ;
+	skos:scopeNote "The ONS publishes £ million; whole pounds are the same figures, exactly."^^xsd:string ;
+	.
+
+ukv:gva
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "Gross value added at current basic prices from the balanced regional accounts, in whole pounds: GDP before taxes less subsidies on products."^^xsd:string ;
+	skos:prefLabel "GVA"^^xsd:string ;
+	.
+
+ukv:medianGrossAnnualPayFullTime
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "The median gross annual pay of full-time employees, in whole pounds."^^xsd:string ;
+	skos:prefLabel "median gross annual pay, full-time"^^xsd:string ;
+	skos:scopeNote "From a 1% sample of PAYE jobs, so small areas' medians are imprecise; employees only, not the self-employed."^^xsd:string ;
+	.
+
+# Catalogue
+
+ukv:seriesBehaviour
+	a owl:ObjectProperty ;
+	rdfs:range ukv:SeriesBehaviour ;
+	skos:definition "Relates a dataset series to how its releases relate to one another."^^xsd:string ;
+	skos:prefLabel "series behaviour"^^xsd:string ;
+	.
+
+ukv:attributionStatement
+	a owl:DatatypeProperty ;
+	rdfs:domain dcat:Dataset ;
+	rdfs:range rdf:langString ;
+	skos:definition "The attribution a dataset's licence asks re-users to give."^^xsd:string ;
+	skos:prefLabel "attribution statement"^^xsd:string ;
+	.
+
+ukv:observationCount
+	a owl:DatatypeProperty ;
+	rdfs:domain cube:Cube ;
+	rdfs:range xsd:nonNegativeInteger ;
+	skos:definition "The number of observations in a cube."^^xsd:string ;
+	skos:prefLabel "observation count"^^xsd:string ;
+	.
+
+# Terms from other vocabularies that ukciv uses, declared so that its checks can see them as classes. The
+# definitions paraphrase their own specifications: cube.link (https://cube.link/), DCAT 3 and the RDF Data Cube
+# vocabulary (http://purl.org/linked-data/cube). Placing cube.link's classes under gist:Content is ukciv's
+# alignment, not cube.link's.
+
+cube:Observation
+	a owl:Class ;
+	rdfs:subClassOf gist:Content ;
+	skos:definition "A single observation in a cube: its key dimensions identify it and its measure dimensions give its values (cube.link)."^^xsd:string ;
+	skos:prefLabel "Observation"^^xsd:string ;
+	.
+
+cube:Cube
+	a owl:Class ;
+	rdfs:subClassOf gist:Content ;
+	skos:definition "A multidimensional dataset of observations, with a SHACL shape that describes their structure (cube.link)."^^xsd:string ;
+	skos:prefLabel "Cube"^^xsd:string ;
+	.
+
+dcat:Dataset
+	a owl:Class ;
+	rdfs:subClassOf gist:Content ;
+	skos:definition "A collection of data, published or curated by a single agent, and available for access or download in one or more representations (DCAT 3)."^^xsd:string ;
+	skos:prefLabel "Dataset"^^xsd:string ;
+	.
+
+qb:DimensionProperty
+	a owl:Class ;
+	rdfs:subClassOf rdf:Property ;
+	skos:definition "A property that identifies an observation within a dataset, such as its area or period (RDF Data Cube)."^^xsd:string ;
+	skos:prefLabel "Dimension property"^^xsd:string ;
+	.
+
+qb:MeasureProperty
+	a owl:Class ;
+	rdfs:subClassOf rdf:Property ;
+	skos:definition "A property that gives the value an observation records (RDF Data Cube)."^^xsd:string ;
+	skos:prefLabel "Measure property"^^xsd:string ;
+	.
+
+qb:AttributeProperty
+	a owl:Class ;
+	rdfs:subClassOf rdf:Property ;
+	skos:definition "A property that qualifies how an observation's value should be read, such as a status flag (RDF Data Cube)."^^xsd:string ;
+	skos:prefLabel "Attribute property"^^xsd:string ;
+	.

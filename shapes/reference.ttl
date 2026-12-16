@@ -1,0 +1,80 @@
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ukv: <https://www.semantechs.co.uk/ns/ontology/ukciv/> .
+@prefix uksh: <https://www.semantechs.co.uk/ns/shapes/ukciv/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Shapes for the reference layer (revised_proposal.md, section 6.2): every area has a name, its identifiers
+# and its place in the hierarchy (district, ITL1 region, nation, UK).
+
+uksh:AreaShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:Country , ukv:Nation , ukv:Itl1Region , ukv:LocalAuthorityDistrict , ukv:TravelToWorkArea ,
+		ukv:ExtraRegio ;
+	sh:property
+		[ sh:path skos:prefLabel ; sh:minCount 1 ; sh:uniqueLang true ; sh:datatype rdf:langString ] ,
+		[ sh:path gist:isIdentifiedBy ; sh:minCount 1 ; sh:node uksh:IdentifierShape ] ,
+		[ sh:path gist:isGeoContainedIn ; sh:maxCount 1 ] ;
+	.
+
+uksh:GssCodedAreaShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:Country , ukv:Nation , ukv:LocalAuthorityDistrict , ukv:TravelToWorkArea ;
+	sh:property [
+		sh:path gist:isIdentifiedBy ;
+		sh:qualifiedValueShape [ sh:class ukv:GssCode ] ;
+		sh:qualifiedMinCount 1 ;
+		sh:qualifiedMaxCount 1 ;
+	] , [
+		sh:path owl:sameAs ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
+	] ;
+	.
+
+uksh:Itl1RegionShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:Itl1Region ;
+	sh:property [
+		sh:path gist:isIdentifiedBy ;
+		sh:qualifiedValueShape [ sh:class ukv:ItlCode ] ;
+		sh:qualifiedMinCount 1 ;
+		sh:qualifiedMaxCount 1 ;
+	] , [
+		sh:path gist:isGeoContainedIn ; sh:minCount 1 ;
+		sh:or ( [ sh:class ukv:Nation ] [ sh:class ukv:Country ] ) ;
+	] ;
+	.
+
+uksh:DistrictShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:LocalAuthorityDistrict ;
+	sh:property [ sh:path gist:isGeoContainedIn ; sh:minCount 1 ; sh:class ukv:Itl1Region ] ;
+	.
+
+uksh:NationShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:Nation ;
+	sh:property [ sh:path gist:isGeoContainedIn ; sh:minCount 1 ; sh:class ukv:Country ] ;
+	.
+
+uksh:IdentifierShape
+	a sh:NodeShape ;
+	sh:class gist:ID ;
+	sh:property
+		[ sh:path gist:uniqueText ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ,
+		[ sh:path gist:isAllocatedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+	.
+
+uksh:GssCodeShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:GssCode ;
+	sh:property [ sh:path gist:uniqueText ; sh:pattern "^[EKNSW][0-9]{8}$" ] ;
+	.
+
+uksh:ItlCodeShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:ItlCode ;
+	sh:property [ sh:path gist:uniqueText ; sh:pattern "^TL[A-Z0-9]{1,3}$" ] ;
+	.

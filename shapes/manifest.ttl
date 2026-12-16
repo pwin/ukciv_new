@@ -1,0 +1,87 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ukv: <https://www.semantechs.co.uk/ns/ontology/ukciv/> .
+@prefix uksh: <https://www.semantechs.co.uk/ns/shapes/ukciv/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The rules for a pinned consolidation (revised_proposal.md, section 7.6), checked against the manifest
+# together with the catalogue:
+#
+# 1. every import is a version listed in the catalogue
+# 2. at most one version of each release is imported
+# 3. no two imported cubes that are versions of the same series-level cube cover overlapping periods. This
+#    stands in for "no two imported versions give the same observation key": it is checked on the
+#    catalogue alone and errs on the strict side. It rejects two releases of a restating series, and two
+#    releases of an overlapping series that share a period; adding releases pass.
+# 4. at most one release of a reference (vintage) series is imported.
+#
+# The licence profile (rule 5 in the proposal) comes in Phase 3.
+
+uksh:ConsolidationShape
+	a sh:NodeShape ;
+	sh:targetClass ukv:Consolidation ;
+	sh:class owl:Ontology ;
+	sh:property
+		[ sh:path owl:versionIRI ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+		[ sh:path dct:title ; sh:minCount 1 ; sh:maxCount 1 ] ,
+		[ sh:path owl:imports ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+	sh:sparql [
+		a sh:SPARQLConstraint ;
+		sh:message "Imports {?v}, which is not a version in the catalogue." ;
+		sh:prefixes uksh:prefixes ;
+		sh:select """
+			SELECT $this ?v WHERE {
+				$this owl:imports ?v .
+				FILTER NOT EXISTS { ?release dcat:hasVersion ?v }
+			}""" ;
+	] , [
+		a sh:SPARQLConstraint ;
+		sh:message "Imports two versions of the release {?release}: {?a} and {?b}." ;
+		sh:prefixes uksh:prefixes ;
+		sh:select """
+			SELECT $this ?release ?a ?b WHERE {
+				$this owl:imports ?a , ?b .
+				FILTER (STR(?a) < STR(?b))
+				?release dcat:hasVersion ?a , ?b .
+			}""" ;
+	] , [
+		a sh:SPARQLConstraint ;
+		sh:message "Imports {?a} and {?b}, which both cover {?kind} from {?from} to {?to}." ;
+		sh:prefixes uksh:prefixes ;
+		sh:select """
+			SELECT $this ?a ?b ?kind ?from ?to WHERE {
+				$this owl:imports ?a , ?b .
+				FILTER (STR(?a) < STR(?b))
+				?a dct:hasPart ?ca . ?ca dct:isVersionOf ?kind ; dct:temporal ?ta .
+				?b dct:hasPart ?cb . ?cb dct:isVersionOf ?kind ; dct:temporal ?tb .
+				?ta dcat:startDate ?sa ; dcat:endDate ?ea .
+				?tb dcat:startDate ?sb ; dcat:endDate ?eb .
+				FILTER (?sa <= ?eb && ?sb <= ?ea)
+				BIND (IF(?sa > ?sb, ?sa, ?sb) AS ?from)
+				BIND (IF(?ea < ?eb, ?ea, ?eb) AS ?to)
+			}""" ;
+	] , [
+		a sh:SPARQLConstraint ;
+		sh:message "Imports two editions of the reference series {?series}: {?a} and {?b}." ;
+		sh:prefixes uksh:prefixes ;
+		sh:select """
+			SELECT $this ?series ?a ?b WHERE {
+				$this owl:imports ?a , ?b .
+				FILTER (STR(?a) < STR(?b))
+				?ra dcat:hasVersion ?a ; dcat:inSeries ?series .
+				?rb dcat:hasVersion ?b ; dcat:inSeries ?series .
+				FILTER (?ra != ?rb)
+				?series ukv:seriesBehaviour ukx:behaviour-vintage .
+			}""" ;
+	] ;
+	.
+
+uksh:prefixes
+	sh:declare
+		[ sh:prefix "dcat" ; sh:namespace "http://www.w3.org/ns/dcat#"^^xsd:anyURI ] ,
+		[ sh:prefix "dct" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+		[ sh:prefix "owl" ; sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+		[ sh:prefix "ukv" ; sh:namespace "https://www.semantechs.co.uk/ns/ontology/ukciv/"^^xsd:anyURI ] ,
+		[ sh:prefix "ukx" ; sh:namespace "https://www.semantechs.co.uk/ns/taxonomy/ukciv/"^^xsd:anyURI ] ;
+	.

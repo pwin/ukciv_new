@@ -1,0 +1,22 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ukv: <https://www.semantechs.co.uk/ns/ontology/ukciv/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@base <https://www.semantechs.co.uk/ns/data/ukciv/> .
+
+# The releases the ukciv site was built from on 7 December 2026, for the series in the graph so far. Every
+# file behind these versions has the same sha256 as the site's own copy (its sources.json), except the
+# LAD-to-country lookup and the TTWA names, which the site doesn't fetch. Phase 2 adds the other series.
+
+<consolidation/site-2026-12-07>
+	a owl:Ontology , ukv:Consolidation ;
+	owl:versionIRI <consolidation/site-2026-12-07/phase-1> ;
+	dct:title "As built for the ukciv site on 7 December 2026 (Phase 1 series)"@en ;
+	dct:created "2026-12-16"^^xsd:date ;
+	owl:imports
+		<ons_boundaries/2024-12/v1> ,
+		<ttwa/2011/v1> ,
+		<ons_mye/mid-2025/v1> ,
+		<ashe/2026/provisional> ,
+		<ons_gdp/1998to2024/v1> ;
+	.

@@ -123,7 +123,9 @@ def verify() -> list[str]:
     if recorded["archive_sha256"] != pin["sha256"]:
         problems.append("vendor/ukciv was extracted from a different archive than the pin names")
     expected = {f["path"]: f["sha256"] for f in recorded["files"]}
-    present = {p.relative_to(TARGET_DIR).as_posix() for p in TARGET_DIR.rglob("*") if p.is_file()}
+    # Bytecode is never vendored (the pin excludes it), so a __pycache__ left by running the site's code is ignored.
+    present = {p.relative_to(TARGET_DIR).as_posix() for p in TARGET_DIR.rglob("*")
+               if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"}
     for path in sorted(expected.keys() - present):
         problems.append(f"missing: {path}")
     for path in sorted(present - expected.keys()):

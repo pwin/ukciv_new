@@ -1,0 +1,11 @@
+{
+  "series": "ons_mye",
+  "files": {
+    "mid-2025/v1/mye25tablesuk.xlsx": {
+      "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland/mid2025/mye25tablesuk.xlsx",
+      "sha256": "8ae244e3341257ecccaee55f4973fe12f46afe6656ead6c1a9ed3f4f8585e40f",
+      "bytes": 1026940,
+      "retrieved": "2026-12-16T07:05:36+00:00"
+    }
+  }
+}

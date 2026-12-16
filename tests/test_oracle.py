@@ -33,7 +33,9 @@ def test_figures_quoted_in_the_proposal():
     assert _expected("fixed_ttwa_metro_count") == 147
 
 
-def test_regions_and_extra_regio_make_uk_gdp():
+def test_site_extra_regio_is_uk_less_regions():
+    """The site derives Extra-Regio as the residual, so on the site's figures this is exact. (On the ONS's
+    published figures it is £1m over: Extra-Regio is published as £25,140m.)"""
     assert _expected("fixed_regions_gdp_2024_sum") + _expected("fixed_extra_regio_gdp_2024") == _expected("fixed_uk_gdp_2024")
 
 

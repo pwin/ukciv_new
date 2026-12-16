@@ -73,8 +73,10 @@ SPECS: list[Spec] = [
     Spec("fixed_uk_gdp_2024", "UK GDP 2024, current prices, whole pounds", 1, "uk_gdp.rq",
          "nation.json nation.gdp", _uk_gdp,
          note="The ONS publishes £ million; the site and the graph hold whole pounds."),
-    Spec("fixed_extra_regio_gdp_2024", "Extra-Regio GDP 2024, whole pounds", 1, "extra_regio_gdp.rq",
-         "nation.json nation.gdp_by_industry.extra_regio", _extra_regio),
+    Spec("fixed_extra_regio_gdp_2024", "Extra-Regio GDP 2024 as the site shows it (UK less the ITL1 regions), "
+         "whole pounds", 1, "extra_regio_site.rq", "nation.json nation.gdp_by_industry.extra_regio", _extra_regio,
+         note="The site derives Extra-Regio as UK GDP less the regions' sum. The ONS publishes it as £25,140m, "
+              "£1m more, because the regions are rounded; the graph holds the published figure."),
     Spec("fixed_regions_gdp_2024_sum", "Sum of the 12 ITL1 regions' GDP 2024 (= UK less Extra-Regio)", 1,
          "regions_gdp_sum.rq", "states.json gdp, summed", lambda: sum(s["gdp"] for s in _load("states.json"))),
     Spec("fixed_districts_gdp_2024_sum", "Sum of the 361 districts' GDP 2024", 1, "districts_gdp_sum.rq",

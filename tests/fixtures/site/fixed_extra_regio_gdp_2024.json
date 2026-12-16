@@ -1,10 +1,10 @@
 {
  "expected": 25139000000,
  "keys": [],
- "note": "",
+ "note": "The site derives Extra-Regio as UK GDP less the regions' sum. The ONS publishes it as £25,140m, £1m more, because the regions are rounded; the graph holds the published figure.",
  "phase": 1,
- "query": "extra_regio_gdp.rq",
- "question": "Extra-Regio GDP 2024, whole pounds",
+ "query": "extra_regio_site.rq",
+ "question": "Extra-Regio GDP 2024 as the site shows it (UK less the ITL1 regions), whole pounds",
  "source": "nation.json nation.gdp_by_industry.extra_regio",
  "tolerance": 0
 }

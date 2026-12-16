@@ -1,0 +1,11 @@
+{
+  "series": "gist",
+  "files": {
+    "14.1.0/gistCore14.1.0.ttl": {
+      "url": "https://ontologies.semanticarts.com/ontology/gistCore14.1.0.ttl",
+      "sha256": "7476f1d2ad7cd7117009dd8b5dc8a1b88a4c38cfbd6346ea8be3bc4dd1fffee0",
+      "bytes": 157647,
+      "retrieved": "2026-12-16T09:36:12+00:00"
+    }
+  }
+}

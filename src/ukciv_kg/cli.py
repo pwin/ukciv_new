@@ -35,6 +35,32 @@ def _oracle(args: argparse.Namespace) -> int:
     return 0
 
 
+def _fetch(args: argparse.Namespace) -> int:
+    from . import releases, sources
+    known = sources.by_id()
+    for sid in args.series or list(known):
+        if sid not in known:
+            print(f"unknown series {sid!r}; known: {', '.join(known)}")
+            return 2
+        fetched = releases.fetch_series(known[sid])
+        n = sum(len(f) for f in fetched.values())
+        print(f"{sid}: {len(fetched)} version(s), {n} file(s), all match releases/{sid}.json")
+    if not args.series:
+        from . import validate
+        validate.cube_link_profile("basic-cube-constraint")
+        validate.gist()
+        print("gist 14.1.0 and cube.link's basic profile match releases/gist.json and releases/cube-link.json")
+    return 0
+
+
+def _build(args: argparse.Namespace) -> int:
+    from . import build
+    print("building the store")
+    result = build.build()
+    print(f"built {config.STORE_DIR.relative_to(config.ROOT)}: {result['quads']:,} quads in {result['graphs']} graphs")
+    return 0
+
+
 def _status(args: argparse.Namespace) -> int:
     pin = vendor.load_pin()
     print(f"data namespace:  {config.NS['ukd']}")
@@ -59,6 +85,12 @@ def main(argv: list[str] | None = None) -> int:
     o = sub.add_parser("oracle", help="rebuild the expected answers from the vendored site data")
     o.add_argument("--check", action="store_true", help="only report fixtures that are out of date")
     o.set_defaults(run=_oracle)
+
+    f = sub.add_parser("fetch", help="download each series' files and check them against releases/<series>.json")
+    f.add_argument("series", nargs="*", help="series ids (default: all)")
+    f.set_defaults(run=_fetch)
+
+    sub.add_parser("build", help="build the store from every pinned version, validating as it goes").set_defaults(run=_build)
 
     sub.add_parser("status", help="show the project's state").set_defaults(run=_status)
 

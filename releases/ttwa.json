@@ -1,0 +1,11 @@
+{
+  "series": "ttwa",
+  "files": {
+    "2011/v1/ttwa11_names_codes.json": {
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/TTWA_2011_UK_NC_V4_664276d1d7604d4ea60a49debcdfcf64/FeatureServer/0/query?where=1%3D1&outFields=TTWA11CD%2CTTWA11NM&f=json&returnGeometry=false&orderByFields=TTWA11CD&resultRecordCount=1000",
+      "sha256": "2593ed9b512247865b7747b861c42e134d30c0b6cdecd05647103ab1f6f3ff98",
+      "bytes": 15473,
+      "retrieved": "2026-12-16T07:05:35+00:00"
+    }
+  }
+}

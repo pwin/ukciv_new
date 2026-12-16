@@ -1,0 +1,11 @@
+{
+  "series": "cube-link",
+  "files": {
+    "validation/basic-cube-constraint.ttl": {
+      "url": "https://raw.githubusercontent.com/zazuko/cube-link/main/validation/basic-cube-constraint.ttl",
+      "sha256": "3626b6446066f4ee077928d991f689f235b824a81b7b8586d788494fe7922069",
+      "bytes": 1664,
+      "retrieved": "2026-12-16T09:34:47+00:00"
+    }
+  }
+}

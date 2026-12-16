@@ -35,11 +35,16 @@ PREFIXES = {
     "meta": "https://cube.link/meta/",
     "dcat": "http://www.w3.org/ns/dcat#",
     "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "geo": "http://www.opengis.net/ont/geosparql#",
     "gist": "https://w3id.org/semanticarts/ns/ontology/gist/",
     "owl": "http://www.w3.org/2002/07/owl#",
     "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
     "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "cur": "http://qudt.org/vocab/currency/",
+    "freq": "http://publications.europa.eu/resource/authority/frequency/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "sh": "http://www.w3.org/ns/shacl#",
@@ -55,4 +60,4 @@ PREFIXES = {
 
 # The last phase whose exit criteria are met (revised_proposal.md, section 12). Tests marked for a later
 # phase are expected to fail; when a phase is done, raise this and remove nothing else.
-COMPLETED_PHASE = 0
+COMPLETED_PHASE = 1

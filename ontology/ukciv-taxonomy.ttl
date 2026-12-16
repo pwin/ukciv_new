@@ -1,0 +1,232 @@
+@prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ukv: <https://www.semantechs.co.uk/ns/ontology/ukciv/> .
+@prefix ukx: <https://www.semantechs.co.uk/ns/taxonomy/ukciv/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Code lists of the ukciv knowledge graph, as gist:Category instances in the taxonomy namespace.
+# Each member has one skos:prefLabel and one skos:definition; publisher codes are skos:notation.
+
+<https://www.semantechs.co.uk/ontology/ukciv-taxonomy>
+	a owl:Ontology ;
+	owl:imports <https://www.semantechs.co.uk/ontology/ukciv> ;
+	owl:versionIRI <https://www.semantechs.co.uk/ontology/ukciv-taxonomy0.1.0> ;
+	skos:definition "Code lists for the ukciv knowledge graph."^^xsd:string ;
+	skos:prefLabel "ukciv taxonomy"^^xsd:string ;
+	.
+
+# Series behaviours (revised_proposal.md, section 7.2)
+
+ukx:behaviour-restating
+	a ukv:SeriesBehaviour ;
+	skos:definition "Each release restates the series' history, often with revisions, so the newest release gives every value it holds."^^xsd:string ;
+	skos:prefLabel "Restating"^^xsd:string ;
+	.
+
+ukx:behaviour-adding
+	a ukv:SeriesBehaviour ;
+	skos:definition "Each release adds periods that no earlier release holds, so the latest values are the union of the releases."^^xsd:string ;
+	skos:prefLabel "Adding"^^xsd:string ;
+	.
+
+ukx:behaviour-overlapping
+	a ukv:SeriesBehaviour ;
+	skos:definition "Releases share some periods, and for those the newer release's value is the latest."^^xsd:string ;
+	skos:prefLabel "Overlapping"^^xsd:string ;
+	.
+
+ukx:behaviour-vintage
+	a ukv:SeriesBehaviour ;
+	skos:definition "Each release is an edition of a reference dataset, such as a set of area boundaries, and the newest edition is current."^^xsd:string ;
+	skos:prefLabel "Vintage"^^xsd:string ;
+	.
+
+# Observation statuses, mapped from each publisher's flags
+
+ukx:status-missing
+	a ukv:ObservationStatus ;
+	skos:scopeNote "Nomis status Q."^^xsd:string ;
+	skos:definition "The publisher gives no value for this observation."^^xsd:string ;
+	skos:prefLabel "Missing"^^xsd:string ;
+	.
+
+ukx:status-suppressed
+	a ukv:ObservationStatus ;
+	skos:scopeNote "Nomis status B: these figures are suppressed as statistically unreliable."^^xsd:string ;
+	skos:definition "The publisher suppresses the value because its estimate is statistically unreliable."^^xsd:string ;
+	skos:prefLabel "Suppressed as unreliable"^^xsd:string ;
+	.
+
+ukx:status-disclosive
+	a ukv:ObservationStatus ;
+	skos:scopeNote "Nomis status F: the group sample size is zero or disclosive (0 to 2)."^^xsd:string ;
+	skos:definition "The publisher gives no value because the sample is too small to publish without disclosing individuals."^^xsd:string ;
+	skos:prefLabel "Not available, disclosive"^^xsd:string ;
+	.
+
+ukx:status-withheld
+	a ukv:ObservationStatus ;
+	skos:scopeNote "ONS regional accounts marker [c]."^^xsd:string ;
+	skos:definition "The publisher withholds the value to protect confidential information about a business."^^xsd:string ;
+	skos:prefLabel "Withheld for confidentiality"^^xsd:string ;
+	.
+
+# Industries as the ONS regional accounts break GVA down (SIC 2007 sections and published groups)
+
+ukx:industry-A-E
+	a ukv:Industry ;
+	skos:notation "A-E"^^xsd:string ;
+	skos:definition "Production sector: SIC 2007 sections A to E, as the ONS publishes their total."^^xsd:string ;
+	skos:prefLabel "Production sector"^^xsd:string ;
+	.
+
+ukx:industry-AB
+	a ukv:Industry ;
+	skos:notation "AB"^^xsd:string ;
+	gist:hasBroader ukx:industry-A-E ;
+	skos:definition "Agriculture, forestry and fishing; mining and quarrying: SIC 2007 divisions 1-9."^^xsd:string ;
+	skos:prefLabel "Agriculture, forestry and fishing; mining and quarrying"^^xsd:string ;
+	.
+
+ukx:industry-C
+	a ukv:Industry ;
+	skos:notation "C"^^xsd:string ;
+	gist:hasBroader ukx:industry-A-E ;
+	skos:definition "Manufacturing: SIC 2007 divisions 10-33."^^xsd:string ;
+	skos:prefLabel "Manufacturing"^^xsd:string ;
+	.
+
+ukx:industry-DE
+	a ukv:Industry ;
+	skos:notation "DE"^^xsd:string ;
+	gist:hasBroader ukx:industry-A-E ;
+	skos:definition "Electricity, gas, water; sewerage and waste management: SIC 2007 divisions 35-39."^^xsd:string ;
+	skos:prefLabel "Electricity, gas, water; sewerage and waste management"^^xsd:string ;
+	.
+
+ukx:industry-F
+	a ukv:Industry ;
+	skos:notation "F"^^xsd:string ;
+	skos:definition "Construction: SIC 2007 divisions 41-43."^^xsd:string ;
+	skos:prefLabel "Construction"^^xsd:string ;
+	.
+
+ukx:industry-G-T
+	a ukv:Industry ;
+	skos:notation "G-T"^^xsd:string ;
+	skos:definition "Services sector: SIC 2007 sections G to T, as the ONS publishes their total."^^xsd:string ;
+	skos:prefLabel "Services sector"^^xsd:string ;
+	.
+
+ukx:industry-G
+	a ukv:Industry ;
+	skos:notation "G"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Wholesale and retail trade; repair of motor vehicles: SIC 2007 divisions 45-47."^^xsd:string ;
+	skos:prefLabel "Wholesale and retail trade; repair of motor vehicles"^^xsd:string ;
+	.
+
+ukx:industry-H
+	a ukv:Industry ;
+	skos:notation "H"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Transportation and storage: SIC 2007 divisions 49-53."^^xsd:string ;
+	skos:prefLabel "Transportation and storage"^^xsd:string ;
+	.
+
+ukx:industry-I
+	a ukv:Industry ;
+	skos:notation "I"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Accommodation and food service activities: SIC 2007 divisions 55-56."^^xsd:string ;
+	skos:prefLabel "Accommodation and food service activities"^^xsd:string ;
+	.
+
+ukx:industry-J
+	a ukv:Industry ;
+	skos:notation "J"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Information and communication: SIC 2007 divisions 58-63."^^xsd:string ;
+	skos:prefLabel "Information and communication"^^xsd:string ;
+	.
+
+ukx:industry-K
+	a ukv:Industry ;
+	skos:notation "K"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Financial and insurance activities: SIC 2007 divisions 64-66."^^xsd:string ;
+	skos:prefLabel "Financial and insurance activities"^^xsd:string ;
+	.
+
+ukx:industry-L
+	a ukv:Industry ;
+	skos:notation "L"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Real estate activities: SIC 2007 division 68."^^xsd:string ;
+	skos:prefLabel "Real estate activities"^^xsd:string ;
+	.
+
+ukx:industry-M
+	a ukv:Industry ;
+	skos:notation "M"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Professional, scientific and technical activities: SIC 2007 divisions 69-75."^^xsd:string ;
+	skos:prefLabel "Professional, scientific and technical activities"^^xsd:string ;
+	.
+
+ukx:industry-N
+	a ukv:Industry ;
+	skos:notation "N"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Administrative and support service activities: SIC 2007 divisions 77-82."^^xsd:string ;
+	skos:prefLabel "Administrative and support service activities"^^xsd:string ;
+	.
+
+ukx:industry-O
+	a ukv:Industry ;
+	skos:notation "O"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Public administration and defence: SIC 2007 division 84."^^xsd:string ;
+	skos:prefLabel "Public administration and defence"^^xsd:string ;
+	.
+
+ukx:industry-P
+	a ukv:Industry ;
+	skos:notation "P"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Education: SIC 2007 division 85."^^xsd:string ;
+	skos:prefLabel "Education"^^xsd:string ;
+	.
+
+ukx:industry-Q
+	a ukv:Industry ;
+	skos:notation "Q"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Human health and social work activities: SIC 2007 divisions 86-88."^^xsd:string ;
+	skos:prefLabel "Human health and social work activities"^^xsd:string ;
+	.
+
+ukx:industry-R
+	a ukv:Industry ;
+	skos:notation "R"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Arts, entertainment and recreation: SIC 2007 divisions 90-93."^^xsd:string ;
+	skos:prefLabel "Arts, entertainment and recreation"^^xsd:string ;
+	.
+
+ukx:industry-S
+	a ukv:Industry ;
+	skos:notation "S"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Other service activities: SIC 2007 divisions 94-96."^^xsd:string ;
+	skos:prefLabel "Other service activities"^^xsd:string ;
+	.
+
+ukx:industry-T
+	a ukv:Industry ;
+	skos:notation "T"^^xsd:string ;
+	gist:hasBroader ukx:industry-G-T ;
+	skos:definition "Activities of households: SIC 2007 divisions 97-98."^^xsd:string ;
+	skos:prefLabel "Activities of households"^^xsd:string ;
+	.

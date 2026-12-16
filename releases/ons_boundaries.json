@@ -1,0 +1,17 @@
+{
+  "series": "ons_boundaries",
+  "files": {
+    "2024-12/v1/lad24_ctry24_lookup.json": {
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/LAD24_CTRY24_UK_LU/FeatureServer/0/query?where=1%3D1&outFields=LAD24CD%2CLAD24NM%2CLAD24NMW%2CCTRY24CD%2CCTRY24NM&f=json&returnGeometry=false&orderByFields=LAD24CD&resultRecordCount=1000",
+      "sha256": "8107ffc8785c11f6bd93b4c594fa71162acf4f9eeec03798a6dc85ca8d8e00ac",
+      "bytes": 45731,
+      "retrieved": "2026-12-16T07:05:34+00:00"
+    },
+    "2024-12/v1/lad24_itl_lookup.json": {
+      "url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/ITL125_ITL225_ITL325_LAU125_LAD24_UK_LU/FeatureServer/0/query?where=1%3D1&outFields=LAD24CD%2CLAD24NM%2CITL125CD%2CITL125NM&f=json&returnGeometry=false&orderByFields=LAD24CD&resultRecordCount=1000",
+      "sha256": "9400b9ca53da4ecbea90f42bc8b2bf8dac3afe8706957762e2c01adc3e669bb9",
+      "bytes": 40924,
+      "retrieved": "2026-12-16T07:05:33+00:00"
+    }
+  }
+}
