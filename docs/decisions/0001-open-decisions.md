@@ -1,6 +1,6 @@
 # 0001. Decisions open at the start of Phase 0
 
-Status: open, 16 December 2026. Each decision has a recommendation. Record the choice here, with its date,
+Status: open, 16 December 2026; decision 1 made the same day. Each decision has a recommendation. Record the choice here, with its date,
 when it is made. Decisions 1 and 3 are needed before Phase 1 starts. The others can be made during Phase 1.
 
 The list comes from `revised_proposal.md` §14, plus decisions 9 and 10, which arose while setting up the
@@ -8,7 +8,7 @@ project and writing the Phase 0 tests.
 
 | # | Decision | Recommendation | Status |
 |---|---|---|---|
-| 1 | Namespace and domain | Follow SemOps placetime's pattern (decision 0007 there), if that domain is yours to use: `https://www.semantechs.co.uk/ns/ontology/ukciv/`, `…/ns/taxonomy/ukciv/`, `…/ns/data/ukciv/`, plus `…/ns/graph/ukciv/` for graphs. Resolving IRIs can wait until publishing (decision 8). | Open |
+| 1 | Namespace and domain | Follow SemOps placetime's pattern (decision 0007 there): `https://www.semantechs.co.uk/ns/ontology/ukciv/`, `…/ns/taxonomy/ukciv/`, `…/ns/data/ukciv/`, `…/ns/shapes/ukciv/` (as placetime has `…/ns/shapes/placetime/`), plus `…/ns/graph/ukciv/` for graphs. Resolving IRIs can wait until publishing (decision 8). | **Decided** 16 December 2026: as recommended. |
 | 2 | Area IRIs: our own, or the ONS and statistics.gov.scot IRIs | Mint our own, linked with `owl:sameAs`. Our descriptions are versioned (validity dates, a graph per geography vintage), and we can't rely on third-party IRIs resolving. | Open |
 | 3 | Contact the site's author | Yes, now. A draft message is in `docs/outreach/site-author.md`. The answer decides whether the derived and hand-made data can be republished, and whether Phase 4 happens. | Open |
 | 4 | How far back to back-fill | ASHE 2002 to 2026 from Nomis (cheap: the same query with other dates). The restating sources already carry their history in each file: GDP 1998 to 2024, UK HPI from 1968 for nations and from 1995 for districts. Of earlier releases, load only the previous GDP release, to test revisions in Phase 1. | Open |

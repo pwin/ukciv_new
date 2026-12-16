@@ -166,15 +166,18 @@ Why not the alternatives:
 
 ### 6.1 Namespaces
 
-The namespace is still to be decided (§14). The examples use `https://example.org/ukciv/`, split as gist
-splits its own:
+The namespace follows SemOps placetime's pattern on semantechs.co.uk (decision 1, 16 December 2026): one
+path segment per kind of term, as gist splits its own, with the project name last.
 
 | Namespace | Prefix | Holds |
 |---|---|---|
-| `…/ontology/` | `ukv:` | Classes, and dimension and measure properties |
-| `…/taxonomy/` | `ukx:` | Code lists |
-| `…/data/` | (base) | Series, releases, versions, observations, areas, features |
-| `…/graph/` | | Named graphs that are not version graphs: catalogue, latest, geography vintages |
+| `https://www.semantechs.co.uk/ns/ontology/ukciv/` | `ukv:` | Classes, and dimension and measure properties |
+| `https://www.semantechs.co.uk/ns/taxonomy/ukciv/` | `ukx:` | Code lists |
+| `https://www.semantechs.co.uk/ns/data/ukciv/` | (base) | Series, releases, versions, observations, areas, features |
+| `https://www.semantechs.co.uk/ns/shapes/ukciv/` | `uksh:` | SHACL shapes: catalogue, reference, manifest and invariant shapes |
+| `https://www.semantechs.co.uk/ns/graph/ukciv/` | | Named graphs that are not version graphs: catalogue, latest, geography vintages |
+
+Making the IRIs resolve can wait until publishing (decision 8).
 
 ### 6.2 Reference layer
 
@@ -292,12 +295,12 @@ PREFIX sh:   <http://www.w3.org/ns/shacl#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX spdx: <http://spdx.org/rdf/terms#>
 PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
-PREFIX ukv:  <https://example.org/ukciv/ontology/>
-PREFIX ukx:  <https://example.org/ukciv/taxonomy/>
-BASE <https://example.org/ukciv/data/>
+PREFIX ukv:  <https://www.semantechs.co.uk/ns/ontology/ukciv/>
+PREFIX ukx:  <https://www.semantechs.co.uk/ns/taxonomy/ukciv/>
+BASE <https://www.semantechs.co.uk/ns/data/ukciv/>
 
 # Catalogue: one series, one release, one version, one downloaded file
-GRAPH <https://example.org/ukciv/graph/catalogue> {
+GRAPH <https://www.semantechs.co.uk/ns/graph/ukciv/catalogue> {
   <ashe> a dcat:DatasetSeries ;
     dct:title "ASHE resident analysis: median gross annual pay of full-time employees"@en ;
     dct:publisher <org/ons> ;
@@ -359,7 +362,7 @@ GRAPH <ashe/2026/provisional> {
 }
 
 # Reference layer: one district, in the December 2024 geography graph
-GRAPH <https://example.org/ukciv/graph/geography/lad-2024-12> {
+GRAPH <https://www.semantechs.co.uk/ns/graph/ukciv/geography/lad-2024-12> {
   <area/E06000001> a gist:GovernedGeoRegion ;
     skos:prefLabel "Hartlepool"@en ;
     gist:isIdentifiedBy <area/E06000001/gss> ;
@@ -636,7 +639,8 @@ The latest graph should be in the low millions of triples. Restating monthly ser
 
 ## 14. Decisions needed
 
-1. **The namespace and domain,** and whether the IRIs should resolve.
+1. **The namespace and domain,** and whether the IRIs should resolve. *Decided 16 December 2026:*
+   semantechs.co.uk, in SemOps placetime's pattern (§6.1).
 2. **Area IRIs:** mint our own and link them to statistics.data.gov.uk and statistics.gov.scot, or reuse those
    IRIs directly.
 3. **The site's author:** ask about a licence for the derived and hand-made data, and whether they want

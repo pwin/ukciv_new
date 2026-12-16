@@ -14,7 +14,8 @@ release of each source lives in its own named graph, and the graph keeps the his
 
 **Phase 0 (groundwork) is in progress.** The project is set up, the site's code is pinned, and the
 acceptance tests exist. The tests that need the graph are expected to fail until Phase 1 builds it. The
-decisions in `docs/decisions/0001-open-decisions.md` are still open.
+namespace is decided (decision 1); the other decisions in `docs/decisions/0001-open-decisions.md` are
+still open.
 
 ## Setup
 
@@ -39,7 +40,7 @@ uv run ukciv-kg oracle --check   # report fixtures that are out of date
 
 ```
 src/ukciv_kg/        the package
-  config.py          paths, namespaces (a placeholder until decision 1), completed phase
+  config.py          paths, namespaces (https://www.semantechs.co.uk/ns/…/ukciv/), completed phase
   vendor.py          pins and extracts the site's code
   oracle.py          the acceptance questions and their expected answers, from the site's data
   acceptance.py      compares query results with expected answers

@@ -37,7 +37,7 @@ def _oracle(args: argparse.Namespace) -> int:
 
 def _status(args: argparse.Namespace) -> int:
     pin = vendor.load_pin()
-    print(f"namespace:       {config.BASE}  (placeholder until decision 1)")
+    print(f"data namespace:  {config.NS['ukd']}")
     print(f"completed phase: {config.COMPLETED_PHASE}")
     print(f"site code pin:   {pin['name']} sha256 {pin['sha256'][:12]}... retrieved {pin['retrieved']}")
     problems = vendor.verify()

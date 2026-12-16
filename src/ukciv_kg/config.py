@@ -13,15 +13,17 @@ TESTS_DIR = ROOT / "tests"
 FIXTURES_DIR = TESTS_DIR / "fixtures"
 QUERIES_DIR = TESTS_DIR / "queries"
 
-# Placeholder until decision 1 (docs/decisions/0001-open-decisions.md) is made. Everything that mints or
-# queries IRIs reads it from here, so changing it is a one-line edit.
-BASE = "https://example.org/ukciv/"
+# Decision 1 (docs/decisions/0001-open-decisions.md): SemOps placetime's pattern on semantechs.co.uk,
+# one path segment per kind of term with the project name last. Everything that mints or queries IRIs
+# reads it from here.
+BASE = "https://www.semantechs.co.uk/ns/"
 
 NS = {
-    "ukv": BASE + "ontology/",   # classes, dimension and measure properties
-    "ukx": BASE + "taxonomy/",   # code lists
-    "ukd": BASE + "data/",       # series, releases, versions, observations, areas, features
-    "ukg": BASE + "graph/",      # named graphs that are not version graphs
+    "ukv": BASE + "ontology/ukciv/",   # classes, dimension and measure properties
+    "ukx": BASE + "taxonomy/ukciv/",   # code lists
+    "ukd": BASE + "data/ukciv/",       # series, releases, versions, observations, areas, features
+    "uksh": BASE + "shapes/ukciv/",    # SHACL shapes (catalogue, reference, manifest, invariants)
+    "ukg": BASE + "graph/ukciv/",      # named graphs that are not version graphs
 }
 
 CATALOGUE_GRAPH = NS["ukg"] + "catalogue"
