@@ -6,7 +6,10 @@ releases, 1998 to 2023 and 1998 to 2024, so the graph holds the revisions and th
 figure for each area and year.
 
 Each release is several workbooks. GDP at current market prices is Table 5 of the ITL and the local authority
-workbooks (£ million, as published; whole pounds here, decision 9). GVA by industry at current basic prices is
+workbooks (£ million, as published; whole pounds here, decision 9), and GDP per head is their Table 7 (in
+pounds, using the population estimates available when the release was made). The ONS marks a per-head figure
+it suppressed as uncertain "[u]" (Northern Ireland's 2023 figures in the 1998 to 2023 release, whose
+population estimates were not yet out); Extra-Regio's is "[z]", not applicable, and is left out. GVA by industry at current basic prices is
 Table 3 of one workbook per ITL1 region; the graph has it for the 1998 to 2024 release only, at the level the
 site uses: the 18 sections as published (A and B together, D and E together) and the published subtotals A-E
 and G-T. The subsections and divisions in the same tables are not loaded yet. The ONS withholds
@@ -27,10 +30,19 @@ XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 BASE = "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets"
 FIRST_YEAR = 1998
 MARKERS = {"[c]": "ukx:status-withheld"}   # published in place of a figure
+PER_HEAD_MARKERS = {"[u]": "ukx:status-suppressed"}
+PER_HEAD_SHEET = "Table 7"   # GDP per head at current market prices, pounds
 
 
 def industry(code: str) -> str:
     return f"ukx:industry-{code}"
+
+
+def whole_pounds(text: str | None) -> int:
+    """A figure published in pounds."""
+    if text is None or not text.strip().isdigit():
+        raise ValueError(f"not a whole number of pounds: {text!r}")
+    return int(text)
 
 
 def pounds(text: str | None) -> int | None:
@@ -84,43 +96,57 @@ class OnsGdp(Series):
         last = int(v.release[-4:])
         years = range(FIRST_YEAR, last + 1)
         vi = self.version_iri(v)
+        itl_name, itl_file = next((n, p) for n, p in files.items() if n.startswith("regional_gdp_itl_"))
+        la_name, la_file = next((n, p) for n, p in files.items() if n.startswith("regional_gdp_la_"))
         gdp = Cube(vi, self.iri, "gdp", "Gross domestic product at current market prices",
-                   keys=["ukv:area", "ukv:period"], measures=[Measure("ukv:gdp", "cur:GBP")])
-        mapped = Mapped(cubes=[gdp])
+                   keys=["ukv:area", "ukv:period"], measures=[Measure("ukv:gdp", "cur:GBP")],
+                   sources=[itl_name, la_name])
+        per_head = Cube(vi, self.iri, "gdp-per-head", "Gross domestic product per head at current market prices",
+                        keys=["ukv:area", "ukv:period"], measures=[Measure("ukv:gdpPerHead", "cur:GBP")],
+                        statuses=sorted(set(PER_HEAD_MARKERS.values())), sources=[itl_name, la_name])
+        mapped = Mapped(cubes=[gdp, per_head])
 
-        itl_file = next(p for n, p in files.items() if n.startswith("regional_gdp_itl_"))
-        la_file = next(p for n, p in files.items() if n.startswith("regional_gdp_la_"))
-        for r in site.xlsx_records(itl_file, "ITL code", gdp_site.SHEET):
-            code, level = r.get("ITL code"), r.get("ITL")
-            if code == "UK":
-                gss = UK
-            elif code == EXTRA_REGIO:
-                gss = EXTRA_REGIO
-            elif level == "ITL1" and code in gss_of_itl:
-                gss = gss_of_itl[code]
-            else:
-                continue   # ITL2 and ITL3 regions, and UK less Extra-Regio, are not in the reference layer yet
-            self._add_years(gdp, gss, r, years, "ukv:gdp")
-        for r in site.xlsx_records(la_file, "LA code", gdp_site.SHEET):
-            code = r.get("LA code")
-            if not code:
-                continue
-            code = aliases.lad_code(code)
-            if code not in known_areas:
-                mapped.skipped.add(code)
-                continue
-            self._add_years(gdp, code, r, years, "ukv:gdp")
+        def itl_rows(sheet: str):
+            for r in site.xlsx_records(itl_file, "ITL code", sheet):
+                code, level = r.get("ITL code"), r.get("ITL")
+                if code == "UK":
+                    yield UK, r
+                elif code == EXTRA_REGIO:
+                    yield EXTRA_REGIO, r
+                elif level == "ITL1" and code in gss_of_itl:
+                    yield gss_of_itl[code], r
+                # ITL2 and ITL3 regions, and UK less Extra-Regio, are not in the reference layer yet
+
+        def la_rows(sheet: str):
+            for r in site.xlsx_records(la_file, "LA code", sheet):
+                code = r.get("LA code")
+                if not code:
+                    continue
+                code = aliases.lad_code(code)
+                if code not in known_areas:
+                    mapped.skipped.add(code)
+                    continue
+                yield code, r
+
+        for rows in (itl_rows, la_rows):
+            for code, r in rows(gdp_site.SHEET):
+                self._add_years(gdp, code, r, years, "ukv:gdp")
+            for code, r in rows(PER_HEAD_SHEET):
+                if code != EXTRA_REGIO:   # "[z]": Extra-Regio has no residents
+                    self._add_years(per_head, code, r, years, "ukv:gdpPerHead", parse=whole_pounds,
+                                    markers=PER_HEAD_MARKERS)
 
         industry_files = {n: p for n, p in files.items() if n.startswith("gva_by_industry_")}
         if industry_files:
             mapped.cubes += self._gva(vi, industry_files, years, known_areas, mapped)
         return mapped
 
-    def _add_years(self, cube: Cube, code: str, r: dict, years: range, measure: str, extra=None) -> None:
+    def _add_years(self, cube: Cube, code: str, r: dict, years: range, measure: str, extra=None,
+                   parse=None, markers=MARKERS) -> None:
         for y in years:
             text = r.get(str(y))
-            value = pounds(text)
-            status = MARKERS.get((text or "").strip())
+            status = markers.get((text or "").strip())
+            value = None if status else (parse or pounds)(text)
             if value is None and status is None:
                 raise RuntimeError(f"{cube.kind}: no figure and no marker for {code} {y}: {text!r}")
             keys = {"ukv:area": area(code), "ukv:period": year(y)}
@@ -138,7 +164,8 @@ class OnsGdp(Series):
                      statuses=sorted(set(MARKERS.values())))
         by_industry = Cube(vi, self.iri, "gva-by-industry", "Gross value added at current basic prices, by industry",
                            keys=["ukv:area", "ukv:period", "ukv:industry"], measures=[Measure("ukv:gva", "cur:GBP")],
-                           statuses=sorted(set(MARKERS.values())))
+                           statuses=sorted(set(MARKERS.values())), sources=sorted(files))
+        total.sources = sorted(files)
         for name, path in sorted(files.items()):
             for r in site.xlsx_records(path, "LA code", gdp_site.IND_SHEET):
                 code, sic = r.get("LA code"), (r.get("SIC07") or "").strip()

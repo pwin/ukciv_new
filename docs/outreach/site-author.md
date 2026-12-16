@@ -31,10 +31,14 @@ like to publish it in time, so I have a few questions.
 3. **A small GDP note.** The districts' GDP sums to £1m less than the regions' (£2,858,866m against
    £2,858,867m). That's just the ONS rounding each district to £1m, but it means a "sums exactly" check
    only holds at region level.
-4. **Would versioned source archives work for you?** I pin ukciv-source.zip by its sha256, so a new archive
+4. **The median ages leave out everyone aged 90 and over.** `ons_mye.py` reads MYE2's oldest column as
+   `"90+"`, but the workbook's header is `"90 and over"`, so that column reads as missing and those
+   residents count as 0. Every district's median age comes out 0.1 to 0.8 years too low: Hartlepool shows
+   41.0, where the full distribution gives 41.4. Reading the column as `f"{OLDEST} and over"` fixes it.
+5. **Would versioned source archives work for you?** I pin ukciv-source.zip by its sha256, so a new archive
    shows up as a change. If you ever tag versions or keep a short changelog, that would help me follow your
    updates.
-5. **Later, if it's of interest:** the graph keeps history the map doesn't (ASHE back to 2002, house prices
+6. **Later, if it's of interest:** the graph keeps history the map doesn't (ASHE back to 2002, house prices
    back to 1995, every REPD quarter). It could one day generate `web/data` with a time series behind it.
    There's no expectation; I just wanted to mention it.
 

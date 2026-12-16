@@ -5,7 +5,8 @@
 * release: `dcat:Dataset`, `dcat:inSeries`, `dcat:prev`, `dcat:hasVersion`, `dcat:hasCurrentVersion`
 * version: `dcat:Dataset`, `dcat:version`, `dcat:previousVersion`, its distributions, the build that made its
   graph, and `dct:hasPart` its cubes, each with `dct:isVersionOf` its series-level cube, its observation
-  count and its temporal coverage (which the consolidation rules use)
+  count, its temporal coverage (which the consolidation rules use) and `prov:wasDerivedFrom` the files it
+  was made from
 * the catalogue itself: `dcat:Catalog`, with the licence for ukciv's own additions and `dcat:dataset` each
   series
 * distribution: one downloaded file, with its URL, size, media type and `spdx:checksum`, and the fetch that
@@ -160,6 +161,12 @@ def _version(g: rdf.Graph, s: Series, bv: BuiltVersion, v: str, build_iri: str) 
         g.add(c.iri, "dct:title", rdf.lit(c.title, lang="en"))
         g.add(c.iri, "dct:isVersionOf", c.kind_iri)
         g.add(c.iri, "ukv:observationCount", rdf.lit(len(c.observations), "xsd:nonNegativeInteger"))
+        names = {f.spec.name for f in bv.files}
+        unknown = set(c.sources) - names
+        if unknown:
+            raise ValueError(f"{c.iri}: sources {sorted(unknown)} are not files of {v}")
+        for name in sorted(c.sources or names):
+            g.add(c.iri, "prov:wasDerivedFrom", f"{v}/file/{name}")
         start, end = c.span()
         t = f"{c.iri}/temporal"
         g.add(c.iri, "dct:temporal", t)

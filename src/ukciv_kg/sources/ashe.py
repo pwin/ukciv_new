@@ -62,7 +62,7 @@ class Ashe(Series):
         cube = Cube(self.version_iri(v), self.iri, "pay",
                     "Median gross annual pay of full-time employees, by area of residence",
                     keys=["ukv:area", "ukv:period"], measures=[Measure("ukv:medianGrossAnnualPayFullTime", "cur:GBP")],
-                    statuses=sorted(set(STATUS.values())))
+                    statuses=sorted(set(STATUS.values())), sources=sorted(files))
         (path,) = files.values()
         seen: dict[str, tuple] = {}
         with open(path, encoding="utf-8-sig", newline="") as f:

@@ -130,7 +130,7 @@ test('every demonstration of what RDF adds runs and shows its point', async () =
   assert.equal(results.hierarchy.rows.length, 12);
   assert.ok(results.hierarchy.rows.every((r) => r.withinRounding), JSON.stringify(results.hierarchy.rows));
   assert.deepEqual(results.shapes.rows.map((r) => r.conforms), [true, false]);
-  assert.equal(results.generic.rows.length, 5);
+  assert.equal(results.generic.rows.length, 9); // the cubes in the latest graph
   assert.equal(results.licences.rows.length, 6); // five series and the catalogue
   // Nothing but what the demonstrations needed was fetched.
   assert.ok(parts.stats().files < 25, `${parts.stats().files} files`);

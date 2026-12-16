@@ -4,6 +4,5 @@ FROM ukg:latest
 WHERE {
   ?uk gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText "K02000001" ] .
   ?obs a cube:Observation ; ukv:area ?uk ; ukv:period instant:2025-06-30T00:00:00 ; ukv:population ?value .
-  FILTER NOT EXISTS { ?obs ukv:age [] }
-  FILTER NOT EXISTS { ?obs ukv:sex [] }
+  FILTER NOT EXISTS { ?obs ukv:ageGroup [] }
 }

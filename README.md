@@ -21,11 +21,14 @@ release of each source lives in its own named graph, and the graph keeps the his
 - regional GDP in two releases, with GVA by industry.
 
 Each file behind these is pinned by sha256. All 13 Phase 1 acceptance questions give the site's figures.
-Phase 2 adds the feature registers, the links across sources and the remaining figures. Decisions 1 and 10
+Phase 2 adds the feature registers, the links across sources and the remaining figures, a slice at a time
+([docs/phases/phase-2.md](docs/phases/phase-2.md)). Slice 2a is done: population by age, land area and density,
+the ONS's GDP per head, and a graph of derived figures (GDP per head, growth, median age), each with its
+method and inputs. Decisions 1 and 10
 are made, and Phase 1 went ahead on the recommendations for decisions 2, 4 and 9
 ([docs/decisions/0001-open-decisions.md](docs/decisions/0001-open-decisions.md)).
 
-**In a browser:** the graph is also exported as 303 static files that a page loads as it needs them, into
+**In a browser:** the graph is also exported as a few hundred static files that a page loads as it needs them, into
 SemOps System's triplestore running in the browser ([docs/design/partitions.md](docs/design/partitions.md)).
 [views/](views/README.md) is that page: every release, where figures are missing and why, a receipt for every
 figure, and seven demonstrations of what RDF adds.
@@ -65,6 +68,7 @@ src/ukciv_kg/        the package
   cube.py            cube.link cubes: observations and one SHACL shape per cube
   catalogue.py       DCAT 3 series, releases, versions and distributions, with PROV
   latest.py          the latest graph, computed with SPARQL
+  derive.py          the derived figures, by the site's methods, with their provenance
   build.py           the whole build, and consolidations resolved at query time
   validate.py        SHACL with SemOps, graded FAIL, WARN, NOTE as the site's checks are
   vendor.py          pins and extracts the site's code

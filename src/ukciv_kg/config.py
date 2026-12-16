@@ -61,3 +61,12 @@ PREFIXES = {
 # The last phase whose exit criteria are met (revised_proposal.md, section 12). Tests marked for a later
 # phase are expected to fail; when a phase is done, raise this and remove nothing else.
 COMPLETED_PHASE = 1
+
+# Tests from a later phase that already pass, named by test function or by acceptance fixture. They are run
+# as ordinary tests, so they must keep passing. Clear the set when COMPLETED_PHASE catches up.
+AHEAD: set[str] = {
+    # Phase 2, slice 2a (docs/phases/phase-2.md): derived figures
+    "economy_district_gdp_per_head_2024",
+    "people_district_growth_2021_2025",
+    "people_district_median_age_mid_2025",
+}

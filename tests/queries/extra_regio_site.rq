@@ -1,12 +1,10 @@
 # Extra-Regio GDP 2024 as the site shows it: UK GDP less the sum of the ITL1 regions, whole pounds.
 # (The ONS publishes Extra-Regio itself as £25,140m; see extra_regio_gdp.rq and tests/test_graph.py.)
 SELECT ((SAMPLE(?ukgdp) - SUM(?gdp)) AS ?value)
-FROM ukg:latest
 WHERE {
-  ?uk gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText "K02000001" ] .
-  ?ukobs a cube:Observation ; ukv:area ?uk ; ukv:period year:2024 ; ukv:gdp ?ukgdp .
-  FILTER NOT EXISTS { ?ukobs ukv:industry [] }
-  ?r a ukv:Itl1Region .
-  ?obs a cube:Observation ; ukv:area ?r ; ukv:period year:2024 ; ukv:gdp ?gdp .
-  FILTER NOT EXISTS { ?obs ukv:industry [] }
+  GRAPH ukg:latest {
+    ?ukobs ukv:area <https://www.semantechs.co.uk/ns/data/ukciv/area/K02000001> ; ukv:period year:2024 ; ukv:gdp ?ukgdp .
+    ?obs ukv:period year:2024 ; ukv:gdp ?gdp ; ukv:area ?r .
+    ?r a ukv:Itl1Region .
+  }
 }

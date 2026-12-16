@@ -160,8 +160,8 @@ WHERE {
   BIND (IRI(STRBEFORE(STR(${iri(obsIri)}), "/obs/")) AS ?cube)
   GRAPH ukg:catalogue {
     ?version dct:hasPart ?cube ; dct:title ?versionTitle ; dct:license ?licence ;
-             ukv:attributionStatement ?attribution ; dcat:distribution ?file .
-    ?cube dct:title ?cubeTitle .
+             ukv:attributionStatement ?attribution .
+    ?cube dct:title ?cubeTitle ; prov:wasDerivedFrom ?file .
     ?release dcat:hasVersion ?version ; dct:title ?releaseTitle ; dcat:inSeries ?series .
     ?series dct:title ?seriesTitle .
     OPTIONAL { ?version prov:wasGeneratedBy ?build . ?build prov:endedAtTime ?built }

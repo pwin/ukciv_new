@@ -1,7 +1,6 @@
-# Median age by district, mid-2025 (derived from single-year-of-age estimates)
+# Median age by district, mid-2025 (derived from single-year-of-age estimates by the site's method)
 SELECT ?code ?value
-FROM ukg:latest
 WHERE {
-  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
-  ?obs a cube:Observation ; ukv:area ?d ; ukv:period instant:2025-06-30T00:00:00 ; ukv:medianAge ?value .
+  GRAPH ukg:derived { ?obs ukv:period instant:2025-06-30T00:00:00 ; ukv:area ?d ; ukv:medianAge ?value . }
+  GRAPH ukg:latest { ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy ?id . ?id a ukv:GssCode ; gist:uniqueText ?code . }
 }

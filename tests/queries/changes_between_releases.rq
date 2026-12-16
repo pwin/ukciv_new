@@ -1,0 +1,19 @@
+# GDP figures for the UK, Extra-Regio and the ITL1 regions that the 1998 to 2024 release revised from the
+# 1998 to 2023 release: the revision in whole pounds, by area (GSS code, or TLZ) and year
+SELECT ?code ?year ?value
+WHERE {
+  GRAPH ukg:latest {
+    VALUES ?type { ukv:Country ukv:Itl1Region ukv:ExtraRegio }
+    ?area a ?type .
+  }
+  GRAPH <https://www.semantechs.co.uk/ns/data/ukciv/ons_gdp/1998to2023/v1> {
+    ?a ukv:area ?area ; ukv:period ?p ; ukv:gdp ?earlier .
+  }
+  GRAPH <https://www.semantechs.co.uk/ns/data/ukciv/ons_gdp/1998to2024/v1> {
+    ?b ukv:area ?area ; ukv:period ?p ; ukv:gdp ?later .
+  }
+  FILTER (?later != ?earlier)
+  BIND (STRAFTER(STR(?area), "/area/") AS ?code)
+  BIND (STRAFTER(STR(?p), STR(year:)) AS ?year)
+  BIND (?later - ?earlier AS ?value)
+}

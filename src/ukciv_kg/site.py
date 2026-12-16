@@ -12,6 +12,7 @@ so nothing is written into the vendored tree.
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import sys
 from types import ModuleType
 
@@ -31,6 +32,26 @@ def module(name: str) -> ModuleType:
         return importlib.import_module(f"pipeline.{name}")
     finally:
         sys.dont_write_bytecode = previous
+
+
+def standalone(name: str) -> ModuleType:
+    """One file of the site's pipeline, `pipeline/<name>.py`, loaded on its own without its package's
+    `__init__`. For modules with no relative imports, such as `build.growth`: `pipeline.build` imports every
+    builder when it loads, and some of them need code that isn't in the source zip."""
+    key = f"ukciv_site_{name.replace('.', '_')}"
+    if key in sys.modules:
+        return sys.modules[key]
+    path = SITE_ROOT / "pipeline" / (name.replace(".", "/") + ".py")
+    spec = importlib.util.spec_from_file_location(key, path)
+    mod = importlib.util.module_from_spec(spec)
+    previous = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = previous
+    sys.modules[key] = mod
+    return mod
 
 
 def xlsx_records(path, header_cell: str, sheet: str | None = None):

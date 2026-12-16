@@ -1,8 +1,8 @@
-# SemOps System findings from building ukciv (Phase 1)
+# SemOps System findings from building ukciv
 
 Found with `semops-system` 0.35.0 (PyPI, Windows, Python 3.13) while building a 2.76 million-quad persistent
 store: 30 version graphs, the largest 1.4 million triples. Each item says how it showed up and what ukciv does
-about it now.
+about it now. Item 6, found in Phase 2, gives wrong answers; the others are about speed and wording.
 
 ## HOLOS
 
@@ -40,13 +40,39 @@ about it now.
 5. **`QuerySolution.to_dict()`** returns `xsd:integer` as `int` but `xsd:nonNegativeInteger` as `str`. Minor,
    but it caught a test out.
 
+6. **Aggregates over a join under `FROM` come back empty.** With the data in a named graph and the query's
+   default graph set by `FROM`, any aggregate over two or more joined patterns gives 0, or an unbound value,
+   with no error. The same query inside `GRAPH`, or with `default_graph=[...]`, is right, and so are the rows
+   without the aggregate. The Python package and `semops-wasm-node` 0.35.0 behave the same. Minimal repro:
+
+   ```python
+   st = so.holos.Store()
+   st.load_text('''<http://x/o1> <http://x/value> "5"^^<http://www.w3.org/2001/XMLSchema#integer> <http://x/g> .
+   <http://x/o2> <http://x/value> "7"^^<http://www.w3.org/2001/XMLSchema#integer> <http://x/g> .
+   <http://x/o1> <http://x/period> <http://x/p1> <http://x/g> .
+   <http://x/o2> <http://x/period> <http://x/p2> <http://x/g> .''', format="nquads")
+   W = "?o <http://x/period> ?p ; <http://x/value> ?v"
+   st.query(f"SELECT (SUM(?v) AS ?x) FROM <http://x/g> WHERE {{ {W} }}")              # 0, should be 12
+   st.query(f"SELECT (SUM(?v) AS ?x) WHERE {{ GRAPH <http://x/g> {{ {W} }} }}")       # 12
+   st.query(f"SELECT (SUM(?v) AS ?x) WHERE {{ {W} }}", default_graph=["http://x/g"])  # 12
+   ```
+
+   `COUNT(*)`, `COUNT(?o)`, `SUM`, `MAX`, `SAMPLE` and `GROUP_CONCAT` all fail this way, and `GROUP BY` gives no
+   groups. A single pattern is fine. Adding any `FILTER NOT EXISTS { … }` to the group makes the result right,
+   which is how two of ukciv's Phase 1 acceptance queries passed by accident: without their filter, the sum of
+   the regions' GDP was 0. ukciv now reads data with `GRAPH` in every query that aggregates, a test enforces it
+   (`tests/test_queries.py`), and a strict expected failure there will report when HOLOS is fixed.
+
+   In the same Phase 2 work, `FROM <g>` was the faster form for queries that don't aggregate: a 34,000-row
+   pattern took 0.8 s with `FROM ukg:latest` and 2.9 s inside `GRAPH ukg:latest`, which fits items 1 and 2.
+
 What worked well: persistent stores, the bulk N-Quads load (1.4 million quads in about 10 s, against 60 s
 through `load_text` per graph), `default_graph=[...]` for resolving a consolidation at query time, and RDF 1.2
 TriG.
 
 ## SHACL
 
-6. **cube.link's `standalone-constraint-constraint.ttl` is refused.** The error is `invalid shapes graph: a
+7. **cube.link's `standalone-constraint-constraint.ttl` is refused.** The error is `invalid shapes graph: a
    sequence path needs at least two steps`, at line 232: `sh:path ( [ sh:inversePath meta:annotation ] )`.
    SHACL 1.0 §2.3.1.1 does require at least two members, so SemOps is right, and the fault is upstream in
    zazuko/cube-link. Other engines evidently accept it. Options: report it to Zazuko, or add a lenient mode
@@ -58,5 +84,5 @@ SHACL-SPARQL constraints (the consolidation rules), qualified value shapes and `
 
 ## Ontology checks
 
-7. `semops check` on gist 14.1.0 alone gives 44 findings. ukciv's own findings were cleared by declaring the
+8. `semops check` on gist 14.1.0 alone gives 44 findings. ukciv's own findings were cleared by declaring the
    external classes it uses, and `tests/test_ontology.py` keeps them at zero.

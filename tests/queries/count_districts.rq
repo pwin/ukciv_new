@@ -1,4 +1,3 @@
 # Number of local authority districts in the current geography
 SELECT (COUNT(DISTINCT ?d) AS ?value)
-FROM ukg:latest
-WHERE { ?d a ukv:LocalAuthorityDistrict }
+WHERE { GRAPH ukg:latest { ?d a ukv:LocalAuthorityDistrict } }

@@ -1,13 +1,14 @@
 # Totals of the mapped sites by type: what the site's selection rules keep, and the measure each rule ranks by
 SELECT ?type ?stat ?value
-FROM ukg:latest
 WHERE {
   {
     SELECT ?type (COUNT(DISTINCT ?item) AS ?count) (SUM(?v) AS ?total)
     WHERE {
-      ?item ukv:selectedBy ?rule .
-      ?rule ukv:resourceType/skos:notation ?type ; ukv:rankedBy ?measure .
-      ?obs a cube:Observation ; ukv:feature ?item ; ?measure ?v .
+      GRAPH ukg:latest {
+        ?item ukv:selectedBy ?rule .
+        ?rule ukv:resourceType/skos:notation ?type ; ukv:rankedBy ?measure .
+        ?obs ukv:feature ?item ; ?measure ?v .
+      }
     }
     GROUP BY ?type
   }

@@ -98,7 +98,9 @@ uksh:CatalogueCubeShape
 		[ sh:path dct:isVersionOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
 		[ sh:path ukv:observationCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ,
 		[ sh:path ( dct:temporal dcat:startDate ) ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
-		[ sh:path ( dct:temporal dcat:endDate ) ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+		[ sh:path ( dct:temporal dcat:endDate ) ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ,
+		[ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:class dcat:Distribution ;
+		  sh:message "A cube must say which of its version's files it was made from." ] ;
 	.
 
 uksh:prefixes

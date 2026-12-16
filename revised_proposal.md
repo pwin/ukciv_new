@@ -625,7 +625,8 @@ The latest graph should be in the low millions of triples. Restating monthly ser
 
 ## 12. Phases
 
-Phase 0 was done on 16 December 2026, and so was Phase 1 ([docs/phases/phase-1.md](docs/phases/phase-1.md)).
+Phase 0 was done on 16 December 2026, and so was Phase 1 ([docs/phases/phase-1.md](docs/phases/phase-1.md)). Phase 2 is under way in slices
+([docs/phases/phase-2.md](docs/phases/phase-2.md)); the first, 2a, is done.
 
 | Phase | Work | Done when |
 |---|---|---|

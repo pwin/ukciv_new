@@ -2,6 +2,7 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix gist: <https://w3id.org/semanticarts/ns/ontology/gist/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -108,6 +109,29 @@ ukv:ObservationStatus
 	skos:prefLabel "Observation Status"^^xsd:string ;
 	.
 
+ukv:AgeGroup
+	a owl:Class ;
+	rdfs:subClassOf gist:Category ;
+	skos:definition "A range of ages that a publisher breaks a population down by: one year of age, or an open-ended oldest group."^^xsd:string ;
+	skos:prefLabel "Age group"^^xsd:string ;
+	.
+
+ukv:youngestAge
+	a owl:DatatypeProperty ;
+	rdfs:domain ukv:AgeGroup ;
+	rdfs:range xsd:nonNegativeInteger ;
+	skos:definition "The youngest age in an age group, in completed years."^^xsd:string ;
+	skos:prefLabel "youngest age"^^xsd:string ;
+	.
+
+ukv:oldestAge
+	a owl:DatatypeProperty ;
+	rdfs:domain ukv:AgeGroup ;
+	rdfs:range xsd:nonNegativeInteger ;
+	skos:definition "The oldest age in an age group, in completed years. An open-ended group has none."^^xsd:string ;
+	skos:prefLabel "oldest age"^^xsd:string ;
+	.
+
 ukv:Industry
 	a owl:Class ;
 	rdfs:subClassOf gist:Category ;
@@ -151,6 +175,15 @@ ukv:period
 	skos:scopeNote "The publisher's reference period, which is not always the year in a release's name."^^xsd:string ;
 	.
 
+ukv:ageGroup
+	a owl:ObjectProperty , qb:DimensionProperty ;
+	rdfs:domain cube:Observation ;
+	rdfs:range ukv:AgeGroup ;
+	skos:definition "Relates an observation to the age group it counts."^^xsd:string ;
+	skos:prefLabel "age group"^^xsd:string ;
+	skos:scopeNote "A total for all ages has no age group, as a total for all industries has no industry."^^xsd:string ;
+	.
+
 ukv:industry
 	a owl:ObjectProperty , qb:DimensionProperty ;
 	rdfs:range ukv:Industry ;
@@ -168,7 +201,7 @@ ukv:status
 	skos:scopeNote "Present only when the publisher flags the value. Every missing value (cube:Undefined) has one."^^xsd:string ;
 	.
 
-# Measures. Values are whole numbers, or cube:Undefined when the publisher gives none.
+# Measures. Values are whole numbers unless a measure says otherwise, or cube:Undefined when there is none.
 
 ukv:population
 	a owl:DatatypeProperty , qb:MeasureProperty ;
@@ -198,6 +231,52 @@ ukv:medianGrossAnnualPayFullTime
 	skos:definition "The median gross annual pay of full-time employees, in whole pounds."^^xsd:string ;
 	skos:prefLabel "median gross annual pay, full-time"^^xsd:string ;
 	skos:scopeNote "From a 1% sample of PAYE jobs, so small areas' medians are imprecise; employees only, not the self-employed."^^xsd:string ;
+	.
+
+ukv:landArea
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "The area of an area's land in square kilometres, as a decimal, as the ONS publishes it with the mid-year population estimates."^^xsd:string ;
+	skos:prefLabel "land area"^^xsd:string ;
+	.
+
+ukv:populationDensity
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "Usual residents per square kilometre of land."^^xsd:string ;
+	skos:prefLabel "population density"^^xsd:string ;
+	.
+
+ukv:gdpPerHead
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "GDP at current market prices divided by the resident population, in whole pounds."^^xsd:string ;
+	skos:prefLabel "GDP per head"^^xsd:string ;
+	skos:scopeNote "GDP is counted where the work is done and population where people live, so commuter areas look poorer and city centres richer than their residents are."^^xsd:string ;
+	.
+
+ukv:populationGrowth
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "The change in population over the observation's period, as a decimal ratio: the population at its end divided by the population at its start, less 1."^^xsd:string ;
+	skos:prefLabel "population growth"^^xsd:string ;
+	.
+
+ukv:medianAge
+	a owl:DatatypeProperty , qb:MeasureProperty ;
+	rdfs:domain cube:Observation ;
+	skos:definition "The median age of usual residents in years, as a decimal."^^xsd:string ;
+	skos:prefLabel "median age"^^xsd:string ;
+	.
+
+# Derived figures
+
+ukv:derivationQuery
+	a owl:DatatypeProperty ;
+	rdfs:domain prov:Plan ;
+	rdfs:range xsd:string ;
+	skos:definition "The SPARQL query that selects a derivation's inputs from the graph. The plan's definition says what is then computed from them."^^xsd:string ;
+	skos:prefLabel "derivation query"^^xsd:string ;
 	.
 
 # Catalogue
@@ -303,6 +382,13 @@ spdx:Checksum
 	rdfs:subClassOf gist:Content ;
 	skos:definition "A value that allows the contents of a file to be authenticated, with the algorithm that produced it (SPDX)."^^xsd:string ;
 	skos:prefLabel "Checksum"^^xsd:string ;
+	.
+
+prov:Plan
+	a owl:Class ;
+	rdfs:subClassOf gist:Content ;
+	skos:definition "A set of actions or steps intended by an agent to achieve some goals (PROV-O): here, the method of a derivation."^^xsd:string ;
+	skos:prefLabel "Plan"^^xsd:string ;
 	.
 
 qb:DimensionProperty

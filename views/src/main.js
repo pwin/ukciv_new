@@ -328,7 +328,7 @@ async function showReceipt(o, area, structure) {
       el('dt', {}, 'Built'), el('dd', {}, r.built ?? ''),
       el('dt', {}, 'Licence'), el('dd', {}, el('a', { href: r.licence, target: '_blank', rel: 'noopener' }, r.licence.includes('open-government') ? 'Open Government Licence v3.0' : r.licence)),
       el('dt', {}, 'Attribution'), el('dd', {}, r.attribution)),
-    el('h3', {}, rows.length > 1 ? `The ${rows.length} files this version was built from` : 'The file it was built from'),
+    el('h3', {}, rows.length > 1 ? `The ${rows.length} files this cube was made from` : 'The file it was made from'),
     rows.map((f) => el('dl', { class: 'file' },
       el('dt', {}, 'File'), el('dd', {}, el('a', { href: f.url, target: '_blank', rel: 'noopener' }, f.name)),
       el('dt', {}, 'Size'), el('dd', {}, `${f.bytes.toLocaleString('en-GB')} bytes`),

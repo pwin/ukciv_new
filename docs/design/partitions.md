@@ -23,6 +23,9 @@ period, or a run of periods for one cube. Measured on the Phase 1 store:
 - the releases view needs 2 files (17 KB); the pay matrix across 25 years, 29 files (277 KB); all seven "what
   RDF adds" demonstrations together, 12 files (110 KB).
 
+After Phase 2's slice 2a, with the derived graph and the population and GDP-per-head cubes added, the
+export is 434 files and 14.7 MB.
+
 The latest graph repeats observations that are also in the version graphs. Keeping both costs 5.6 MB and
 means a browser holds the same graphs as the server, so the same SPARQL runs in both.
 

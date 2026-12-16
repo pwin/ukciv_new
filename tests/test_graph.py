@@ -153,7 +153,9 @@ def test_every_cube_in_the_catalogue_counts_its_observations(store):
           GRAPH ukg:catalogue { ?v dct:hasPart ?cube . ?cube ukv:observationCount ?n }
           BIND (?v AS ?g)
         }""")
-    assert len(rows) == 25 + 1 + 1 + 3   # ASHE years, MYE, GDP 1998to2023, GDP 1998to2024 (gdp, gva, by industry)
+    # ASHE years; MYE (totals, by age, land area, density); GDP 1998to2023 (gdp, per head);
+    # GDP 1998to2024 (gdp, per head, gva, gva by industry)
+    assert len(rows) == 25 + 4 + 2 + 4
     for r in rows:
         actual = one(store, f"""SELECT (COUNT(?o) AS ?n) WHERE {{ GRAPH <{r['g']}> {{
                                   <{r['cube']}/observations> cube:observation ?o }} }}""")["n"]
@@ -246,3 +248,69 @@ def test_every_version_passes_cube_links_basic_profile(store):
     for v in versions:
         data = "".join(t + " .\n" for t in store.query(f"CONSTRUCT {{ ?s ?p ?o }} WHERE {{ GRAPH <{v}> {{ ?s ?p ?o }} }}"))
         validate.check(profile, data, v)
+
+
+# --- where each cube came from, and the derived figures (Phase 2, slice 2a) -------------------------------
+
+def test_every_cube_names_the_files_it_was_made_from(store):
+    rows = graph.select(store, """
+        SELECT ?cube (COUNT(?file) AS ?n) WHERE { GRAPH ukg:catalogue {
+          ?version dct:hasPart ?cube ; dcat:distribution ?file .
+          ?cube prov:wasDerivedFrom ?file .
+        } } GROUP BY ?cube""")
+    n = {r["cube"].split("/ukciv/", 1)[1]: r["n"] for r in rows}
+    assert len(n) == 35
+    assert n["ons_gdp/1998to2024/v1/cube/gva-by-industry"] == 12   # one workbook per ITL1 region
+    assert n["ons_gdp/1998to2024/v1/cube/gdp"] == 2                # the ITL and the local authority workbooks
+    assert n["ashe/2026/provisional/cube/pay"] == 1
+
+
+def test_the_age_groups_add_up_to_the_totals(store):
+    # Two queries compared here: joining the two cubes inside GRAPH is very slow in HOLOS 0.35 (item 1).
+    ages = graph.select(store, f"""
+        SELECT ?area (SUM(?n) AS ?sum) WHERE {{ GRAPH ukg:latest {{
+          <{UKD}ons_mye/cube/population-by-age/latest> cube:observation ?obs .
+          ?obs ukv:area ?area ; ukv:population ?n .
+        }} }} GROUP BY ?area""")
+    totals = graph.select(store, f"""
+        SELECT ?area ?total WHERE {{ GRAPH ukg:latest {{
+          <{UKD}ons_mye/cube/population/latest> cube:observation ?t .
+          ?t ukv:period instant:2025-06-30T00:00:00 ; ukv:area ?area ; ukv:population ?total .
+        }} }}""")
+    assert len(ages) == 375
+    assert {r["area"]: r["sum"] for r in ages} == {r["area"]: r["total"] for r in totals}
+
+
+def test_derived_figures_say_how_and_from_what(store):
+    """Every derived observation names the published observations it came from, and each derived cube has a
+    plan whose stored query still runs and returns its inputs."""
+    assert not graph.ask(store, """ASK { GRAPH ukg:derived {
+        ?obs ukv:period [] . FILTER NOT EXISTS { ?obs prov:wasDerivedFrom [] } } }""")
+    assert not graph.ask(store, """ASK {
+        GRAPH ukg:derived { ?obs ukv:period [] ; prov:wasDerivedFrom ?source }
+        FILTER NOT EXISTS { GRAPH ukg:latest { ?set cube:observation ?source } } }"""), "a source isn't published"
+    plans = graph.select(store, """SELECT ?cube ?query ?definition WHERE { GRAPH ukg:derived {
+        ?cube prov:wasGeneratedBy/prov:qualifiedAssociation/prov:hadPlan ?plan .
+        ?plan ukv:derivationQuery ?query ; skos:definition ?definition } }""")
+    assert {r["cube"].rsplit("/", 1)[1] for r in plans} == {"gdp-per-head", "population-growth", "median-age"}
+    for r in plans:
+        assert graph.select(store, r["query"]), r["cube"]
+
+
+def test_derived_and_published_gdp_per_head_differ_only_by_population(store):
+    """The ONS's GDP per head uses the population estimates of its day; the derived one the latest. In the
+    1998to2023 release Northern Ireland's 2023 figures were suppressed, pending those estimates."""
+    rows = graph.select(store, f"""SELECT ?v ?status WHERE {{
+        GRAPH <{UKD}ons_gdp/1998to2023/v1> {{
+          ?obs ukv:area <{UKD}area/N09000003> ; ukv:period year:2023 ; ukv:gdpPerHead ?v ; ukv:status ?status }} }}""")
+    assert rows == [{"v": "", "status": config.NS["ukx"] + "status-suppressed"}]
+    derived = one(store, f"""SELECT ?v WHERE {{ GRAPH ukg:derived {{
+        ?obs ukv:area <{UKD}area/N09000003> ; ukv:period year:2023 ; ukv:gdpPerHead ?v }} }}""")
+    assert isinstance(derived["v"], int) and derived["v"] > 0
+
+
+def test_city_of_london_growth_is_not_derived(store):
+    """The site's growth method gives no value beyond a quarter either way; the City of London grew by 80%."""
+    row = one(store, f"""SELECT ?v ?status WHERE {{ GRAPH ukg:derived {{
+        ?obs ukv:area <{UKD}area/E09000001> ; ukv:populationGrowth ?v ; ukv:status ?status }} }}""")
+    assert row == {"v": "", "status": config.NS["ukx"] + "status-not-derived"}

@@ -73,6 +73,13 @@ ukx:status-withheld
 	skos:prefLabel "Withheld for confidentiality"^^xsd:string ;
 	.
 
+ukx:status-not-derived
+	a ukv:ObservationStatus ;
+	skos:definition "The derivation gives no value: an input is missing, or the result is outside the method's limits."^^xsd:string ;
+	skos:prefLabel "Not derived"^^xsd:string ;
+	skos:scopeNote "For example, the site's growth method gives none when a population changes by more than a quarter."^^xsd:string ;
+	.
+
 # Industries as the ONS regional accounts break GVA down (SIC 2007 sections and published groups)
 
 ukx:industry-A-E
@@ -230,4 +237,824 @@ ukx:industry-T
 	gist:hasBroader ukx:industry-G-T ;
 	skos:definition "Activities of households: SIC 2007 divisions 97-98."^^xsd:string ;
 	skos:prefLabel "Activities of households"^^xsd:string ;
+	.
+
+# Age groups, as the ONS mid-year estimates give them (table MYE2): single years of age 0 to 89, and 90 and over
+
+ukx:age-0
+	a ukv:AgeGroup ;
+	skos:notation "0"^^xsd:string ;
+	ukv:youngestAge "0"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "0"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 0 in completed years, that is under 1."^^xsd:string ;
+	skos:prefLabel "Aged 0"^^xsd:string ;
+	.
+
+ukx:age-1
+	a ukv:AgeGroup ;
+	skos:notation "1"^^xsd:string ;
+	ukv:youngestAge "1"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "1"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 1 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 1"^^xsd:string ;
+	.
+
+ukx:age-2
+	a ukv:AgeGroup ;
+	skos:notation "2"^^xsd:string ;
+	ukv:youngestAge "2"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "2"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 2 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 2"^^xsd:string ;
+	.
+
+ukx:age-3
+	a ukv:AgeGroup ;
+	skos:notation "3"^^xsd:string ;
+	ukv:youngestAge "3"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "3"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 3 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 3"^^xsd:string ;
+	.
+
+ukx:age-4
+	a ukv:AgeGroup ;
+	skos:notation "4"^^xsd:string ;
+	ukv:youngestAge "4"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "4"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 4 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 4"^^xsd:string ;
+	.
+
+ukx:age-5
+	a ukv:AgeGroup ;
+	skos:notation "5"^^xsd:string ;
+	ukv:youngestAge "5"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "5"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 5 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 5"^^xsd:string ;
+	.
+
+ukx:age-6
+	a ukv:AgeGroup ;
+	skos:notation "6"^^xsd:string ;
+	ukv:youngestAge "6"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "6"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 6 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 6"^^xsd:string ;
+	.
+
+ukx:age-7
+	a ukv:AgeGroup ;
+	skos:notation "7"^^xsd:string ;
+	ukv:youngestAge "7"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "7"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 7 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 7"^^xsd:string ;
+	.
+
+ukx:age-8
+	a ukv:AgeGroup ;
+	skos:notation "8"^^xsd:string ;
+	ukv:youngestAge "8"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "8"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 8 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 8"^^xsd:string ;
+	.
+
+ukx:age-9
+	a ukv:AgeGroup ;
+	skos:notation "9"^^xsd:string ;
+	ukv:youngestAge "9"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "9"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 9 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 9"^^xsd:string ;
+	.
+
+ukx:age-10
+	a ukv:AgeGroup ;
+	skos:notation "10"^^xsd:string ;
+	ukv:youngestAge "10"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "10"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 10 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 10"^^xsd:string ;
+	.
+
+ukx:age-11
+	a ukv:AgeGroup ;
+	skos:notation "11"^^xsd:string ;
+	ukv:youngestAge "11"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "11"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 11 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 11"^^xsd:string ;
+	.
+
+ukx:age-12
+	a ukv:AgeGroup ;
+	skos:notation "12"^^xsd:string ;
+	ukv:youngestAge "12"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "12"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 12 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 12"^^xsd:string ;
+	.
+
+ukx:age-13
+	a ukv:AgeGroup ;
+	skos:notation "13"^^xsd:string ;
+	ukv:youngestAge "13"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "13"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 13 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 13"^^xsd:string ;
+	.
+
+ukx:age-14
+	a ukv:AgeGroup ;
+	skos:notation "14"^^xsd:string ;
+	ukv:youngestAge "14"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "14"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 14 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 14"^^xsd:string ;
+	.
+
+ukx:age-15
+	a ukv:AgeGroup ;
+	skos:notation "15"^^xsd:string ;
+	ukv:youngestAge "15"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "15"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 15 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 15"^^xsd:string ;
+	.
+
+ukx:age-16
+	a ukv:AgeGroup ;
+	skos:notation "16"^^xsd:string ;
+	ukv:youngestAge "16"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "16"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 16 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 16"^^xsd:string ;
+	.
+
+ukx:age-17
+	a ukv:AgeGroup ;
+	skos:notation "17"^^xsd:string ;
+	ukv:youngestAge "17"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "17"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 17 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 17"^^xsd:string ;
+	.
+
+ukx:age-18
+	a ukv:AgeGroup ;
+	skos:notation "18"^^xsd:string ;
+	ukv:youngestAge "18"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "18"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 18 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 18"^^xsd:string ;
+	.
+
+ukx:age-19
+	a ukv:AgeGroup ;
+	skos:notation "19"^^xsd:string ;
+	ukv:youngestAge "19"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "19"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 19 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 19"^^xsd:string ;
+	.
+
+ukx:age-20
+	a ukv:AgeGroup ;
+	skos:notation "20"^^xsd:string ;
+	ukv:youngestAge "20"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "20"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 20 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 20"^^xsd:string ;
+	.
+
+ukx:age-21
+	a ukv:AgeGroup ;
+	skos:notation "21"^^xsd:string ;
+	ukv:youngestAge "21"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "21"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 21 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 21"^^xsd:string ;
+	.
+
+ukx:age-22
+	a ukv:AgeGroup ;
+	skos:notation "22"^^xsd:string ;
+	ukv:youngestAge "22"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "22"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 22 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 22"^^xsd:string ;
+	.
+
+ukx:age-23
+	a ukv:AgeGroup ;
+	skos:notation "23"^^xsd:string ;
+	ukv:youngestAge "23"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "23"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 23 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 23"^^xsd:string ;
+	.
+
+ukx:age-24
+	a ukv:AgeGroup ;
+	skos:notation "24"^^xsd:string ;
+	ukv:youngestAge "24"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "24"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 24 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 24"^^xsd:string ;
+	.
+
+ukx:age-25
+	a ukv:AgeGroup ;
+	skos:notation "25"^^xsd:string ;
+	ukv:youngestAge "25"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "25"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 25 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 25"^^xsd:string ;
+	.
+
+ukx:age-26
+	a ukv:AgeGroup ;
+	skos:notation "26"^^xsd:string ;
+	ukv:youngestAge "26"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "26"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 26 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 26"^^xsd:string ;
+	.
+
+ukx:age-27
+	a ukv:AgeGroup ;
+	skos:notation "27"^^xsd:string ;
+	ukv:youngestAge "27"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "27"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 27 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 27"^^xsd:string ;
+	.
+
+ukx:age-28
+	a ukv:AgeGroup ;
+	skos:notation "28"^^xsd:string ;
+	ukv:youngestAge "28"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "28"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 28 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 28"^^xsd:string ;
+	.
+
+ukx:age-29
+	a ukv:AgeGroup ;
+	skos:notation "29"^^xsd:string ;
+	ukv:youngestAge "29"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "29"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 29 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 29"^^xsd:string ;
+	.
+
+ukx:age-30
+	a ukv:AgeGroup ;
+	skos:notation "30"^^xsd:string ;
+	ukv:youngestAge "30"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "30"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 30 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 30"^^xsd:string ;
+	.
+
+ukx:age-31
+	a ukv:AgeGroup ;
+	skos:notation "31"^^xsd:string ;
+	ukv:youngestAge "31"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "31"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 31 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 31"^^xsd:string ;
+	.
+
+ukx:age-32
+	a ukv:AgeGroup ;
+	skos:notation "32"^^xsd:string ;
+	ukv:youngestAge "32"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "32"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 32 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 32"^^xsd:string ;
+	.
+
+ukx:age-33
+	a ukv:AgeGroup ;
+	skos:notation "33"^^xsd:string ;
+	ukv:youngestAge "33"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "33"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 33 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 33"^^xsd:string ;
+	.
+
+ukx:age-34
+	a ukv:AgeGroup ;
+	skos:notation "34"^^xsd:string ;
+	ukv:youngestAge "34"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "34"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 34 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 34"^^xsd:string ;
+	.
+
+ukx:age-35
+	a ukv:AgeGroup ;
+	skos:notation "35"^^xsd:string ;
+	ukv:youngestAge "35"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "35"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 35 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 35"^^xsd:string ;
+	.
+
+ukx:age-36
+	a ukv:AgeGroup ;
+	skos:notation "36"^^xsd:string ;
+	ukv:youngestAge "36"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "36"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 36 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 36"^^xsd:string ;
+	.
+
+ukx:age-37
+	a ukv:AgeGroup ;
+	skos:notation "37"^^xsd:string ;
+	ukv:youngestAge "37"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "37"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 37 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 37"^^xsd:string ;
+	.
+
+ukx:age-38
+	a ukv:AgeGroup ;
+	skos:notation "38"^^xsd:string ;
+	ukv:youngestAge "38"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "38"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 38 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 38"^^xsd:string ;
+	.
+
+ukx:age-39
+	a ukv:AgeGroup ;
+	skos:notation "39"^^xsd:string ;
+	ukv:youngestAge "39"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "39"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 39 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 39"^^xsd:string ;
+	.
+
+ukx:age-40
+	a ukv:AgeGroup ;
+	skos:notation "40"^^xsd:string ;
+	ukv:youngestAge "40"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "40"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 40 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 40"^^xsd:string ;
+	.
+
+ukx:age-41
+	a ukv:AgeGroup ;
+	skos:notation "41"^^xsd:string ;
+	ukv:youngestAge "41"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "41"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 41 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 41"^^xsd:string ;
+	.
+
+ukx:age-42
+	a ukv:AgeGroup ;
+	skos:notation "42"^^xsd:string ;
+	ukv:youngestAge "42"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "42"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 42 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 42"^^xsd:string ;
+	.
+
+ukx:age-43
+	a ukv:AgeGroup ;
+	skos:notation "43"^^xsd:string ;
+	ukv:youngestAge "43"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "43"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 43 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 43"^^xsd:string ;
+	.
+
+ukx:age-44
+	a ukv:AgeGroup ;
+	skos:notation "44"^^xsd:string ;
+	ukv:youngestAge "44"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "44"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 44 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 44"^^xsd:string ;
+	.
+
+ukx:age-45
+	a ukv:AgeGroup ;
+	skos:notation "45"^^xsd:string ;
+	ukv:youngestAge "45"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "45"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 45 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 45"^^xsd:string ;
+	.
+
+ukx:age-46
+	a ukv:AgeGroup ;
+	skos:notation "46"^^xsd:string ;
+	ukv:youngestAge "46"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "46"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 46 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 46"^^xsd:string ;
+	.
+
+ukx:age-47
+	a ukv:AgeGroup ;
+	skos:notation "47"^^xsd:string ;
+	ukv:youngestAge "47"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "47"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 47 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 47"^^xsd:string ;
+	.
+
+ukx:age-48
+	a ukv:AgeGroup ;
+	skos:notation "48"^^xsd:string ;
+	ukv:youngestAge "48"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "48"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 48 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 48"^^xsd:string ;
+	.
+
+ukx:age-49
+	a ukv:AgeGroup ;
+	skos:notation "49"^^xsd:string ;
+	ukv:youngestAge "49"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "49"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 49 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 49"^^xsd:string ;
+	.
+
+ukx:age-50
+	a ukv:AgeGroup ;
+	skos:notation "50"^^xsd:string ;
+	ukv:youngestAge "50"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "50"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 50 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 50"^^xsd:string ;
+	.
+
+ukx:age-51
+	a ukv:AgeGroup ;
+	skos:notation "51"^^xsd:string ;
+	ukv:youngestAge "51"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "51"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 51 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 51"^^xsd:string ;
+	.
+
+ukx:age-52
+	a ukv:AgeGroup ;
+	skos:notation "52"^^xsd:string ;
+	ukv:youngestAge "52"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "52"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 52 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 52"^^xsd:string ;
+	.
+
+ukx:age-53
+	a ukv:AgeGroup ;
+	skos:notation "53"^^xsd:string ;
+	ukv:youngestAge "53"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "53"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 53 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 53"^^xsd:string ;
+	.
+
+ukx:age-54
+	a ukv:AgeGroup ;
+	skos:notation "54"^^xsd:string ;
+	ukv:youngestAge "54"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "54"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 54 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 54"^^xsd:string ;
+	.
+
+ukx:age-55
+	a ukv:AgeGroup ;
+	skos:notation "55"^^xsd:string ;
+	ukv:youngestAge "55"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "55"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 55 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 55"^^xsd:string ;
+	.
+
+ukx:age-56
+	a ukv:AgeGroup ;
+	skos:notation "56"^^xsd:string ;
+	ukv:youngestAge "56"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "56"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 56 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 56"^^xsd:string ;
+	.
+
+ukx:age-57
+	a ukv:AgeGroup ;
+	skos:notation "57"^^xsd:string ;
+	ukv:youngestAge "57"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "57"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 57 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 57"^^xsd:string ;
+	.
+
+ukx:age-58
+	a ukv:AgeGroup ;
+	skos:notation "58"^^xsd:string ;
+	ukv:youngestAge "58"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "58"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 58 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 58"^^xsd:string ;
+	.
+
+ukx:age-59
+	a ukv:AgeGroup ;
+	skos:notation "59"^^xsd:string ;
+	ukv:youngestAge "59"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "59"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 59 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 59"^^xsd:string ;
+	.
+
+ukx:age-60
+	a ukv:AgeGroup ;
+	skos:notation "60"^^xsd:string ;
+	ukv:youngestAge "60"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "60"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 60 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 60"^^xsd:string ;
+	.
+
+ukx:age-61
+	a ukv:AgeGroup ;
+	skos:notation "61"^^xsd:string ;
+	ukv:youngestAge "61"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "61"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 61 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 61"^^xsd:string ;
+	.
+
+ukx:age-62
+	a ukv:AgeGroup ;
+	skos:notation "62"^^xsd:string ;
+	ukv:youngestAge "62"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "62"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 62 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 62"^^xsd:string ;
+	.
+
+ukx:age-63
+	a ukv:AgeGroup ;
+	skos:notation "63"^^xsd:string ;
+	ukv:youngestAge "63"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "63"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 63 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 63"^^xsd:string ;
+	.
+
+ukx:age-64
+	a ukv:AgeGroup ;
+	skos:notation "64"^^xsd:string ;
+	ukv:youngestAge "64"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "64"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 64 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 64"^^xsd:string ;
+	.
+
+ukx:age-65
+	a ukv:AgeGroup ;
+	skos:notation "65"^^xsd:string ;
+	ukv:youngestAge "65"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "65"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 65 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 65"^^xsd:string ;
+	.
+
+ukx:age-66
+	a ukv:AgeGroup ;
+	skos:notation "66"^^xsd:string ;
+	ukv:youngestAge "66"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "66"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 66 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 66"^^xsd:string ;
+	.
+
+ukx:age-67
+	a ukv:AgeGroup ;
+	skos:notation "67"^^xsd:string ;
+	ukv:youngestAge "67"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "67"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 67 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 67"^^xsd:string ;
+	.
+
+ukx:age-68
+	a ukv:AgeGroup ;
+	skos:notation "68"^^xsd:string ;
+	ukv:youngestAge "68"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "68"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 68 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 68"^^xsd:string ;
+	.
+
+ukx:age-69
+	a ukv:AgeGroup ;
+	skos:notation "69"^^xsd:string ;
+	ukv:youngestAge "69"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "69"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 69 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 69"^^xsd:string ;
+	.
+
+ukx:age-70
+	a ukv:AgeGroup ;
+	skos:notation "70"^^xsd:string ;
+	ukv:youngestAge "70"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "70"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 70 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 70"^^xsd:string ;
+	.
+
+ukx:age-71
+	a ukv:AgeGroup ;
+	skos:notation "71"^^xsd:string ;
+	ukv:youngestAge "71"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "71"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 71 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 71"^^xsd:string ;
+	.
+
+ukx:age-72
+	a ukv:AgeGroup ;
+	skos:notation "72"^^xsd:string ;
+	ukv:youngestAge "72"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "72"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 72 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 72"^^xsd:string ;
+	.
+
+ukx:age-73
+	a ukv:AgeGroup ;
+	skos:notation "73"^^xsd:string ;
+	ukv:youngestAge "73"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "73"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 73 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 73"^^xsd:string ;
+	.
+
+ukx:age-74
+	a ukv:AgeGroup ;
+	skos:notation "74"^^xsd:string ;
+	ukv:youngestAge "74"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "74"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 74 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 74"^^xsd:string ;
+	.
+
+ukx:age-75
+	a ukv:AgeGroup ;
+	skos:notation "75"^^xsd:string ;
+	ukv:youngestAge "75"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "75"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 75 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 75"^^xsd:string ;
+	.
+
+ukx:age-76
+	a ukv:AgeGroup ;
+	skos:notation "76"^^xsd:string ;
+	ukv:youngestAge "76"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "76"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 76 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 76"^^xsd:string ;
+	.
+
+ukx:age-77
+	a ukv:AgeGroup ;
+	skos:notation "77"^^xsd:string ;
+	ukv:youngestAge "77"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "77"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 77 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 77"^^xsd:string ;
+	.
+
+ukx:age-78
+	a ukv:AgeGroup ;
+	skos:notation "78"^^xsd:string ;
+	ukv:youngestAge "78"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "78"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 78 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 78"^^xsd:string ;
+	.
+
+ukx:age-79
+	a ukv:AgeGroup ;
+	skos:notation "79"^^xsd:string ;
+	ukv:youngestAge "79"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "79"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 79 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 79"^^xsd:string ;
+	.
+
+ukx:age-80
+	a ukv:AgeGroup ;
+	skos:notation "80"^^xsd:string ;
+	ukv:youngestAge "80"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "80"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 80 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 80"^^xsd:string ;
+	.
+
+ukx:age-81
+	a ukv:AgeGroup ;
+	skos:notation "81"^^xsd:string ;
+	ukv:youngestAge "81"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "81"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 81 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 81"^^xsd:string ;
+	.
+
+ukx:age-82
+	a ukv:AgeGroup ;
+	skos:notation "82"^^xsd:string ;
+	ukv:youngestAge "82"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "82"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 82 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 82"^^xsd:string ;
+	.
+
+ukx:age-83
+	a ukv:AgeGroup ;
+	skos:notation "83"^^xsd:string ;
+	ukv:youngestAge "83"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "83"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 83 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 83"^^xsd:string ;
+	.
+
+ukx:age-84
+	a ukv:AgeGroup ;
+	skos:notation "84"^^xsd:string ;
+	ukv:youngestAge "84"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "84"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 84 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 84"^^xsd:string ;
+	.
+
+ukx:age-85
+	a ukv:AgeGroup ;
+	skos:notation "85"^^xsd:string ;
+	ukv:youngestAge "85"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "85"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 85 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 85"^^xsd:string ;
+	.
+
+ukx:age-86
+	a ukv:AgeGroup ;
+	skos:notation "86"^^xsd:string ;
+	ukv:youngestAge "86"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "86"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 86 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 86"^^xsd:string ;
+	.
+
+ukx:age-87
+	a ukv:AgeGroup ;
+	skos:notation "87"^^xsd:string ;
+	ukv:youngestAge "87"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "87"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 87 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 87"^^xsd:string ;
+	.
+
+ukx:age-88
+	a ukv:AgeGroup ;
+	skos:notation "88"^^xsd:string ;
+	ukv:youngestAge "88"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "88"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 88 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 88"^^xsd:string ;
+	.
+
+ukx:age-89
+	a ukv:AgeGroup ;
+	skos:notation "89"^^xsd:string ;
+	ukv:youngestAge "89"^^xsd:nonNegativeInteger ;
+	ukv:oldestAge "89"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 89 in completed years."^^xsd:string ;
+	skos:prefLabel "Aged 89"^^xsd:string ;
+	.
+
+ukx:age-90-and-over
+	a ukv:AgeGroup ;
+	skos:notation "90 and over"^^xsd:string ;
+	ukv:youngestAge "90"^^xsd:nonNegativeInteger ;
+	skos:definition "Aged 90 or over."^^xsd:string ;
+	skos:prefLabel "Aged 90 and over"^^xsd:string ;
 	.

@@ -7,7 +7,9 @@ the SPARQL file in tests/queries that asks it, and how to read the expected answ
 longer match the vendored data.
 
 Specs marked `pending` have no oracle in the site's data: their expected answers come from a publisher's
-file, and are extracted when that source is pinned in the phase named.
+file, and are extracted when that source is pinned in the phase named. Once a source is pinned, a spec can
+read its file (`_publisher_file`), with the site's xlsx reader but none of the graph's mapping code; those
+fixtures then need `ukciv-kg fetch` before `oracle --check`.
 
 A spec's `source` names a file in vendor/ukciv/web/data unless it says otherwise.
 """
@@ -19,7 +21,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-from . import config
+from decimal import Decimal
+
+from . import config, fetch, site
 
 SITE_DATA = config.VENDOR_DIR / "ukciv" / "web" / "data"
 OUT_DIR = config.FIXTURES_DIR / "site"
@@ -56,6 +60,61 @@ class Spec:
     tolerance: float = 0                        # absolute; the site rounds some figures
     note: str = ""
     pending: str = ""                           # why there is no oracle yet, and when there will be
+
+
+def _publisher_file(series: str, key: str) -> Path:
+    path = fetch.raw_path(series, key)
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is needed for the oracle: run `ukciv-kg fetch {series}`")
+    return path
+
+
+def _itl_rows(release: str, sheet: str) -> list[dict]:
+    path = _publisher_file("ons_gdp", f"{release}/v1/regional_gdp_itl_{release}.xlsx")
+    return list(site.xlsx_records(path, "ITL code", sheet))
+
+
+def _region_gdp_per_head_series() -> dict:
+    """Table 7 of the latest ITL workbook: GDP per head, pounds, for each ITL1 region and year."""
+    return {r["ITL code"]: {y: int(r[y]) for y in r if y.isdigit()}
+            for r in _itl_rows("1998to2024", "Table 7") if r.get("ITL") == "ITL1"}
+
+
+def _gdp_revisions() -> dict:
+    """Table 5 of the two ITL workbooks: every GDP figure (£ million) for the UK, Extra-Regio and the ITL1
+    regions that differs between them, as the revision in whole pounds, keyed by GSS code (TLZ for
+    Extra-Regio)."""
+    gss_of_itl = {itl: gss for gss, itl in site.module("sources.ons_boundaries").GSS_ITL1.items()}
+    def table(release):
+        out = {}
+        for r in _itl_rows(release, "Table 5"):
+            code = {"UK": "K02000001", "TLZ": "TLZ"}.get(r.get("ITL code")) or (
+                gss_of_itl.get(r.get("ITL code")) if r.get("ITL") == "ITL1" else None)
+            if code:
+                out[code] = {y: Decimal(r[y]) for y in r if y.isdigit()}
+        return out
+    earlier, later = table("1998to2023"), table("1998to2024")
+    out: dict = {}
+    for code, years in earlier.items():
+        for y, old in years.items():
+            change = (later[code][y] - old) * 1_000_000
+            if change:
+                out.setdefault(code, {})[y] = int(change)
+    return out
+
+
+MYE_FILE = ("ons_mye", "mid-2025/v1/mye25tablesuk.xlsx")
+
+
+def median_ages(oldest_column: str = "90 and over") -> dict:
+    """Median age by district from the ONS's MYE2 (persons), by the site's median_age(), reading the oldest
+    age group from `oldest_column`. The workbook's header is "90 and over"; the site's code reads "90+",
+    which isn't there, so the site's figures leave out everyone aged 90 and over."""
+    mye = site.module("sources.ons_mye")
+    districts = set(_by_district("median_age"))
+    ages = [str(a) for a in range(mye.OLDEST)] + [oldest_column]
+    return {r["Code"]: mye.median_age([float(r.get(a) or 0) for a in ages])
+            for r in site.xlsx_records(_publisher_file(*MYE_FILE), "Code", "MYE2 - Persons") if r.get("Code") in districts}
 
 
 def _uk_gdp() -> int:
@@ -107,9 +166,10 @@ SPECS: list[Spec] = [
     Spec("economy_withheld_gdp_districts", "Districts whose GDP by industry the ONS withholds", 1,
          "withheld_gdp_districts.rq", "DATA_CONTRACTS.md UK build; codes from counties.json",
          lambda: sorted(d["geoid"] for d in _districts() if d["name"] in WITHHELD_GDP_DISTRICTS), keys=("code",)),
-    Spec("economy_region_gdp_per_head_series", "GDP per head by region, 1998 to 2024, from the latest release",
-         1, "region_gdp_per_head_series.rq", "ONS regional GDP workbook and mid-year estimates",
-         pending="The site keeps 2024 only. Extract from the ONS workbook when ons_gdp is pinned (Phase 1)."),
+    Spec("economy_region_gdp_per_head_series", "GDP per head by ITL1 region, 1998 to 2024, from the latest release",
+         1, "region_gdp_per_head_series.rq", "ONS regional GDP, ITL workbook 1998to2024, Table 7",
+         _region_gdp_per_head_series, keys=("code", "year"),
+         note="The ONS's own figures, in pounds. The site keeps 2024 only."),
 
     # --- People --------------------------------------------------------------------------------------
     Spec("people_district_population_mid_2025", "Population by district, mid-2025", 1, "district_population.rq",
@@ -117,9 +177,11 @@ SPECS: list[Spec] = [
     Spec("people_district_growth_2021_2025", "Population change by district, mid-2021 to mid-2025, as a ratio", 2,
          "district_growth.rq", "counties.json growth", lambda: _by_district("growth"), keys=("code",),
          tolerance=0.00005),
-    Spec("people_district_median_age_mid_2025", "Median age by district, mid-2025", 2, "district_median_age.rq",
-         "counties.json median_age", lambda: _by_district("median_age"), keys=("code",), tolerance=0.05,
-         note="Derived from single-year-of-age estimates."),
+    Spec("people_district_median_age_mid_2025", "Median age by district, mid-2025, by the site's method on every age",
+         2, "district_median_age.rq", "ONS MYE2 (persons), with the site's median_age()", median_ages, keys=("code",),
+         note="The site's own figures (counties.json median_age) leave out everyone aged 90 and over, because its "
+              "code reads the oldest column as '90+' and the workbook calls it '90 and over'. They are 0.1 to 0.8 "
+              "years lower; tests/test_oracle.py checks that, and docs/outreach/site-author.md reports it."),
 
     # --- Prosperity and housing ----------------------------------------------------------------------
     Spec("housing_district_pay_2026", "Median gross annual full-time pay by district of residence, ASHE 2026 provisional",
@@ -194,9 +256,11 @@ SPECS: list[Spec] = [
     Spec("provenance_lens_caveats", "The caveat the site shows for each lens, attached to its measure", 2,
          "lens_caveats.rq", "lenses.json notes", lambda: {l["id"]: l["note"] for l in _load("lenses.json")["lenses"]},
          keys=("lens",)),
-    Spec("provenance_changes_between_releases", "Figures that changed between two releases of a series", 1,
-         "changes_between_releases.rq", "two ASHE releases",
-         pending="Needs two releases of one series in the graph; ASHE 2025 and 2026 are planned for Phase 1."),
+    Spec("provenance_changes_between_releases", "GDP figures for the UK, Extra-Regio and the ITL1 regions that the "
+         "1998 to 2024 release revised from the 1998 to 2023 release, in whole pounds", 1,
+         "changes_between_releases.rq", "ONS regional GDP, ITL workbooks 1998to2023 and 1998to2024, Table 5",
+         _gdp_revisions, keys=("code", "year"),
+         note="ASHE releases add a year each rather than revise, so the restating GDP series shows revisions."),
 ]
 
 

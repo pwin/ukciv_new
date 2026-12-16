@@ -7,7 +7,9 @@ Named graphs (graph IRI = version IRI for every version, revised_proposal.md sec
 * one graph per version, reference and statistical
 * `ukg:catalogue`: DCAT and PROV
 * `ukg:manifests`: the consolidation manifests in `manifests/`
-* `ukg:latest`: the current reference layer, the latest observations and the taxonomy.
+* `ukg:latest`: the current reference layer, the latest observations and the taxonomy
+* `ukg:derived`: figures derived from the latest ones by the site's methods, with their provenance
+  (`derive.py`).
 
 A consolidation is not copied into a graph of its own: its imports are version IRIs, which are graph IRIs, so
 `query_consolidation` passes them to HOLOS as the query's default graph.
@@ -24,7 +26,7 @@ from pathlib import Path
 
 import semops_system as so
 
-from . import catalogue, config, latest, rdf, releases, sources, validate
+from . import catalogue, config, derive, latest, rdf, releases, sources, validate
 from .graph import prefix_block
 
 ONTOLOGY_DIR = config.ROOT / "ontology"
@@ -136,6 +138,13 @@ def build(store_dir: Path = config.STORE_DIR) -> dict:
         _log(f"  latest graph: " + ", ".join(f"{k.rsplit('/', 1)[-1]} {n:,}" for k, n in counts.items())
              + f" ({time.perf_counter() - t0:.1f}s)")
 
+        t0 = time.perf_counter()
+        derived_nt, derived_notes, derived_counts = derive.derive(store, build_iri)
+        notes += derived_notes
+        store.load_text(derived_nt, format="ntriples", graph=derive.DERIVED_GRAPH)
+        _log(f"  derived: " + ", ".join(f"{k} {n:,}" for k, n in derived_counts.items())
+             + f" ({time.perf_counter() - t0:.1f}s)")
+
         total = len(store)
     finally:
         store.close()
@@ -144,7 +153,7 @@ def build(store_dir: Path = config.STORE_DIR) -> dict:
     new_dir.replace(store_dir)
     for line in notes:
         _log(f"  {line}")
-    return {"quads": total, "graphs": len(graphs) + 5, "notes": notes}
+    return {"quads": total, "graphs": len(graphs) + 6, "notes": notes}
 
 
 def consolidations(store) -> dict[str, list[str]]:

@@ -1,8 +1,9 @@
 # Map items with metered grid (BM) units, and how many units each
 SELECT ?item (COUNT(DISTINCT ?unit) AS ?value)
-FROM ukg:latest
 WHERE {
-  ?f gist:isIdentifiedBy [ a ukv:SiteItemId ; gist:uniqueText ?item ] ;
-     ukv:meteredBy ?unit .
+  GRAPH ukg:latest {
+    ?f gist:isIdentifiedBy ?id ; ukv:meteredBy ?unit .
+    ?id a ukv:SiteItemId ; gist:uniqueText ?item .
+  }
 }
 GROUP BY ?item

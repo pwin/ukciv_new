@@ -1,0 +1,10 @@
+# GDP per head by ITL1 region, 1998 to 2024, from the latest release: the ONS's own figures (Table 7)
+SELECT ?code ?year ?value
+WHERE {
+  GRAPH ukg:latest {
+    ?r a ukv:Itl1Region ; gist:isIdentifiedBy ?id .
+    ?id a ukv:ItlCode ; gist:uniqueText ?code .
+    ?obs ukv:area ?r ; ukv:gdpPerHead ?value ; ukv:period ?p .
+  }
+  BIND (STRAFTER(STR(?p), STR(year:)) AS ?year)
+}

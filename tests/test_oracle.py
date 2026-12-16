@@ -49,3 +49,18 @@ def test_missing_figures_stay_missing():
     northern_ireland = {code: v for code, v in pay.items() if code.startswith("N09")}
     assert northern_ireland and all(v is None for v in northern_ireland.values())
     assert 0 not in pay.values()
+
+
+def test_site_median_ages_leave_out_the_over_90s():
+    """The site's published median ages are exactly the median without residents aged 90 and over (its code
+    reads a '90+' column that the ONS workbook calls '90 and over'). If the site fixes this, this test fails
+    and the median-age fixture can go back to the site's own figures."""
+    import pytest
+    try:
+        without = oracle.median_ages(oldest_column="90+")
+    except FileNotFoundError as e:
+        pytest.skip(str(e))
+    site_values = oracle._by_district("median_age")
+    assert without == site_values
+    full = oracle.median_ages()
+    assert all(full[c] > without[c] for c in without)

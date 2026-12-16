@@ -1,9 +1,9 @@
 # Travel to work areas with 100,000 people or more, mid-2025 (derived populations)
 SELECT (COUNT(DISTINCT ?t) AS ?value)
-FROM ukg:latest
 WHERE {
-  ?t a ukv:TravelToWorkArea .
-  ?obs a cube:Observation ; ukv:area ?t ; ukv:period instant:2025-06-30T00:00:00 ; ukv:population ?p .
-  FILTER NOT EXISTS { ?obs ukv:age [] }
-  FILTER (?p >= 100000)
+  GRAPH ukg:derived {
+    ?obs ukv:period instant:2025-06-30T00:00:00 ; ukv:area ?t ; ukv:population ?p .
+    FILTER (?p >= 100000)
+  }
+  GRAPH ukg:latest { ?t a ukv:TravelToWorkArea }
 }
