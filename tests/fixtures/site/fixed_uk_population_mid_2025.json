@@ -1,0 +1,10 @@
+{
+ "expected": 69483939,
+ "keys": [],
+ "note": "",
+ "phase": 1,
+ "query": "uk_population.rq",
+ "question": "UK population, mid-2025",
+ "source": "nation.json nation.population",
+ "tolerance": 0
+}

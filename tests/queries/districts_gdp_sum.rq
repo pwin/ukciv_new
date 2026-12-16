@@ -1,0 +1,8 @@
+# Sum of the districts' GDP 2024
+SELECT (SUM(?gdp) AS ?value)
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict .
+  ?obs a cube:Observation ; ukv:area ?d ; ukv:period year:2024 ; ukv:gdp ?gdp .
+  FILTER NOT EXISTS { ?obs ukv:industry [] }
+}

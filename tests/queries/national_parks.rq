@@ -1,0 +1,7 @@
+# National parks by area, km²
+SELECT ?code ?value
+FROM ukg:latest
+WHERE {
+  ?p a ukv:NationalPark ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?p ; ukv:areaKm2 ?value .
+}

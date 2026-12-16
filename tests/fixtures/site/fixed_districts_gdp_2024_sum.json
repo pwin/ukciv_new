@@ -1,0 +1,10 @@
+{
+ "expected": 2858866000000,
+ "keys": [],
+ "note": "Exact, since the graph holds the same ONS figures. It is £1m less than the regions' sum: the ONS rounds each district to £1m, so the invariant 'districts sum to their region' needs a tolerance of £0.5m per district.",
+ "phase": 1,
+ "query": "districts_gdp_sum.rq",
+ "question": "Sum of the 361 districts' GDP 2024",
+ "source": "counties.json gdp, summed",
+ "tolerance": 0
+}

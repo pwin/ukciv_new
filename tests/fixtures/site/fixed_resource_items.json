@@ -1,0 +1,58 @@
+{
+ "expected": {
+  "battery": {
+   "count": 15,
+   "value": 2702
+  },
+  "biomass": {
+   "count": 16,
+   "value": 3598
+  },
+  "fishing_port": {
+   "count": 21,
+   "value": 773270515
+  },
+  "gas_plant": {
+   "count": 28,
+   "value": 29704
+  },
+  "hydro": {
+   "count": 21,
+   "value": 994
+  },
+  "nuclear": {
+   "count": 5,
+   "value": 5883
+  },
+  "offshore_wind": {
+   "count": 29,
+   "value": 14741
+  },
+  "oil_gas_field": {
+   "count": 43,
+   "value": 38602397
+  },
+  "pumped_storage": {
+   "count": 4,
+   "value": 2828
+  },
+  "solar": {
+   "count": 52,
+   "value": 4419
+  },
+  "wind": {
+   "count": 36,
+   "value": 7438
+  }
+ },
+ "keys": [
+  "type",
+  "stat"
+ ],
+ "note": "",
+ "phase": 2,
+ "query": "mapped_resources.rq",
+ "question": "Mapped resource items, by type (the site's selection rules)",
+ "source": "resources.json summary.national",
+ "tolerance": 0
+}

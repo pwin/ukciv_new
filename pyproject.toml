@@ -1,0 +1,31 @@
+[project]
+name = "ukciv-kg"
+version = "0.1.0"
+description = "The data behind the ukciv map as a versioned knowledge graph (gist, Cube Schema, DCAT 3, PROV-O) on SemOps System"
+readme = "README.md"
+authors = [
+    { name = "pwin", email = "1072204+pwin@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "semops-system>=0.35.0",
+]
+
+[project.scripts]
+ukciv-kg = "ukciv_kg.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "phase(n): needs the graph as built by phase n (revised_proposal.md, section 12); expected to fail until config.COMPLETED_PHASE >= n",
+]
+xfail_strict = true

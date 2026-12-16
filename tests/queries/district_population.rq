@@ -1,0 +1,9 @@
+# Population by district, mid-2025
+SELECT ?code ?value
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?d ; ukv:period instant:2025-06-30T00:00:00 ; ukv:population ?value .
+  FILTER NOT EXISTS { ?obs ukv:age [] }
+  FILTER NOT EXISTS { ?obs ukv:sex [] }
+}

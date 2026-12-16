@@ -1,0 +1,13 @@
+# The file behind the current ASHE release: URL, size and sha256
+SELECT ?attribute ?value
+FROM ukg:catalogue
+WHERE {
+  ukd:ashe dcat:last/dcat:hasCurrentVersion/dcat:distribution ?dist .
+  {
+    ?dist dcat:downloadURL ?url . BIND ("url" AS ?attribute) BIND (STR(?url) AS ?value)
+  } UNION {
+    ?dist dcat:byteSize ?bytes . BIND ("bytes" AS ?attribute) BIND (xsd:integer(?bytes) AS ?value)
+  } UNION {
+    ?dist spdx:checksum/spdx:checksumValue ?sha . BIND ("sha256" AS ?attribute) BIND (STR(?sha) AS ?value)
+  }
+}

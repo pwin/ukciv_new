@@ -1,0 +1,10 @@
+{
+ "expected": 12,
+ "keys": [],
+ "note": "",
+ "phase": 1,
+ "query": "count_regions.rq",
+ "question": "Number of ITL1 regions and nations",
+ "source": "states.json",
+ "tolerance": 0
+}

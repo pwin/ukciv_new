@@ -1,0 +1,10 @@
+{
+ "expected": 361,
+ "keys": [],
+ "note": "",
+ "phase": 1,
+ "query": "count_districts.rq",
+ "question": "Number of local authority districts (December 2024)",
+ "source": "counties.json rows",
+ "tolerance": 0
+}

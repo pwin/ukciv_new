@@ -1,0 +1,9 @@
+# Population change by district, mid-2021 to mid-2025, as a ratio (derived)
+SELECT ?code ?value
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?d ;
+       ukv:period <http://reference.data.gov.uk/id/gregorian-interval/2021-06-30T00:00:00/P4Y> ;
+       ukv:populationGrowth ?value .
+}

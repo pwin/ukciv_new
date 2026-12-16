@@ -1,0 +1,15 @@
+# World Heritage Sites: the nation each lies in (its UK part) and the year of inscription
+SELECT ?whs ?attribute ?value
+FROM ukg:latest
+WHERE {
+  ?s gist:isIdentifiedBy [ a ukv:WhsId ; gist:uniqueText ?whs ] .
+  {
+    ?s ukv:inscribedIn ?y .
+    BIND ("inscribed" AS ?attribute)
+    BIND (xsd:integer(STRAFTER(STR(?y), STR(year:))) AS ?value)
+  } UNION {
+    ?s gist:hasPhysicalLocation/gist:isGeoContainedIn+ ?n .
+    ?n a ukv:Nation ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?value ] .
+    BIND ("nation" AS ?attribute)
+  }
+}

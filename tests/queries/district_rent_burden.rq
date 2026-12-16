@@ -1,0 +1,7 @@
+# A year's average rent as a share of median full-time pay, by district (derived)
+SELECT ?code ?value
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?d ; ukv:rentToPayRatio ?value .
+}

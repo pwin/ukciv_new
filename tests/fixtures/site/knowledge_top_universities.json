@@ -1,0 +1,54 @@
+{
+ "expected": {
+  "10003270": {
+   "research_councils": 158992000.0,
+   "total": 447418000.0
+  },
+  "10003645": {
+   "research_councils": 78233000.0,
+   "total": 260466000.0
+  },
+  "10006840": {
+   "research_councils": 82730000.0,
+   "total": 228461000.0
+  },
+  "10007774": {
+   "research_councils": 199276000.0,
+   "total": 801313000.0
+  },
+  "10007784": {
+   "research_councils": 175288000.0,
+   "total": 556584000.0
+  },
+  "10007786": {
+   "research_councils": 210044000.0,
+   "total": 352992000.0
+  },
+  "10007788": {
+   "research_councils": 215538000.0,
+   "total": 605049000.0
+  },
+  "10007790": {
+   "research_councils": 179847000.0,
+   "total": 375372000.0
+  },
+  "10007794": {
+   "research_councils": 114246000.0,
+   "total": 241106000.0
+  },
+  "10007798": {
+   "research_councils": 133449000.0,
+   "total": 304515000.0
+  }
+ },
+ "keys": [
+  "ukprn",
+  "source"
+ ],
+ "note": "",
+ "phase": 2,
+ "query": "top_universities.rq",
+ "question": "The ten universities with most research income 2024/25: total and from UK research councils",
+ "source": "wonders.json research_university metrics",
+ "tolerance": 0
+}

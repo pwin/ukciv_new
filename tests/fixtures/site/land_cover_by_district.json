@@ -1,0 +1,1819 @@
+{
+ "expected": {
+  "E06000001": {
+   "developed": 0.34,
+   "farmland": 0.61,
+   "forest": 0.0
+  },
+  "E06000002": {
+   "developed": 0.333,
+   "farmland": 0.54,
+   "forest": 0.027
+  },
+  "E06000003": {
+   "developed": 0.26,
+   "farmland": 0.563,
+   "forest": 0.04
+  },
+  "E06000004": {
+   "developed": 0.31,
+   "farmland": 0.65,
+   "forest": 0.0
+  },
+  "E06000005": {
+   "developed": 0.102,
+   "farmland": 0.825,
+   "forest": 0.0
+  },
+  "E06000006": {
+   "developed": 0.26,
+   "farmland": 0.62,
+   "forest": 0.01
+  },
+  "E06000007": {
+   "developed": 0.45,
+   "farmland": 0.413,
+   "forest": 0.009
+  },
+  "E06000008": {
+   "developed": 0.17,
+   "farmland": 0.72,
+   "forest": 0.005
+  },
+  "E06000009": {
+   "developed": 0.44,
+   "farmland": 0.43,
+   "forest": 0.0
+  },
+  "E06000010": {
+   "developed": 0.49,
+   "farmland": 0.4,
+   "forest": 0.0
+  },
+  "E06000011": {
+   "developed": 0.033,
+   "farmland": 0.947,
+   "forest": 0.0
+  },
+  "E06000012": {
+   "developed": 0.065,
+   "farmland": 0.912,
+   "forest": 0.007
+  },
+  "E06000013": {
+   "developed": 0.094,
+   "farmland": 0.872,
+   "forest": 0.016
+  },
+  "E06000014": {
+   "developed": 0.119,
+   "farmland": 0.821,
+   "forest": 0.007
+  },
+  "E06000015": {
+   "developed": 0.38,
+   "farmland": 0.6,
+   "forest": 0.0
+  },
+  "E06000016": {
+   "developed": 0.275,
+   "farmland": 0.655,
+   "forest": 0.0
+  },
+  "E06000017": {
+   "developed": 0.011,
+   "farmland": 0.915,
+   "forest": 0.007
+  },
+  "E06000018": {
+   "developed": 0.516,
+   "farmland": 0.452,
+   "forest": 0.0
+  },
+  "E06000019": {
+   "developed": 0.008,
+   "farmland": 0.749,
+   "forest": 0.035
+  },
+  "E06000020": {
+   "developed": 0.107,
+   "farmland": 0.813,
+   "forest": 0.023
+  },
+  "E06000021": {
+   "developed": 0.372,
+   "farmland": 0.554,
+   "forest": 0.008
+  },
+  "E06000022": {
+   "developed": 0.049,
+   "farmland": 0.68,
+   "forest": 0.011
+  },
+  "E06000023": {
+   "developed": 0.68,
+   "farmland": 0.31,
+   "forest": 0.01
+  },
+  "E06000024": {
+   "developed": 0.14,
+   "farmland": 0.522,
+   "forest": 0.032
+  },
+  "E06000025": {
+   "developed": 0.128,
+   "farmland": 0.651,
+   "forest": 0.003
+  },
+  "E06000026": {
+   "developed": 0.42,
+   "farmland": 0.43,
+   "forest": 0.06
+  },
+  "E06000027": {
+   "developed": 0.113,
+   "farmland": 0.56,
+   "forest": 0.01
+  },
+  "E06000030": {
+   "developed": 0.077,
+   "farmland": 0.666,
+   "forest": 0.003
+  },
+  "E06000031": {
+   "developed": 0.1,
+   "farmland": 0.896,
+   "forest": 0.0
+  },
+  "E06000032": {
+   "developed": 0.21,
+   "farmland": 0.79,
+   "forest": 0.0
+  },
+  "E06000033": {
+   "developed": 0.36,
+   "farmland": 0.56,
+   "forest": 0.0
+  },
+  "E06000034": {
+   "developed": 0.403,
+   "farmland": 0.494,
+   "forest": 0.009
+  },
+  "E06000035": {
+   "developed": 0.308,
+   "farmland": 0.434,
+   "forest": 0.01
+  },
+  "E06000036": {
+   "developed": 0.13,
+   "farmland": 0.737,
+   "forest": 0.14
+  },
+  "E06000037": {
+   "developed": 0.019,
+   "farmland": 0.932,
+   "forest": 0.033
+  },
+  "E06000038": {
+   "developed": 0.27,
+   "farmland": 0.67,
+   "forest": 0.03
+  },
+  "E06000039": {
+   "developed": 0.39,
+   "farmland": 0.49,
+   "forest": 0.07
+  },
+  "E06000040": {
+   "developed": 0.221,
+   "farmland": 0.674,
+   "forest": 0.087
+  },
+  "E06000041": {
+   "developed": 0.122,
+   "farmland": 0.777,
+   "forest": 0.071
+  },
+  "E06000042": {
+   "developed": 0.128,
+   "farmland": 0.771,
+   "forest": 0.015
+  },
+  "E06000043": {
+   "developed": 0.12,
+   "farmland": 0.68,
+   "forest": 0.0
+  },
+  "E06000044": {
+   "developed": 0.37,
+   "farmland": 0.4,
+   "forest": 0.03
+  },
+  "E06000045": {
+   "developed": 0.245,
+   "farmland": 0.65,
+   "forest": 0.045
+  },
+  "E06000046": {
+   "developed": 0.044,
+   "farmland": 0.648,
+   "forest": 0.014
+  },
+  "E06000047": {
+   "developed": 0.04,
+   "farmland": 0.828,
+   "forest": 0.021
+  },
+  "E06000049": {
+   "developed": 0.062,
+   "farmland": 0.7,
+   "forest": 0.007
+  },
+  "E06000050": {
+   "developed": 0.116,
+   "farmland": 0.634,
+   "forest": 0.011
+  },
+  "E06000051": {
+   "developed": 0.012,
+   "farmland": 0.689,
+   "forest": 0.02
+  },
+  "E06000052": {
+   "developed": 0.01,
+   "farmland": 0.685,
+   "forest": 0.018
+  },
+  "E06000053": {
+   "developed": 0.0,
+   "farmland": 0.19,
+   "forest": 0.19
+  },
+  "E06000054": {
+   "developed": 0.017,
+   "farmland": 0.739,
+   "forest": 0.023
+  },
+  "E06000055": {
+   "developed": 0.058,
+   "farmland": 0.925,
+   "forest": 0.0
+  },
+  "E06000056": {
+   "developed": 0.116,
+   "farmland": 0.856,
+   "forest": 0.003
+  },
+  "E06000057": {
+   "developed": 0.01,
+   "farmland": 0.693,
+   "forest": 0.116
+  },
+  "E06000058": {
+   "developed": 0.462,
+   "farmland": 0.405,
+   "forest": 0.072
+  },
+  "E06000059": {
+   "developed": 0.019,
+   "farmland": 0.66,
+   "forest": 0.029
+  },
+  "E06000060": {
+   "developed": 0.063,
+   "farmland": 0.776,
+   "forest": 0.015
+  },
+  "E06000061": {
+   "developed": 0.066,
+   "farmland": 0.902,
+   "forest": 0.012
+  },
+  "E06000062": {
+   "developed": 0.058,
+   "farmland": 0.865,
+   "forest": 0.001
+  },
+  "E06000063": {
+   "developed": 0.004,
+   "farmland": 0.513,
+   "forest": 0.072
+  },
+  "E06000064": {
+   "developed": 0.003,
+   "farmland": 0.636,
+   "forest": 0.04
+  },
+  "E06000065": {
+   "developed": 0.013,
+   "farmland": 0.812,
+   "forest": 0.048
+  },
+  "E06000066": {
+   "developed": 0.014,
+   "farmland": 0.595,
+   "forest": 0.033
+  },
+  "E07000008": {
+   "developed": 0.2,
+   "farmland": 0.8,
+   "forest": 0.0
+  },
+  "E07000009": {
+   "developed": 0.015,
+   "farmland": 0.911,
+   "forest": 0.002
+  },
+  "E07000010": {
+   "developed": 0.036,
+   "farmland": 0.959,
+   "forest": 0.0
+  },
+  "E07000011": {
+   "developed": 0.036,
+   "farmland": 0.958,
+   "forest": 0.002
+  },
+  "E07000012": {
+   "developed": 0.029,
+   "farmland": 0.969,
+   "forest": 0.0
+  },
+  "E07000032": {
+   "developed": 0.092,
+   "farmland": 0.702,
+   "forest": 0.012
+  },
+  "E07000033": {
+   "developed": 0.204,
+   "farmland": 0.738,
+   "forest": 0.0
+  },
+  "E07000034": {
+   "developed": 0.3,
+   "farmland": 0.61,
+   "forest": 0.005
+  },
+  "E07000035": {
+   "developed": 0.008,
+   "farmland": 0.607,
+   "forest": 0.019
+  },
+  "E07000036": {
+   "developed": 0.22,
+   "farmland": 0.727,
+   "forest": 0.0
+  },
+  "E07000037": {
+   "developed": 0.018,
+   "farmland": 0.791,
+   "forest": 0.075
+  },
+  "E07000038": {
+   "developed": 0.163,
+   "farmland": 0.75,
+   "forest": 0.02
+  },
+  "E07000039": {
+   "developed": 0.207,
+   "farmland": 0.676,
+   "forest": 0.0
+  },
+  "E07000040": {
+   "developed": 0.028,
+   "farmland": 0.652,
+   "forest": 0.019
+  },
+  "E07000041": {
+   "developed": 0.14,
+   "farmland": 0.68,
+   "forest": 0.02
+  },
+  "E07000042": {
+   "developed": 0.005,
+   "farmland": 0.684,
+   "forest": 0.023
+  },
+  "E07000043": {
+   "developed": 0.007,
+   "farmland": 0.594,
+   "forest": 0.016
+  },
+  "E07000044": {
+   "developed": 0.046,
+   "farmland": 0.563,
+   "forest": 0.022
+  },
+  "E07000045": {
+   "developed": 0.01,
+   "farmland": 0.748,
+   "forest": 0.098
+  },
+  "E07000046": {
+   "developed": 0.002,
+   "farmland": 0.622,
+   "forest": 0.032
+  },
+  "E07000047": {
+   "developed": 0.0,
+   "farmland": 0.728,
+   "forest": 0.049
+  },
+  "E07000061": {
+   "developed": 0.1,
+   "farmland": 0.71,
+   "forest": 0.03
+  },
+  "E07000062": {
+   "developed": 0.06,
+   "farmland": 0.75,
+   "forest": 0.1
+  },
+  "E07000063": {
+   "developed": 0.071,
+   "farmland": 0.764,
+   "forest": 0.005
+  },
+  "E07000064": {
+   "developed": 0.019,
+   "farmland": 0.817,
+   "forest": 0.058
+  },
+  "E07000065": {
+   "developed": 0.022,
+   "farmland": 0.826,
+   "forest": 0.068
+  },
+  "E07000066": {
+   "developed": 0.322,
+   "farmland": 0.582,
+   "forest": 0.004
+  },
+  "E07000067": {
+   "developed": 0.028,
+   "farmland": 0.968,
+   "forest": 0.001
+  },
+  "E07000068": {
+   "developed": 0.09,
+   "farmland": 0.866,
+   "forest": 0.004
+  },
+  "E07000069": {
+   "developed": null,
+   "farmland": null,
+   "forest": null
+  },
+  "E07000070": {
+   "developed": 0.086,
+   "farmland": 0.889,
+   "forest": 0.006
+  },
+  "E07000071": {
+   "developed": 0.117,
+   "farmland": 0.811,
+   "forest": 0.0
+  },
+  "E07000072": {
+   "developed": 0.153,
+   "farmland": 0.787,
+   "forest": 0.029
+  },
+  "E07000073": {
+   "developed": 0.15,
+   "farmland": 0.83,
+   "forest": 0.0
+  },
+  "E07000074": {
+   "developed": 0.033,
+   "farmland": 0.863,
+   "forest": 0.001
+  },
+  "E07000075": {
+   "developed": 0.306,
+   "farmland": 0.608,
+   "forest": 0.0
+  },
+  "E07000076": {
+   "developed": 0.029,
+   "farmland": 0.941,
+   "forest": 0.0
+  },
+  "E07000077": {
+   "developed": 0.039,
+   "farmland": 0.958,
+   "forest": 0.0
+  },
+  "E07000078": {
+   "developed": 0.12,
+   "farmland": 0.715,
+   "forest": 0.005
+  },
+  "E07000079": {
+   "developed": 0.006,
+   "farmland": 0.91,
+   "forest": 0.014
+  },
+  "E07000080": {
+   "developed": 0.003,
+   "farmland": 0.594,
+   "forest": 0.183
+  },
+  "E07000081": {
+   "developed": 0.13,
+   "farmland": 0.53,
+   "forest": 0.01
+  },
+  "E07000082": {
+   "developed": 0.037,
+   "farmland": 0.696,
+   "forest": 0.02
+  },
+  "E07000083": {
+   "developed": 0.081,
+   "farmland": 0.794,
+   "forest": 0.006
+  },
+  "E07000084": {
+   "developed": 0.051,
+   "farmland": 0.888,
+   "forest": 0.028
+  },
+  "E07000085": {
+   "developed": 0.011,
+   "farmland": 0.821,
+   "forest": 0.058
+  },
+  "E07000086": {
+   "developed": 0.2,
+   "farmland": 0.59,
+   "forest": 0.045
+  },
+  "E07000087": {
+   "developed": 0.5,
+   "farmland": 0.41,
+   "forest": 0.0
+  },
+  "E07000088": {
+   "developed": 0.5,
+   "farmland": 0.41,
+   "forest": 0.0
+  },
+  "E07000089": {
+   "developed": 0.102,
+   "farmland": 0.771,
+   "forest": 0.089
+  },
+  "E07000090": {
+   "developed": 0.37,
+   "farmland": 0.4,
+   "forest": 0.03
+  },
+  "E07000091": {
+   "developed": 0.061,
+   "farmland": 0.579,
+   "forest": 0.227
+  },
+  "E07000092": {
+   "developed": 0.28,
+   "farmland": 0.5,
+   "forest": 0.19
+  },
+  "E07000093": {
+   "developed": 0.064,
+   "farmland": 0.859,
+   "forest": 0.025
+  },
+  "E07000094": {
+   "developed": 0.045,
+   "farmland": 0.88,
+   "forest": 0.014
+  },
+  "E07000095": {
+   "developed": 0.223,
+   "farmland": 0.697,
+   "forest": 0.033
+  },
+  "E07000096": {
+   "developed": 0.08,
+   "farmland": 0.845,
+   "forest": 0.015
+  },
+  "E07000098": {
+   "developed": 0.274,
+   "farmland": 0.646,
+   "forest": 0.016
+  },
+  "E07000099": {
+   "developed": 0.113,
+   "farmland": 0.886,
+   "forest": 0.001
+  },
+  "E07000102": {
+   "developed": 0.237,
+   "farmland": 0.677,
+   "forest": 0.023
+  },
+  "E07000103": {
+   "developed": 0.29,
+   "farmland": 0.63,
+   "forest": 0.02
+  },
+  "E07000105": {
+   "developed": 0.039,
+   "farmland": 0.878,
+   "forest": 0.021
+  },
+  "E07000106": {
+   "developed": 0.064,
+   "farmland": 0.808,
+   "forest": 0.052
+  },
+  "E07000107": {
+   "developed": 0.562,
+   "farmland": 0.372,
+   "forest": 0.01
+  },
+  "E07000108": {
+   "developed": 0.051,
+   "farmland": 0.919,
+   "forest": 0.007
+  },
+  "E07000109": {
+   "developed": 0.257,
+   "farmland": 0.583,
+   "forest": 0.01
+  },
+  "E07000110": {
+   "developed": 0.103,
+   "farmland": 0.826,
+   "forest": 0.024
+  },
+  "E07000111": {
+   "developed": 0.086,
+   "farmland": 0.799,
+   "forest": 0.036
+  },
+  "E07000112": {
+   "developed": 0.07,
+   "farmland": 0.824,
+   "forest": 0.016
+  },
+  "E07000113": {
+   "developed": 0.055,
+   "farmland": 0.812,
+   "forest": 0.013
+  },
+  "E07000114": {
+   "developed": 0.18,
+   "farmland": 0.79,
+   "forest": 0.0
+  },
+  "E07000115": {
+   "developed": 0.11,
+   "farmland": 0.795,
+   "forest": 0.031
+  },
+  "E07000116": {
+   "developed": 0.027,
+   "farmland": 0.873,
+   "forest": 0.058
+  },
+  "E07000117": {
+   "developed": 0.102,
+   "farmland": 0.745,
+   "forest": 0.007
+  },
+  "E07000118": {
+   "developed": 0.092,
+   "farmland": 0.807,
+   "forest": 0.014
+  },
+  "E07000119": {
+   "developed": 0.109,
+   "farmland": 0.616,
+   "forest": 0.0
+  },
+  "E07000120": {
+   "developed": 0.175,
+   "farmland": 0.68,
+   "forest": 0.005
+  },
+  "E07000121": {
+   "developed": 0.039,
+   "farmland": 0.558,
+   "forest": 0.019
+  },
+  "E07000122": {
+   "developed": 0.077,
+   "farmland": 0.5,
+   "forest": 0.001
+  },
+  "E07000123": {
+   "developed": 0.172,
+   "farmland": 0.51,
+   "forest": 0.008
+  },
+  "E07000124": {
+   "developed": 0.016,
+   "farmland": 0.512,
+   "forest": 0.022
+  },
+  "E07000125": {
+   "developed": 0.162,
+   "farmland": 0.757,
+   "forest": 0.0
+  },
+  "E07000126": {
+   "developed": 0.262,
+   "farmland": 0.612,
+   "forest": 0.002
+  },
+  "E07000127": {
+   "developed": 0.175,
+   "farmland": 0.756,
+   "forest": 0.001
+  },
+  "E07000128": {
+   "developed": 0.08,
+   "farmland": 0.475,
+   "forest": 0.015
+  },
+  "E07000129": {
+   "developed": 0.182,
+   "farmland": 0.772,
+   "forest": 0.004
+  },
+  "E07000130": {
+   "developed": 0.188,
+   "farmland": 0.775,
+   "forest": 0.002
+  },
+  "E07000131": {
+   "developed": 0.064,
+   "farmland": 0.82,
+   "forest": 0.001
+  },
+  "E07000132": {
+   "developed": 0.076,
+   "farmland": 0.902,
+   "forest": 0.003
+  },
+  "E07000133": {
+   "developed": 0.014,
+   "farmland": 0.928,
+   "forest": 0.003
+  },
+  "E07000134": {
+   "developed": 0.12,
+   "farmland": 0.865,
+   "forest": 0.005
+  },
+  "E07000135": {
+   "developed": 0.25,
+   "farmland": 0.67,
+   "forest": 0.0
+  },
+  "E07000136": {
+   "developed": 0.033,
+   "farmland": 0.914,
+   "forest": 0.001
+  },
+  "E07000137": {
+   "developed": 0.015,
+   "farmland": 0.965,
+   "forest": 0.003
+  },
+  "E07000138": {
+   "developed": 0.18,
+   "farmland": 0.81,
+   "forest": 0.0
+  },
+  "E07000139": {
+   "developed": 0.028,
+   "farmland": 0.96,
+   "forest": 0.005
+  },
+  "E07000140": {
+   "developed": 0.027,
+   "farmland": 0.96,
+   "forest": 0.001
+  },
+  "E07000141": {
+   "developed": 0.019,
+   "farmland": 0.976,
+   "forest": 0.003
+  },
+  "E07000142": {
+   "developed": 0.013,
+   "farmland": 0.976,
+   "forest": 0.01
+  },
+  "E07000143": {
+   "developed": 0.005,
+   "farmland": 0.913,
+   "forest": 0.063
+  },
+  "E07000144": {
+   "developed": 0.02,
+   "farmland": 0.889,
+   "forest": 0.026
+  },
+  "E07000145": {
+   "developed": 0.088,
+   "farmland": 0.644,
+   "forest": 0.012
+  },
+  "E07000146": {
+   "developed": 0.021,
+   "farmland": 0.909,
+   "forest": 0.013
+  },
+  "E07000147": {
+   "developed": 0.006,
+   "farmland": 0.883,
+   "forest": 0.018
+  },
+  "E07000148": {
+   "developed": 0.21,
+   "farmland": 0.76,
+   "forest": 0.0
+  },
+  "E07000149": {
+   "developed": 0.04,
+   "farmland": 0.928,
+   "forest": 0.003
+  },
+  "E07000170": {
+   "developed": 0.28,
+   "farmland": 0.6,
+   "forest": 0.04
+  },
+  "E07000171": {
+   "developed": 0.051,
+   "farmland": 0.899,
+   "forest": 0.033
+  },
+  "E07000172": {
+   "developed": 0.22,
+   "farmland": 0.727,
+   "forest": 0.0
+  },
+  "E07000173": {
+   "developed": 0.4,
+   "farmland": 0.536,
+   "forest": 0.02
+  },
+  "E07000174": {
+   "developed": 0.168,
+   "farmland": 0.63,
+   "forest": 0.107
+  },
+  "E07000175": {
+   "developed": 0.037,
+   "farmland": 0.897,
+   "forest": 0.031
+  },
+  "E07000176": {
+   "developed": 0.072,
+   "farmland": 0.876,
+   "forest": 0.001
+  },
+  "E07000177": {
+   "developed": 0.032,
+   "farmland": 0.859,
+   "forest": 0.003
+  },
+  "E07000178": {
+   "developed": 0.1,
+   "farmland": 0.73,
+   "forest": 0.01
+  },
+  "E07000179": {
+   "developed": 0.064,
+   "farmland": 0.832,
+   "forest": 0.021
+  },
+  "E07000180": {
+   "developed": 0.04,
+   "farmland": 0.842,
+   "forest": 0.005
+  },
+  "E07000181": {
+   "developed": 0.01,
+   "farmland": 0.93,
+   "forest": 0.003
+  },
+  "E07000192": {
+   "developed": 0.165,
+   "farmland": 0.645,
+   "forest": 0.11
+  },
+  "E07000193": {
+   "developed": 0.026,
+   "farmland": 0.721,
+   "forest": 0.004
+  },
+  "E07000194": {
+   "developed": 0.154,
+   "farmland": 0.769,
+   "forest": 0.034
+  },
+  "E07000195": {
+   "developed": 0.09,
+   "farmland": 0.692,
+   "forest": 0.007
+  },
+  "E07000196": {
+   "developed": 0.205,
+   "farmland": 0.749,
+   "forest": 0.01
+  },
+  "E07000197": {
+   "developed": 0.064,
+   "farmland": 0.707,
+   "forest": 0.034
+  },
+  "E07000198": {
+   "developed": 0.011,
+   "farmland": 0.637,
+   "forest": 0.022
+  },
+  "E07000199": {
+   "developed": 0.13,
+   "farmland": 0.86,
+   "forest": 0.0
+  },
+  "E07000200": {
+   "developed": 0.03,
+   "farmland": 0.945,
+   "forest": 0.0
+  },
+  "E07000202": {
+   "developed": 0.15,
+   "farmland": 0.86,
+   "forest": 0.0
+  },
+  "E07000203": {
+   "developed": 0.026,
+   "farmland": 0.974,
+   "forest": 0.0
+  },
+  "E07000207": {
+   "developed": 0.474,
+   "farmland": 0.458,
+   "forest": 0.056
+  },
+  "E07000208": {
+   "developed": 0.63,
+   "farmland": 0.32,
+   "forest": 0.05
+  },
+  "E07000209": {
+   "developed": 0.162,
+   "farmland": 0.669,
+   "forest": 0.141
+  },
+  "E07000210": {
+   "developed": 0.065,
+   "farmland": 0.765,
+   "forest": 0.135
+  },
+  "E07000211": {
+   "developed": 0.1,
+   "farmland": 0.798,
+   "forest": 0.028
+  },
+  "E07000212": {
+   "developed": 0.38,
+   "farmland": 0.52,
+   "forest": 0.065
+  },
+  "E07000213": {
+   "developed": 0.38,
+   "farmland": 0.52,
+   "forest": 0.065
+  },
+  "E07000214": {
+   "developed": 0.21,
+   "farmland": 0.41,
+   "forest": 0.38
+  },
+  "E07000215": {
+   "developed": 0.132,
+   "farmland": 0.747,
+   "forest": 0.035
+  },
+  "E07000216": {
+   "developed": 0.03,
+   "farmland": 0.727,
+   "forest": 0.229
+  },
+  "E07000217": {
+   "developed": 0.307,
+   "farmland": 0.597,
+   "forest": 0.073
+  },
+  "E07000218": {
+   "developed": 0.174,
+   "farmland": 0.753,
+   "forest": 0.01
+  },
+  "E07000219": {
+   "developed": 0.24,
+   "farmland": 0.69,
+   "forest": 0.003
+  },
+  "E07000220": {
+   "developed": 0.094,
+   "farmland": 0.821,
+   "forest": 0.0
+  },
+  "E07000221": {
+   "developed": 0.021,
+   "farmland": 0.893,
+   "forest": 0.0
+  },
+  "E07000222": {
+   "developed": 0.124,
+   "farmland": 0.768,
+   "forest": 0.0
+  },
+  "E07000223": {
+   "developed": 0.37,
+   "farmland": 0.4,
+   "forest": 0.0
+  },
+  "E07000224": {
+   "developed": 0.16,
+   "farmland": 0.661,
+   "forest": 0.019
+  },
+  "E07000225": {
+   "developed": 0.027,
+   "farmland": 0.729,
+   "forest": 0.125
+  },
+  "E07000226": {
+   "developed": 0.15,
+   "farmland": 0.74,
+   "forest": 0.07
+  },
+  "E07000227": {
+   "developed": 0.022,
+   "farmland": 0.855,
+   "forest": 0.021
+  },
+  "E07000228": {
+   "developed": 0.055,
+   "farmland": 0.808,
+   "forest": 0.079
+  },
+  "E07000229": {
+   "developed": 0.37,
+   "farmland": 0.4,
+   "forest": 0.0
+  },
+  "E07000234": {
+   "developed": 0.259,
+   "farmland": 0.594,
+   "forest": 0.016
+  },
+  "E07000235": {
+   "developed": 0.03,
+   "farmland": 0.787,
+   "forest": 0.033
+  },
+  "E07000236": {
+   "developed": 0.143,
+   "farmland": 0.63,
+   "forest": 0.013
+  },
+  "E07000237": {
+   "developed": 0.09,
+   "farmland": 0.8,
+   "forest": 0.01
+  },
+  "E07000238": {
+   "developed": 0.048,
+   "farmland": 0.837,
+   "forest": 0.002
+  },
+  "E07000239": {
+   "developed": 0.048,
+   "farmland": 0.802,
+   "forest": 0.056
+  },
+  "E07000240": {
+   "developed": 0.223,
+   "farmland": 0.734,
+   "forest": 0.014
+  },
+  "E07000241": {
+   "developed": 0.242,
+   "farmland": 0.71,
+   "forest": 0.018
+  },
+  "E07000242": {
+   "developed": 0.081,
+   "farmland": 0.902,
+   "forest": 0.007
+  },
+  "E07000243": {
+   "developed": 0.13,
+   "farmland": 0.86,
+   "forest": 0.01
+  },
+  "E07000244": {
+   "developed": 0.025,
+   "farmland": 0.883,
+   "forest": 0.016
+  },
+  "E07000245": {
+   "developed": 0.018,
+   "farmland": 0.881,
+   "forest": 0.067
+  },
+  "E08000001": {
+   "developed": 0.282,
+   "farmland": 0.688,
+   "forest": 0.003
+  },
+  "E08000002": {
+   "developed": 0.585,
+   "farmland": 0.4,
+   "forest": 0.0
+  },
+  "E08000003": {
+   "developed": 0.694,
+   "farmland": 0.278,
+   "forest": 0.002
+  },
+  "E08000004": {
+   "developed": 0.392,
+   "farmland": 0.563,
+   "forest": 0.043
+  },
+  "E08000005": {
+   "developed": 0.226,
+   "farmland": 0.72,
+   "forest": 0.001
+  },
+  "E08000006": {
+   "developed": 0.58,
+   "farmland": 0.37,
+   "forest": 0.005
+  },
+  "E08000007": {
+   "developed": 0.675,
+   "farmland": 0.302,
+   "forest": 0.007
+  },
+  "E08000008": {
+   "developed": 0.47,
+   "farmland": 0.492,
+   "forest": 0.022
+  },
+  "E08000009": {
+   "developed": 0.43,
+   "farmland": 0.48,
+   "forest": 0.01
+  },
+  "E08000010": {
+   "developed": 0.439,
+   "farmland": 0.497,
+   "forest": 0.001
+  },
+  "E08000011": {
+   "developed": 0.556,
+   "farmland": 0.402,
+   "forest": 0.0
+  },
+  "E08000012": {
+   "developed": 0.722,
+   "farmland": 0.242,
+   "forest": 0.0
+  },
+  "E08000013": {
+   "developed": 0.493,
+   "farmland": 0.423,
+   "forest": 0.0
+  },
+  "E08000014": {
+   "developed": 0.414,
+   "farmland": 0.564,
+   "forest": 0.004
+  },
+  "E08000015": {
+   "developed": 0.435,
+   "farmland": 0.447,
+   "forest": 0.0
+  },
+  "E08000016": {
+   "developed": 0.178,
+   "farmland": 0.715,
+   "forest": 0.028
+  },
+  "E08000017": {
+   "developed": 0.174,
+   "farmland": 0.794,
+   "forest": 0.013
+  },
+  "E08000018": {
+   "developed": 0.375,
+   "farmland": 0.567,
+   "forest": 0.003
+  },
+  "E08000019": {
+   "developed": 0.244,
+   "farmland": 0.601,
+   "forest": 0.077
+  },
+  "E08000021": {
+   "developed": 0.4,
+   "farmland": 0.49,
+   "forest": 0.0
+  },
+  "E08000022": {
+   "developed": 0.4,
+   "farmland": 0.49,
+   "forest": 0.0
+  },
+  "E08000023": {
+   "developed": 0.7,
+   "farmland": 0.26,
+   "forest": 0.02
+  },
+  "E08000024": {
+   "developed": 0.475,
+   "farmland": 0.43,
+   "forest": 0.01
+  },
+  "E08000025": {
+   "developed": 0.747,
+   "farmland": 0.23,
+   "forest": 0.011
+  },
+  "E08000026": {
+   "developed": 0.318,
+   "farmland": 0.586,
+   "forest": 0.0
+  },
+  "E08000027": {
+   "developed": 0.57,
+   "farmland": 0.412,
+   "forest": 0.008
+  },
+  "E08000028": {
+   "developed": 0.765,
+   "farmland": 0.223,
+   "forest": 0.003
+  },
+  "E08000029": {
+   "developed": 0.258,
+   "farmland": 0.627,
+   "forest": 0.0
+  },
+  "E08000030": {
+   "developed": 0.665,
+   "farmland": 0.318,
+   "forest": 0.003
+  },
+  "E08000031": {
+   "developed": 0.45,
+   "farmland": 0.54,
+   "forest": 0.0
+  },
+  "E08000032": {
+   "developed": 0.18,
+   "farmland": 0.71,
+   "forest": 0.024
+  },
+  "E08000033": {
+   "developed": 0.083,
+   "farmland": 0.865,
+   "forest": 0.018
+  },
+  "E08000034": {
+   "developed": 0.233,
+   "farmland": 0.692,
+   "forest": 0.022
+  },
+  "E08000035": {
+   "developed": 0.379,
+   "farmland": 0.562,
+   "forest": 0.009
+  },
+  "E08000036": {
+   "developed": 0.249,
+   "farmland": 0.688,
+   "forest": 0.005
+  },
+  "E08000037": {
+   "developed": 0.327,
+   "farmland": 0.567,
+   "forest": 0.047
+  },
+  "E09000001": {
+   "developed": null,
+   "farmland": null,
+   "forest": null
+  },
+  "E09000002": {
+   "developed": 0.81,
+   "farmland": 0.17,
+   "forest": 0.0
+  },
+  "E09000003": {
+   "developed": 0.637,
+   "farmland": 0.33,
+   "forest": 0.01
+  },
+  "E09000004": {
+   "developed": 0.803,
+   "farmland": 0.153,
+   "forest": 0.01
+  },
+  "E09000005": {
+   "developed": 0.83,
+   "farmland": 0.16,
+   "forest": 0.01
+  },
+  "E09000006": {
+   "developed": 0.428,
+   "farmland": 0.503,
+   "forest": 0.018
+  },
+  "E09000007": {
+   "developed": 0.83,
+   "farmland": 0.16,
+   "forest": 0.01
+  },
+  "E09000008": {
+   "developed": 0.64,
+   "farmland": 0.32,
+   "forest": 0.02
+  },
+  "E09000009": {
+   "developed": 0.85,
+   "farmland": 0.145,
+   "forest": 0.005
+  },
+  "E09000010": {
+   "developed": 0.44,
+   "farmland": 0.492,
+   "forest": 0.022
+  },
+  "E09000011": {
+   "developed": 0.93,
+   "farmland": 0.06,
+   "forest": 0.01
+  },
+  "E09000012": {
+   "developed": 0.97,
+   "farmland": 0.03,
+   "forest": 0.0
+  },
+  "E09000013": {
+   "developed": null,
+   "farmland": null,
+   "forest": null
+  },
+  "E09000014": {
+   "developed": 0.97,
+   "farmland": 0.03,
+   "forest": 0.0
+  },
+  "E09000015": {
+   "developed": 0.83,
+   "farmland": 0.16,
+   "forest": 0.01
+  },
+  "E09000016": {
+   "developed": 0.603,
+   "farmland": 0.363,
+   "forest": 0.003
+  },
+  "E09000017": {
+   "developed": 0.486,
+   "farmland": 0.458,
+   "forest": 0.04
+  },
+  "E09000018": {
+   "developed": 0.87,
+   "farmland": 0.13,
+   "forest": 0.0
+  },
+  "E09000019": {
+   "developed": 0.97,
+   "farmland": 0.03,
+   "forest": 0.0
+  },
+  "E09000020": {
+   "developed": null,
+   "farmland": null,
+   "forest": null
+  },
+  "E09000021": {
+   "developed": 0.63,
+   "farmland": 0.32,
+   "forest": 0.05
+  },
+  "E09000022": {
+   "developed": 0.93,
+   "farmland": 0.06,
+   "forest": 0.0
+  },
+  "E09000023": {
+   "developed": 0.93,
+   "farmland": 0.06,
+   "forest": 0.01
+  },
+  "E09000024": {
+   "developed": null,
+   "farmland": null,
+   "forest": null
+  },
+  "E09000025": {
+   "developed": 0.95,
+   "farmland": 0.045,
+   "forest": 0.005
+  },
+  "E09000026": {
+   "developed": 0.81,
+   "farmland": 0.17,
+   "forest": 0.0
+  },
+  "E09000027": {
+   "developed": 0.87,
+   "farmland": 0.13,
+   "forest": 0.0
+  },
+  "E09000028": {
+   "developed": null,
+   "farmland": null,
+   "forest": null
+  },
+  "E09000029": {
+   "developed": 0.633,
+   "farmland": 0.32,
+   "forest": 0.04
+  },
+  "E09000030": {
+   "developed": 0.97,
+   "farmland": 0.03,
+   "forest": 0.0
+  },
+  "E09000031": {
+   "developed": 0.97,
+   "farmland": 0.03,
+   "forest": 0.0
+  },
+  "E09000032": {
+   "developed": 0.93,
+   "farmland": 0.06,
+   "forest": 0.0
+  },
+  "E09000033": {
+   "developed": 0.93,
+   "farmland": 0.06,
+   "forest": 0.0
+  },
+  "N09000001": {
+   "developed": 0.036,
+   "farmland": 0.373,
+   "forest": 0.037
+  },
+  "N09000002": {
+   "developed": 0.012,
+   "farmland": 0.359,
+   "forest": 0.021
+  },
+  "N09000003": {
+   "developed": 0.297,
+   "farmland": 0.451,
+   "forest": 0.023
+  },
+  "N09000004": {
+   "developed": 0.006,
+   "farmland": 0.476,
+   "forest": 0.089
+  },
+  "N09000005": {
+   "developed": 0.009,
+   "farmland": 0.643,
+   "forest": 0.053
+  },
+  "N09000006": {
+   "developed": 0.003,
+   "farmland": 0.534,
+   "forest": 0.145
+  },
+  "N09000007": {
+   "developed": 0.064,
+   "farmland": 0.523,
+   "forest": 0.008
+  },
+  "N09000008": {
+   "developed": 0.021,
+   "farmland": 0.427,
+   "forest": 0.038
+  },
+  "N09000009": {
+   "developed": 0.0,
+   "farmland": 0.478,
+   "forest": 0.048
+  },
+  "N09000010": {
+   "developed": 0.004,
+   "farmland": 0.509,
+   "forest": 0.029
+  },
+  "N09000011": {
+   "developed": 0.071,
+   "farmland": 0.525,
+   "forest": 0.019
+  },
+  "S12000005": {
+   "developed": 0.011,
+   "farmland": 0.729,
+   "forest": 0.054
+  },
+  "S12000006": {
+   "developed": 0.001,
+   "farmland": 0.467,
+   "forest": 0.231
+  },
+  "S12000008": {
+   "developed": 0.008,
+   "farmland": 0.533,
+   "forest": 0.145
+  },
+  "S12000010": {
+   "developed": 0.024,
+   "farmland": 0.917,
+   "forest": 0.019
+  },
+  "S12000011": {
+   "developed": 0.111,
+   "farmland": 0.605,
+   "forest": 0.048
+  },
+  "S12000013": {
+   "developed": 0.0,
+   "farmland": 0.869,
+   "forest": 0.084
+  },
+  "S12000014": {
+   "developed": 0.099,
+   "farmland": 0.693,
+   "forest": 0.046
+  },
+  "S12000017": {
+   "developed": 0.0,
+   "farmland": 0.587,
+   "forest": 0.147
+  },
+  "S12000018": {
+   "developed": 0.02,
+   "farmland": 0.517,
+   "forest": 0.34
+  },
+  "S12000019": {
+   "developed": 0.091,
+   "farmland": 0.731,
+   "forest": 0.018
+  },
+  "S12000020": {
+   "developed": 0.002,
+   "farmland": 0.508,
+   "forest": 0.337
+  },
+  "S12000021": {
+   "developed": 0.023,
+   "farmland": 0.402,
+   "forest": 0.28
+  },
+  "S12000023": {
+   "developed": 0.0,
+   "farmland": 0.461,
+   "forest": 0.123
+  },
+  "S12000026": {
+   "developed": 0.0,
+   "farmland": 0.7,
+   "forest": 0.122
+  },
+  "S12000027": {
+   "developed": 0.0,
+   "farmland": 0.788,
+   "forest": 0.147
+  },
+  "S12000028": {
+   "developed": 0.011,
+   "farmland": 0.358,
+   "forest": 0.264
+  },
+  "S12000029": {
+   "developed": 0.032,
+   "farmland": 0.649,
+   "forest": 0.072
+  },
+  "S12000030": {
+   "developed": 0.007,
+   "farmland": 0.537,
+   "forest": 0.229
+  },
+  "S12000033": {
+   "developed": 0.17,
+   "farmland": 0.56,
+   "forest": 0.01
+  },
+  "S12000034": {
+   "developed": 0.003,
+   "farmland": 0.615,
+   "forest": 0.208
+  },
+  "S12000035": {
+   "developed": 0.002,
+   "farmland": 0.347,
+   "forest": 0.442
+  },
+  "S12000036": {
+   "developed": 0.238,
+   "farmland": 0.638,
+   "forest": 0.021
+  },
+  "S12000038": {
+   "developed": 0.086,
+   "farmland": 0.601,
+   "forest": 0.022
+  },
+  "S12000039": {
+   "developed": 0.062,
+   "farmland": 0.592,
+   "forest": 0.183
+  },
+  "S12000040": {
+   "developed": 0.076,
+   "farmland": 0.728,
+   "forest": 0.041
+  },
+  "S12000041": {
+   "developed": 0.008,
+   "farmland": 0.796,
+   "forest": 0.164
+  },
+  "S12000042": {
+   "developed": 0.11,
+   "farmland": 0.767,
+   "forest": 0.053
+  },
+  "S12000045": {
+   "developed": 0.127,
+   "farmland": 0.593,
+   "forest": 0.107
+  },
+  "S12000047": {
+   "developed": 0.067,
+   "farmland": 0.813,
+   "forest": 0.031
+  },
+  "S12000048": {
+   "developed": 0.004,
+   "farmland": 0.668,
+   "forest": 0.168
+  },
+  "S12000049": {
+   "developed": 0.614,
+   "farmland": 0.307,
+   "forest": 0.0
+  },
+  "S12000050": {
+   "developed": 0.157,
+   "farmland": 0.694,
+   "forest": 0.042
+  },
+  "W06000001": {
+   "developed": 0.009,
+   "farmland": 0.404,
+   "forest": 0.026
+  },
+  "W06000002": {
+   "developed": 0.002,
+   "farmland": 0.669,
+   "forest": 0.179
+  },
+  "W06000003": {
+   "developed": 0.018,
+   "farmland": 0.549,
+   "forest": 0.134
+  },
+  "W06000004": {
+   "developed": 0.01,
+   "farmland": 0.528,
+   "forest": 0.136
+  },
+  "W06000005": {
+   "developed": 0.074,
+   "farmland": 0.619,
+   "forest": 0.025
+  },
+  "W06000006": {
+   "developed": 0.027,
+   "farmland": 0.54,
+   "forest": 0.04
+  },
+  "W06000008": {
+   "developed": 0.0,
+   "farmland": 0.528,
+   "forest": 0.077
+  },
+  "W06000009": {
+   "developed": 0.007,
+   "farmland": 0.575,
+   "forest": 0.019
+  },
+  "W06000010": {
+   "developed": 0.004,
+   "farmland": 0.545,
+   "forest": 0.071
+  },
+  "W06000011": {
+   "developed": 0.095,
+   "farmland": 0.664,
+   "forest": 0.037
+  },
+  "W06000012": {
+   "developed": 0.057,
+   "farmland": 0.651,
+   "forest": 0.252
+  },
+  "W06000013": {
+   "developed": 0.057,
+   "farmland": 0.637,
+   "forest": 0.141
+  },
+  "W06000014": {
+   "developed": 0.142,
+   "farmland": 0.473,
+   "forest": 0.005
+  },
+  "W06000015": {
+   "developed": 0.522,
+   "farmland": 0.396,
+   "forest": 0.016
+  },
+  "W06000016": {
+   "developed": 0.039,
+   "farmland": 0.719,
+   "forest": 0.189
+  },
+  "W06000018": {
+   "developed": 0.091,
+   "farmland": 0.774,
+   "forest": 0.093
+  },
+  "W06000019": {
+   "developed": 0.038,
+   "farmland": 0.842,
+   "forest": 0.104
+  },
+  "W06000020": {
+   "developed": 0.082,
+   "farmland": 0.735,
+   "forest": 0.068
+  },
+  "W06000021": {
+   "developed": 0.021,
+   "farmland": 0.611,
+   "forest": 0.091
+  },
+  "W06000022": {
+   "developed": 0.154,
+   "farmland": 0.57,
+   "forest": 0.068
+  },
+  "W06000023": {
+   "developed": 0.001,
+   "farmland": 0.583,
+   "forest": 0.097
+  },
+  "W06000024": {
+   "developed": 0.046,
+   "farmland": 0.74,
+   "forest": 0.202
+  }
+ },
+ "keys": [
+  "code",
+  "class"
+ ],
+ "note": "",
+ "phase": 2,
+ "query": "district_land_cover.rq",
+ "question": "Forest, farmland and built-up shares of land by district",
+ "source": "counties.json forest, farmland, developed",
+ "tolerance": 0.005
+}

@@ -1,0 +1,31 @@
+# 0001. Decisions open at the start of Phase 0
+
+Status: open, 16 December 2026. Each decision has a recommendation. Record the choice here, with its date,
+when it is made. Decisions 1 and 3 are needed before Phase 1 starts. The others can be made during Phase 1.
+
+The list comes from `revised_proposal.md` §14, plus decisions 9 and 10, which arose while setting up the
+project and writing the Phase 0 tests.
+
+| # | Decision | Recommendation | Status |
+|---|---|---|---|
+| 1 | Namespace and domain | Follow SemOps placetime's pattern (decision 0007 there), if that domain is yours to use: `https://www.semantechs.co.uk/ns/ontology/ukciv/`, `…/ns/taxonomy/ukciv/`, `…/ns/data/ukciv/`, plus `…/ns/graph/ukciv/` for graphs. Resolving IRIs can wait until publishing (decision 8). | Open |
+| 2 | Area IRIs: our own, or the ONS and statistics.gov.scot IRIs | Mint our own, linked with `owl:sameAs`. Our descriptions are versioned (validity dates, a graph per geography vintage), and we can't rely on third-party IRIs resolving. | Open |
+| 3 | Contact the site's author | Yes, now. A draft message is in `docs/outreach/site-author.md`. The answer decides whether the derived and hand-made data can be republished, and whether Phase 4 happens. | Open |
+| 4 | How far back to back-fill | ASHE 2002 to 2026 from Nomis (cheap: the same query with other dates). The restating sources already carry their history in each file: GDP 1998 to 2024, UK HPI from 1968 for nations and from 1995 for districts. Of earlier releases, load only the previous GDP release, to test revisions in Phase 1. | Open |
+| 5 | Retention of monthly releases of restating series (UK HPI, rents) | Keep every release until the store passes about 50 million triples, then thin to one release a quarter for anything older than a year. Each UK HPI release is about 150,000 observations. | Open |
+| 6 | Whether the default build includes the non-OGL sources (NSTA, CAA) | Include them in the full build, and make the "open" licence profile the default for anything published. | Open |
+| 7 | Whether to also write schema.org version terms for Zazuko's tools | Not now. Add `schema:hasPart`, `schema:version` and `schema:expires` only if a Zazuko tool is going to read the graph. | Open |
+| 8 | Publishing: endpoint, dumps or both | Dumps first (TriG for each version, N-Quads for the latest and each consolidation). Add a `holos-server` endpoint in Phase 3. | Open |
+| 9 | Money units | Whole pounds with a GBP unit, as the site holds them. The ONS publishes £ million, so the conversion is exact. The acceptance queries already assume whole pounds. | Open |
+| 10 | The project's own licence | MIT OR Apache-2.0, as SemOps System uses. This covers the code, ontology and shapes, not the data. | Open |
+
+## Findings from Phase 0 that bear on these
+
+- **The pin holds.** The live `ukciv-source.zip` still matches the pinned sha256 (`638e47d6…`, retrieved 15
+  December 2026). The `sources.json` inside it is byte-identical to the live one.
+- **GDP sums need a rounding tolerance.** The site's districts sum to £2,858,866m, while its regions sum to
+  £2,858,867m, which is UK GDP less Extra-Regio. The ONS rounds each district to £1m, so the invariant
+  "districts sum to their region" must allow £0.5m per district.
+- **One World Heritage Site is not mapped.** The site's code lists 31 World Heritage Sites, but `wonders.json`
+  maps 30. The missing one is UNESCO 1613, The Great Spa Towns of Europe (2021), whose UK part is Bath,
+  already mapped as the City of Bath. This is a question for the site's author (decision 3).

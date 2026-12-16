@@ -1,0 +1,8 @@
+# UK GDP 2024, current prices, whole pounds
+SELECT ?value
+FROM ukg:latest
+WHERE {
+  ?uk gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText "K02000001" ] .
+  ?obs a cube:Observation ; ukv:area ?uk ; ukv:period year:2024 ; ukv:gdp ?value .
+  FILTER NOT EXISTS { ?obs ukv:industry [] }
+}

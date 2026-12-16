@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+/build/
+/dist/
+/wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tool caches
+.pytest_cache/
+
+# Downloads (data/raw) and stores and dumps (build/) are rebuilt, never committed. Anchored to the root:
+# vendor/ukciv/pipeline/build and vendor/ukciv/web/data are part of the pinned site code and must be kept.
+/data/

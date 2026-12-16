@@ -1,0 +1,7 @@
+# Districts with any GDP-by-industry figure the ONS withholds, 2024
+SELECT DISTINCT ?code
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?d ; ukv:period year:2024 ; ukv:industry [] ; ukv:status ukx:status-withheld .
+}

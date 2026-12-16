@@ -1,0 +1,10 @@
+{
+ "expected": 25139000000,
+ "keys": [],
+ "note": "",
+ "phase": 1,
+ "query": "extra_regio_gdp.rq",
+ "question": "Extra-Regio GDP 2024, whole pounds",
+ "source": "nation.json nation.gdp_by_industry.extra_regio",
+ "tolerance": 0
+}

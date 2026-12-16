@@ -1,0 +1,8 @@
+# Shares of land in forest, farmland and built-up, by district (derived from MODIS samples)
+SELECT ?code ?class ?value
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?d ; ukv:landCoverGroup/skos:notation ?class ; ukv:landCoverShare ?value .
+  FILTER (?class IN ("forest", "farmland", "developed"))
+}

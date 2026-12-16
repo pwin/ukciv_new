@@ -1,0 +1,7 @@
+# GDP per head by district, 2024 (derived: GDP over mid-2024 residents)
+SELECT ?code ?value
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?d ; ukv:period year:2024 ; ukv:gdpPerHead ?value .
+}

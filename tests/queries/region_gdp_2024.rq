@@ -1,0 +1,8 @@
+# GDP by ITL1 region, 2024, whole pounds, keyed by ITL1 code
+SELECT ?code ?value
+FROM ukg:latest
+WHERE {
+  ?r a ukv:Itl1Region ; gist:isIdentifiedBy [ a ukv:ItlCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?r ; ukv:period year:2024 ; ukv:gdp ?value .
+  FILTER NOT EXISTS { ?obs ukv:industry [] }
+}

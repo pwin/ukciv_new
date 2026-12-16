@@ -1,0 +1,10 @@
+# Freight tonnage by major port, 2024 and 2025, all directions
+SELECT ?port ?year ?value
+FROM ukg:latest
+WHERE {
+  ?f gist:isIdentifiedBy [ a ukv:PortCode ; gist:uniqueText ?port ] .
+  ?obs a cube:Observation ; ukv:feature ?f ; ukv:period ?period ; ukv:freightTonnes ?value .
+  FILTER NOT EXISTS { ?obs ukv:direction [] }
+  BIND (STRAFTER(STR(?period), STR(year:)) AS ?year)
+  FILTER (?year IN ("2024", "2025"))
+}

@@ -1,0 +1,25 @@
+{
+ "expected": {
+  "TLC": 82703000000,
+  "TLD": 285709000000,
+  "TLE": 193115000000,
+  "TLF": 162343000000,
+  "TLG": 210173000000,
+  "TLH": 242942000000,
+  "TLI": 656291000000,
+  "TLJ": 416359000000,
+  "TLK": 222445000000,
+  "TLL": 100327000000,
+  "TLM": 218777000000,
+  "TLN": 67683000000
+ },
+ "keys": [
+  "code"
+ ],
+ "note": "",
+ "phase": 1,
+ "query": "region_gdp_2024.rq",
+ "question": "GDP by ITL1 region, 2024, whole pounds",
+ "source": "states.json gdp by fips",
+ "tolerance": 0
+}

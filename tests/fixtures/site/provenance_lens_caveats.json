@@ -1,0 +1,26 @@
+{
+ "expected": {
+  "age": "District medians: a hex shows its district's figure, not the age of its own residents.",
+  "broadband": "Availability, not take-up: a premises counts if a gigabit line can be ordered there.",
+  "density": "A district's people are spread evenly over its land, so its towns and countryside share one density.",
+  "deprivation": "Each nation ranks its own small areas on its own index, so compare places within a nation, not across them: 10% of England's areas are in England's most deprived tenth by definition.",
+  "developed": "Satellite classification at 500 m: villages and suburbs with gardens often count as countryside.",
+  "farmland": "Satellite classification at 500 m: the line between pasture and rough grazing is approximate.",
+  "forest": "Satellite classification at 500 m: hedgerows, small woods and young plantations are often missed.",
+  "gdp_per_head": "GDP is counted where people work but divided by where they live, so commuter districts look poorer and city centres (the City of London, Westminster) far richer than their residents are.",
+  "growth": "Whole-district change: a new estate on one edge of a district colours all of it.",
+  "house_price": "The index's average (a geometric mean of sales, mix-adjusted), not a median, so it sits below a simple average. The Isles of Scilly have no figure of their own.",
+  "rent": "Current tenancies, not new lets, so below asking rents. Northern Ireland's councils and the Isles of Scilly have no published rent; Scotland's are blended from 18 rental market areas.",
+  "rent_burden": "One full-time earner's gross pay, not household income, so a rough affordability signal. No figure where pay or rent is unpublished: Northern Ireland, Orkney, Monmouthshire, the Isles of Scilly.",
+  "unemployment": "Modelled estimates with wide margins for small authorities. Northern Ireland's councils have no published figure (survey suppressed), nor the Isles of Scilly or the City of London."
+ },
+ "keys": [
+  "lens"
+ ],
+ "note": "",
+ "phase": 2,
+ "query": "lens_caveats.rq",
+ "question": "The caveat the site shows for each lens, attached to its measure",
+ "source": "lenses.json notes",
+ "tolerance": 0
+}

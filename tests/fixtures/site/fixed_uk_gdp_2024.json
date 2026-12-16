@@ -1,0 +1,10 @@
+{
+ "expected": 2884006000000,
+ "keys": [],
+ "note": "The ONS publishes £ million; the site and the graph hold whole pounds.",
+ "phase": 1,
+ "query": "uk_gdp.rq",
+ "question": "UK GDP 2024, current prices, whole pounds",
+ "source": "nation.json nation.gdp",
+ "tolerance": 0
+}

@@ -1,0 +1,360 @@
+{
+ "archive_sha256": "638e47d63d27902127802a5a4ae7132e8dde66d0bd825d3b0c57454a1600bbc4",
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "sha256": "524ef04febfda81cc092c4b9fa2c7658e4f0e1f97ecec650d372344085012d22"
+  },
+  {
+   "path": "README.md",
+   "bytes": 24690,
+   "sha256": "3cd4c5597ea84a6d2dc012833b5911927123e228f9b5af6d89605906ff14d58b"
+  },
+  {
+   "path": "docs/DATA_CONTRACTS.md",
+   "bytes": 86323,
+   "sha256": "e66e71f6dda0b7778c0f30c45182cf1f33a1b2ea1114ee3f0163699f86d9b439"
+  },
+  {
+   "path": "docs/UK_PORT.md",
+   "bytes": 15241,
+   "sha256": "95b24ebc3a78f39c88100d0ae65ba265fffd393be67e68e7ae66b51919cd5ece"
+  },
+  {
+   "path": "pipeline/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "pipeline/__main__.py",
+   "bytes": 8009,
+   "sha256": "f4f9f257890504d601af424dcf282acc2a52221dfd130a6ce728e633dde86de6"
+  },
+  {
+   "path": "pipeline/build/__init__.py",
+   "bytes": 2008,
+   "sha256": "f60a50945b5741530a3145a4ab0a714786895c5812f39789924630c7a7e3f1a6"
+  },
+  {
+   "path": "pipeline/build/catalog.py",
+   "bytes": 1352,
+   "sha256": "48f3c6e2abaeda9fad10ac0207955b1f125a587e91d73b7efb763cc41957af4e"
+  },
+  {
+   "path": "pipeline/build/cities.py",
+   "bytes": 15555,
+   "sha256": "896e39eadca3364fdcfc869020a72180d2db6fd11014bfa8691c299f31de0214"
+  },
+  {
+   "path": "pipeline/build/counties.py",
+   "bytes": 13096,
+   "sha256": "95a6d2cfd79740027905cdd39715cd79d0b97b50baaaf0e5113d422c8a1be4a6"
+  },
+  {
+   "path": "pipeline/build/growth.py",
+   "bytes": 2444,
+   "sha256": "b91ab6d84743a5a23db8a7f7aec8a6adf7412c0e351df78eeb60cd9ce7dfc649"
+  },
+  {
+   "path": "pipeline/build/housing.py",
+   "bytes": 3993,
+   "sha256": "30c38c0d55e78bd7c8074229e50e1f705d7800d25e35260ff5f1439189988694"
+  },
+  {
+   "path": "pipeline/build/infrastructure.py",
+   "bytes": 14815,
+   "sha256": "ff9840680e7ebe13027150cf0d7c8f3abcc60db4482efbf625ec8755ee342183"
+  },
+  {
+   "path": "pipeline/build/lenses.py",
+   "bytes": 19496,
+   "sha256": "0de6b6541a994b0f4faa1043649fcef4c10a32013f6c92b4c17554da454429c4"
+  },
+  {
+   "path": "pipeline/build/live.py",
+   "bytes": 7260,
+   "sha256": "6928c46b42feb91bae54bda3c322ca4bdab3a238b72d9eab96ef69f61951967a"
+  },
+  {
+   "path": "pipeline/build/locate.py",
+   "bytes": 3331,
+   "sha256": "1212a0be6079239f943a0a56dfca6d47cff0dd97dfb080e13f636e5fb6285d07"
+  },
+  {
+   "path": "pipeline/build/resources.py",
+   "bytes": 16898,
+   "sha256": "4bdb3108c7fb590bbd30ac57ceac3cd93fe18754abc611ac826337449bce6595"
+  },
+  {
+   "path": "pipeline/build/states.py",
+   "bytes": 11475,
+   "sha256": "da9cb167eb4159e3b2e9aa90af2e2f6d950f3be740326f179dc00109c3715779"
+  },
+  {
+   "path": "pipeline/build/wonders.py",
+   "bytes": 14175,
+   "sha256": "9f3d522397f17617de92676add0cf0c69b3b35873fba5ca5037e87315c88052c"
+  },
+  {
+   "path": "pipeline/build/world.py",
+   "bytes": 27361,
+   "sha256": "160c8575c8641c5b8c3a4c15420caac8911fc11c673693310a372c3b04ff445f"
+  },
+  {
+   "path": "pipeline/build/yields.py",
+   "bytes": 10825,
+   "sha256": "137808bebd7ad3685a29b6f2f63838500c187aa144910336b761a98ac7dc08d3"
+  },
+  {
+   "path": "pipeline/check.py",
+   "bytes": 56364,
+   "sha256": "32f94dd865bd68515a8bec6fd62ec7f0d43430aac2cbe77a89784c7c27595eac"
+  },
+  {
+   "path": "pipeline/core/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "pipeline/core/fetch.py",
+   "bytes": 12381,
+   "sha256": "e2aa5b8c6a5c8bbe53f366fd4cad6e85c90feae133602cd493085611c7806f40"
+  },
+  {
+   "path": "pipeline/core/geo.py",
+   "bytes": 11048,
+   "sha256": "602094d3e7ff62ac9308baaa1abb33dbe1e682712838b34c9afd9cade6e8e4ac"
+  },
+  {
+   "path": "pipeline/core/hexgrid.py",
+   "bytes": 2557,
+   "sha256": "b7527ac460da3bc7e6c89744de6faa742f5c3446609645e72fc61ecd154ad464"
+  },
+  {
+   "path": "pipeline/core/paths.py",
+   "bytes": 345,
+   "sha256": "9d8b3726c9375211e9f49713482252925ff1fb17ef3afbcd5a6e1383cfabd4ac"
+  },
+  {
+   "path": "pipeline/core/png.py",
+   "bytes": 3193,
+   "sha256": "b1f371a911d4465d667db07c7b9eb52a2c9a9964152310af1cdeb72a92734a21"
+  },
+  {
+   "path": "pipeline/core/source.py",
+   "bytes": 2633,
+   "sha256": "1e5e6b35caf9769c4004004c364ad6b5e905dce99552c0cc4e1167383cfb9cb2"
+  },
+  {
+   "path": "pipeline/core/store.py",
+   "bytes": 1949,
+   "sha256": "0d0d608de283e6b0f05099bd049c4545923d0fddb05ba442ebaaf43ff0ccc737"
+  },
+  {
+   "path": "pipeline/package.py",
+   "bytes": 4783,
+   "sha256": "2ae2fa197ad3deeac31299642074f08bbfa95eec4953dc7eb82cb268fd368757"
+  },
+  {
+   "path": "pipeline/sources/__init__.py",
+   "bytes": 1046,
+   "sha256": "03c328421429496318bb8a225f62e013ea8b44f51e85aa4f226cc53bd93d1359"
+  },
+  {
+   "path": "pipeline/sources/_area_codes.py",
+   "bytes": 2389,
+   "sha256": "a8f0c56ebb4817a26eb4e2726035c563d3550799e9677857dae64fcdff988f06"
+  },
+  {
+   "path": "pipeline/sources/_bmu_sites.py",
+   "bytes": 13558,
+   "sha256": "2ad7238dfb1ff6e1d510ff3c66cebe70a6a3ca1705fc811f108079f362656340"
+  },
+  {
+   "path": "pipeline/sources/_nomis.py",
+   "bytes": 1730,
+   "sha256": "ed5f7f52ed34411e983b2b3bf46fec8bc8ff10cf34b6ec0cdb74d3ed8966a67e"
+  },
+  {
+   "path": "pipeline/sources/_ons_geo.py",
+   "bytes": 3052,
+   "sha256": "1e2ba170c185cbf0c7d3ab106cc560b6a218280abbd2cfe3be2fa5ff91d0903d"
+  },
+  {
+   "path": "pipeline/sources/_resource_util.py",
+   "bytes": 8173,
+   "sha256": "24dd0b84ca26c0a12cb5892aed5f67c312c0d106c5243bcf84682ee6b0842ac3"
+  },
+  {
+   "path": "pipeline/sources/ashe.py",
+   "bytes": 2573,
+   "sha256": "6446c2704d936b1a1b4046631f891a3998671c27cd98da0922a1e333bbe0dc1a"
+  },
+  {
+   "path": "pipeline/sources/broadband.py",
+   "bytes": 3373,
+   "sha256": "39bc2d8c791b929348739ad1029b0c8f5595264bfc6db7d3cfb96aa759f49388"
+  },
+  {
+   "path": "pipeline/sources/census_industry.py",
+   "bytes": 11457,
+   "sha256": "5bb0421fac52a888a217c6802d9f5a6ac61818f172fe275f2edd084a256fe886"
+  },
+  {
+   "path": "pipeline/sources/dem.py",
+   "bytes": 2210,
+   "sha256": "e51bb19cfe7a2ee09389bc378be61fc344aaf1cfe25d9a7467b838085c0a2f38"
+  },
+  {
+   "path": "pipeline/sources/deprivation.py",
+   "bytes": 5862,
+   "sha256": "a07ad84257348a2ac01b4f73bb166d4cdc59d0996f6ad41407edb1ccec88b20f"
+  },
+  {
+   "path": "pipeline/sources/dukes.py",
+   "bytes": 3072,
+   "sha256": "48347fd9c16af0a91c6a51e4f0724ec2afa8ad4084a5219ba3077a31940c3145"
+  },
+  {
+   "path": "pipeline/sources/elexon.py",
+   "bytes": 3560,
+   "sha256": "59e41b08242a8ead296252f4826fe14b43477d0b774fdb42369ba01a02724d96"
+  },
+  {
+   "path": "pipeline/sources/fishing.py",
+   "bytes": 8477,
+   "sha256": "8099c86f62a0347da3cd86552aca57fca5072cbeb32fa12a7e93f801782fdcce"
+  },
+  {
+   "path": "pipeline/sources/heritage.py",
+   "bytes": 10531,
+   "sha256": "53d0d79fd83bcfd55139449e2e954277e904d29df07fe624628901da64c1c9dd"
+  },
+  {
+   "path": "pipeline/sources/landcover.py",
+   "bytes": 5401,
+   "sha256": "c6788ad54aa89b9d4d0d9a1967ef90813cf317a4e56c0c3279114aa7d7c64664"
+  },
+  {
+   "path": "pipeline/sources/natural_earth.py",
+   "bytes": 6966,
+   "sha256": "fdcbb786300295e1bea015fbd86c65be3028a8f26b2b9cf3b78d1acb651fe96c"
+  },
+  {
+   "path": "pipeline/sources/nsta.py",
+   "bytes": 8668,
+   "sha256": "ee9bad5e2b6ec48badb20c891628e0958630221965db5f01d85cf6e57c951efd"
+  },
+  {
+   "path": "pipeline/sources/ons_boundaries.py",
+   "bytes": 4746,
+   "sha256": "5232d60814df1233b03dd6e356daa2cae5d64b093aadf7c0c379fe4200186a4c"
+  },
+  {
+   "path": "pipeline/sources/ons_gdp.py",
+   "bytes": 9711,
+   "sha256": "0368c544ab185817960f7eedda02c9b3fe74ddbdb88049dca0880227f35959c0"
+  },
+  {
+   "path": "pipeline/sources/ons_mye.py",
+   "bytes": 4911,
+   "sha256": "1af06236f57564adef14e00a5733962215c31964e647c78e95c9525f25cf5fb5"
+  },
+  {
+   "path": "pipeline/sources/pipr.py",
+   "bytes": 8458,
+   "sha256": "afa607c49d0f92527f1b9203e2fb73a1cd0d22944b91846bc58f3a8e152cc074"
+  },
+  {
+   "path": "pipeline/sources/repd.py",
+   "bytes": 2872,
+   "sha256": "e71c08ea6ab807dc0d11c2c7976f43a2043a5a394471d7859b40feb2405704ac"
+  },
+  {
+   "path": "pipeline/sources/transport_hubs.py",
+   "bytes": 13949,
+   "sha256": "d4849aac93f6520cd2dd17fc586a662cc18bd15e795b4af240b280accfaeb748"
+  },
+  {
+   "path": "pipeline/sources/ttwa.py",
+   "bytes": 15170,
+   "sha256": "fcccee8214ef8c7e4a89c27671882a9b641a77d3e193b5fea9b24f347dd5aa62"
+  },
+  {
+   "path": "pipeline/sources/uk_hpi.py",
+   "bytes": 3659,
+   "sha256": "7e52d3acd1ebc1f81581a85f0ffb4809664e161ba57cdbc3f105516ef6b11ca1"
+  },
+  {
+   "path": "pipeline/sources/unemployment.py",
+   "bytes": 5428,
+   "sha256": "c2ca8c9e7ea66a49533e9cfbae7a37b62d3bed98771503e64bcc86a4510fd464"
+  },
+  {
+   "path": "pipeline/sources/universities.py",
+   "bytes": 9348,
+   "sha256": "ff965ce0c19b7be50af1e220c23b3f4147503aed43ad9559f54f2c8e0db61d3f"
+  },
+  {
+   "path": "pyproject.toml",
+   "bytes": 227,
+   "sha256": "d8d0adac797d9c548a2135b26d6e388e564e6e4102d2a478204f2d9c39d742a5"
+  },
+  {
+   "path": "web/data/cities.json",
+   "bytes": 403507,
+   "sha256": "fb9653189c61df6a6ae90e46910b60c681a7685bfc1c7fcb5c8f5a49bf00ed48"
+  },
+  {
+   "path": "web/data/counties.json",
+   "bytes": 65536,
+   "sha256": "46f7a573c0768b491a2dbf6aad4a6923f7fae7a48e8dd00350013c47f12a21a2"
+  },
+  {
+   "path": "web/data/infrastructure.json",
+   "bytes": 53254,
+   "sha256": "aa69b72ceaa65e0d281b6797860628dce33560d7b973864cd0578ebceebc6121"
+  },
+  {
+   "path": "web/data/lenses.json",
+   "bytes": 552650,
+   "sha256": "bdd848ee4b1b0a54f203101a3878bb664685759dc53e84bbc7d29c9d58001fb7"
+  },
+  {
+   "path": "web/data/live_units.json",
+   "bytes": 21526,
+   "sha256": "120a470c45adf804d9e0f684e3745cbae815e8a0c94f73491e6cffed9e594666"
+  },
+  {
+   "path": "web/data/nation.json",
+   "bytes": 5186,
+   "sha256": "9cd148ac0f91f24d8c5651ae48cbef37a3a35ede77e1b2f6a9d3216748b94e9f"
+  },
+  {
+   "path": "web/data/resources.json",
+   "bytes": 69570,
+   "sha256": "6b099ba31dad64f94a260c2d7ee200957a83c09d3584c117d1ac77c8f5b16fd1"
+  },
+  {
+   "path": "web/data/sources.json",
+   "bytes": 191992,
+   "sha256": "ecf2b3ba679adf210daa5cacd1c663e83eb8e7d1d0aa276c03a33056e1bcbeff"
+  },
+  {
+   "path": "web/data/states.json",
+   "bytes": 22974,
+   "sha256": "0c65c6970e37ac511d322243e7f4ff368faf9b1952ff519e9dd2db7c4d15f96a"
+  },
+  {
+   "path": "web/data/wonders.json",
+   "bytes": 24319,
+   "sha256": "b7347b253b8decb967d42a0f0bf38bf26163c091e1aea66621e6401087858a61"
+  },
+  {
+   "path": "web/data/world.json",
+   "bytes": 306203,
+   "sha256": "72d87aa686458694fa8bf4ed379b2f688e4ff1440d66d3e8b6fe7637a87fc9c2"
+  }
+ ]
+}

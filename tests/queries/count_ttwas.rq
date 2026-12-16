@@ -1,0 +1,4 @@
+# Number of travel to work areas
+SELECT (COUNT(DISTINCT ?t) AS ?value)
+FROM ukg:latest
+WHERE { ?t a ukv:TravelToWorkArea }

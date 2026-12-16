@@ -1,0 +1,4 @@
+# Number of ITL1 regions and nations
+SELECT (COUNT(DISTINCT ?r) AS ?value)
+FROM ukg:latest
+WHERE { ?r a ukv:Itl1Region }

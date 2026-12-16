@@ -1,0 +1,9 @@
+# Terminal passengers by airport, 2024 and 2025
+SELECT ?icao ?year ?value
+FROM ukg:latest
+WHERE {
+  ?f gist:isIdentifiedBy [ a ukv:IcaoCode ; gist:uniqueText ?icao ] .
+  ?obs a cube:Observation ; ukv:feature ?f ; ukv:period ?period ; ukv:terminalPassengers ?value .
+  BIND (STRAFTER(STR(?period), STR(year:)) AS ?year)
+  FILTER (?year IN ("2024", "2025"))
+}

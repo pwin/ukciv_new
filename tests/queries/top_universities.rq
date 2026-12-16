@@ -1,0 +1,11 @@
+# Research income 2024/25 of the universities the site's rule selects: total and from UK research councils
+SELECT ?ukprn ?source ?value
+FROM ukg:latest
+WHERE {
+  ?p ukv:selectedBy/skos:notation "research_university" ;
+     gist:isIdentifiedBy [ a ukv:Ukprn ; gist:uniqueText ?ukprn ] .
+  ?obs a cube:Observation ; ukv:feature ?p ;
+       ukv:period <http://reference.data.gov.uk/id/gregorian-interval/2024-08-01T00:00:00/P1Y> ;
+       ukv:fundingSource/skos:notation ?source ; ukv:researchIncome ?value .
+  FILTER (?source IN ("total", "research_councils"))
+}

@@ -1,0 +1,134 @@
+{
+ "expected": {
+  "1028": {
+   "inscribed": 2001,
+   "nation": "E92000001"
+  },
+  "1029": {
+   "inscribed": 2001,
+   "nation": "E92000001"
+  },
+  "1030": {
+   "inscribed": 2001,
+   "nation": "E92000001"
+  },
+  "1084": {
+   "inscribed": 2003,
+   "nation": "E92000001"
+  },
+  "1215": {
+   "inscribed": 2006,
+   "nation": "E92000001"
+  },
+  "1303": {
+   "inscribed": 2009,
+   "nation": "W92000004"
+  },
+  "1468": {
+   "inscribed": 2015,
+   "nation": "N92000002"
+  },
+  "1485": {
+   "inscribed": 2015,
+   "nation": "S92000003"
+  },
+  "1594": {
+   "inscribed": 2019,
+   "nation": "E92000001"
+  },
+  "1633": {
+   "inscribed": 2021,
+   "nation": "W92000004"
+  },
+  "1722": {
+   "inscribed": 2024,
+   "nation": "S92000003"
+  },
+  "369": {
+   "inscribed": 1986,
+   "nation": "N92000002"
+  },
+  "370": {
+   "inscribed": 1986,
+   "nation": "E92000001"
+  },
+  "371": {
+   "inscribed": 1986,
+   "nation": "E92000001"
+  },
+  "372": {
+   "inscribed": 1986,
+   "nation": "E92000001"
+  },
+  "373": {
+   "inscribed": 1986,
+   "nation": "E92000001"
+  },
+  "374": {
+   "inscribed": 1986,
+   "nation": "W92000004"
+  },
+  "387": {
+   "inscribed": 1986,
+   "nation": "S92000003"
+  },
+  "422": {
+   "inscribed": 2017,
+   "nation": "E92000001"
+  },
+  "425": {
+   "inscribed": 1987,
+   "nation": "E92000001"
+  },
+  "426": {
+   "inscribed": 1987,
+   "nation": "E92000001"
+  },
+  "428": {
+   "inscribed": 1987,
+   "nation": "E92000001"
+  },
+  "429": {
+   "inscribed": 2001,
+   "nation": "S92000003"
+  },
+  "430": {
+   "inscribed": 1987,
+   "nation": "E92000001"
+  },
+  "488": {
+   "inscribed": 1988,
+   "nation": "E92000001"
+  },
+  "496": {
+   "inscribed": 1988,
+   "nation": "E92000001"
+  },
+  "514": {
+   "inscribed": 1999,
+   "nation": "S92000003"
+  },
+  "728": {
+   "inscribed": 1995,
+   "nation": "S92000003"
+  },
+  "795": {
+   "inscribed": 1997,
+   "nation": "E92000001"
+  },
+  "984": {
+   "inscribed": 2000,
+   "nation": "W92000004"
+  }
+ },
+ "keys": [
+  "whs",
+  "attribute"
+ ],
+ "note": "wonders.json has 30 sites; the Almanac's text says 31. Ask the site's author which is right.",
+ "phase": 2,
+ "query": "world_heritage.rq",
+ "question": "World Heritage Sites: nation and year of inscription",
+ "source": "wonders.json world_heritage metrics",
+ "tolerance": 0
+}

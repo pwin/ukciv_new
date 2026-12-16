@@ -1,0 +1,10 @@
+{
+ "expected": 228,
+ "keys": [],
+ "note": "",
+ "phase": 1,
+ "query": "count_ttwas.rq",
+ "question": "Number of travel to work areas (2011)",
+ "source": "cities.json",
+ "tolerance": 0
+}

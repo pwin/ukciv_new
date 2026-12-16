@@ -1,0 +1,23 @@
+{
+  "name": "ukciv-source.zip",
+  "url": "https://christiandwood.com/experiments/ukciv/ukciv-source.zip",
+  "sha256": "638e47d63d27902127802a5a4ae7132e8dde66d0bd825d3b0c57454a1600bbc4",
+  "bytes": 2110700,
+  "retrieved": "2026-12-15",
+  "licence": "Code: MIT (vendor/ukciv/LICENSE). The figures in web/data are under each source's own licence, listed in web/data/sources.json.",
+  "strip_prefix": "ukciv/",
+  "include": [
+    "LICENSE",
+    "README.md",
+    "pyproject.toml",
+    "docs/*",
+    "pipeline/*",
+    "web/data/*"
+  ],
+  "exclude": [
+    "pipeline/sources/us/*",
+    "pipeline/build/us/*",
+    "*/__pycache__/*",
+    "*.pyc"
+  ]
+}

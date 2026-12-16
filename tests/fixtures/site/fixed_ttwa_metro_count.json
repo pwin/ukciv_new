@@ -1,0 +1,10 @@
+{
+ "expected": 147,
+ "keys": [],
+ "note": "TTWA populations are derived figures (district populations split by small-area shares).",
+ "phase": 2,
+ "query": "count_ttwa_metro.rq",
+ "question": "Travel to work areas with 100,000 people or more",
+ "source": "cities.json metro",
+ "tolerance": 0
+}

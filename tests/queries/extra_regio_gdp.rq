@@ -1,0 +1,8 @@
+# Extra-Regio GDP 2024 (mostly offshore oil and gas), whole pounds
+SELECT ?value
+FROM ukg:latest
+WHERE {
+  ?x a ukv:ExtraRegio .
+  ?obs a cube:Observation ; ukv:area ?x ; ukv:period year:2024 ; ukv:gdp ?value .
+  FILTER NOT EXISTS { ?obs ukv:industry [] }
+}

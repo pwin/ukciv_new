@@ -1,0 +1,7 @@
+# Median gross annual pay of full-time employees by district of residence, ASHE 2026 (provisional)
+SELECT ?code ?value
+FROM ukg:latest
+WHERE {
+  ?d a ukv:LocalAuthorityDistrict ; gist:isIdentifiedBy [ a ukv:GssCode ; gist:uniqueText ?code ] .
+  ?obs a cube:Observation ; ukv:area ?d ; ukv:period year:2026 ; ukv:medianGrossAnnualPayFullTime ?value .
+}

@@ -1,0 +1,19 @@
+{
+ "expected": [
+  "E06000052",
+  "E06000053",
+  "E07000095",
+  "E07000243",
+  "S12000021",
+  "S12000035"
+ ],
+ "keys": [
+  "code"
+ ],
+ "note": "",
+ "phase": 1,
+ "query": "withheld_gdp_districts.rq",
+ "question": "Districts whose GDP by industry the ONS withholds",
+ "source": "DATA_CONTRACTS.md UK build; codes from counties.json",
+ "tolerance": 0
+}

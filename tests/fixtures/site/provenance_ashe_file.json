@@ -1,0 +1,16 @@
+{
+ "expected": {
+  "bytes": 13851,
+  "sha256": "4f5822b0add2019a80a7697910b0fa57817e8d2ee31b241b9789a0afe21f3115",
+  "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_30_1.data.csv?geography=2092957697TYPE424,2092957697TYPE480,2092957697TYPE499&date=2026&sex=8&item=2&pay=7&measures=20100&select=geography_code,geography_name,obs_value,obs_status"
+ },
+ "keys": [
+  "attribute"
+ ],
+ "note": "",
+ "phase": 1,
+ "query": "ashe_provenance.rq",
+ "question": "The file the ASHE 2026 figures came from: URL, size and sha256",
+ "source": "sources.json ashe files[0]",
+ "tolerance": 0
+}

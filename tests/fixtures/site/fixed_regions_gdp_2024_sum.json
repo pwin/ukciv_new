@@ -1,0 +1,10 @@
+{
+ "expected": 2858867000000,
+ "keys": [],
+ "note": "",
+ "phase": 1,
+ "query": "regions_gdp_sum.rq",
+ "question": "Sum of the 12 ITL1 regions' GDP 2024 (= UK less Extra-Regio)",
+ "source": "states.json gdp, summed",
+ "tolerance": 0
+}

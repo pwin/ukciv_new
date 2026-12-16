@@ -1,0 +1,6 @@
+# The caveat attached to each measure, keyed by the site lens it corresponds to
+SELECT ?lens ?value
+FROM ukg:ontology
+WHERE {
+  ?measure ukv:siteLens ?lens ; skos:scopeNote ?value .
+}
