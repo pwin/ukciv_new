@@ -8,7 +8,7 @@
 // are fetched, checked against their sha256 and loaded.
 //
 // Nothing here touches the network or the engine directly: `io` fetches and decodes, and `store` is a
-// semops-wasm (browser) or semops-wasm-node (tests) Store. Checked against semops-wasm 0.35.0.
+// semops-wasm (browser) or semops-wasm-node (tests) Store. Checked against semops-wasm 0.37.2.
 
 export const NS = {
   ukv: 'https://www.semantechs.co.uk/ns/ontology/ukciv/',
