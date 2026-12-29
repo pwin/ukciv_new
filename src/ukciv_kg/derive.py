@@ -74,7 +74,8 @@ POPULATION = latest_set("ons_mye/cube/population")
 
 
 def _latest_population_year(store) -> int:
-    # No aggregate here: under FROM, HOLOS 0.35 returns empty aggregates over a join (docs/semops-findings.md).
+    # No aggregate here: under FROM, HOLOS before 0.37.1 returned empty aggregates over a join
+    # (docs/semops-findings.md, item 6).
     rows = _rows(store, f"""SELECT DISTINCT ?p FROM ukg:latest WHERE {{ {POPULATION} cube:observation ?o . ?o ukv:period ?p }}""")
     return max(int(r["p"][len(INSTANT):][:4]) for r in rows)
 

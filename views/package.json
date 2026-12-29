@@ -16,10 +16,10 @@
     "site:with-data": "vite build && node scripts/publish-to-site.mjs"
   },
   "dependencies": {
-    "semops-wasm": "0.35.0"
+    "semops-wasm": "0.37.2"
   },
   "devDependencies": {
-    "semops-wasm-node": "0.35.0",
+    "semops-wasm-node": "0.37.2",
     "vite": "^6.0.0",
     "vite-plugin-wasm": "^3.4.0"
   }

@@ -51,7 +51,7 @@ SemOps canary are expected failures, and 3 questions wait for sources not yet pi
 - **HOLOS 0.35 returns empty aggregates over a join under `FROM`.** This gives wrong answers with no error;
   two Phase 1 queries passed only because they had a `FILTER NOT EXISTS`. Aggregating queries now use
   `GRAPH`, a test enforces that, and a strict expected failure flags the fix
-  (`docs/semops-findings.md`, item 6).
+  (`docs/semops-findings.md`, item 6). Fixed in SemOps System 0.37.1, after this phase.
 - **The City of London's population rose 80% from mid-2021 to mid-2025**, beyond the site's 25% sanity limit,
   so its growth is "not derived", as on the site.
 - **Every figure for the UK, Extra-Regio and the regions changed between the two GDP releases:** all 364 of

@@ -31,9 +31,10 @@ their terms. Every query parses and runs on SemOps HOLOS (`tests/test_queries.py
 `extra_regio_site.rq` computes Extra-Regio as the site does (UK less the regions); `extra_regio_gdp.rq` reads
 the ONS's published figure, which is £1m more.
 
-## Aggregates: use GRAPH, not FROM
+## Aggregates, FROM and GRAPH
 
-HOLOS 0.35 returns empty aggregates (`COUNT`, `SUM`, `GROUP BY`…) over a join when the data is chosen with
-`FROM` (docs/semops-findings.md, item 6). Every query here that aggregates reads its data with `GRAPH`, and
-`tests/test_queries.py` checks that. Inside `GRAPH`, HOLOS runs the patterns in the order written, so lead with
-the most selective one.
+Before SemOps System 0.37.1, HOLOS returned empty aggregates (`COUNT`, `SUM`, `GROUP BY`…) over a join when the
+data was chosen with `FROM` (docs/semops-findings.md, item 6). So every query here that aggregates reads its
+data with `GRAPH`. ukciv now requires 0.37.1, where `FROM` is right too, and the rule is no longer enforced.
+Inside `GRAPH`, HOLOS runs the patterns in the order written (pwin/SemopsSystem#157), so lead with the most
+selective one.
